@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective digital · Herramientas Informáticas · Instituto i3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<!-- Tailwind CSS v3.4.17 compilado e incrustado: funciona sin CDN y en navegadores antiguos -->
+<style id="tailwind">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-5{right:1.25rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.inline-block{display:inline-block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:.5rem}.h-full{height:100%}.max-h-80{max-height:20rem}.w-12{width:3rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-dashed{border-style:dashed}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254/var(--tw-border-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.bg-lime-400{--tw-bg-opacity:1;background-color:rgb(163 230 53/var(--tw-bg-opacity,1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255/var(--tw-bg-opacity,1))}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206/var(--tw-bg-opacity,1))}.bg-purple-800{--tw-bg-opacity:1;background-color:rgb(107 33 168/var(--tw-bg-opacity,1))}.bg-purple-900{--tw-bg-opacity:1;background-color:rgb(88 28 135/var(--tw-bg-opacity,1))}.bg-purple-950\/40{background-color:rgba(59,7,100,.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pl-6{padding-left:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-lime-300{--tw-text-opacity:1;color:rgb(190 242 100/var(--tw-text-opacity,1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116/var(--tw-text-opacity,1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119/var(--tw-text-opacity,1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93/var(--tw-text-opacity,1))}.text-purple-100{--tw-text-opacity:1;color:rgb(243 232 255/var(--tw-text-opacity,1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135/var(--tw-text-opacity,1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-75{opacity:.75}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-cyan-600:hover{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.hover\:bg-lime-500:hover{--tw-bg-opacity:1;background-color:rgb(132 204 22/var(--tw-bg-opacity,1))}.hover\:bg-orange-600:hover{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206/var(--tw-bg-opacity,1))}.hover\:bg-purple-800:hover{--tw-bg-opacity:1;background-color:rgb(107 33 168/var(--tw-bg-opacity,1))}.hover\:bg-yellow-500:hover{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:row-span-2{grid-row:span 2/span 2}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:text-5xl{font-size:3rem;line-height:1}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+<style>
+  body { background:#FFF8EC; color:#2A1640; font-family:'Nunito Sans',Arial,sans-serif; }
+  .font-display { font-family: 'Fredoka','Trebuchet MS',sans-serif; }
+  .sticker { border:4px solid #fff; border-radius:1rem; box-shadow:0 8px 0 rgba(42,22,64,.12), 0 14px 30px rgba(42,22,64,.14); }
+  .comic { border-radius:1.5rem; border:2px solid rgba(0,0,0,.1); box-shadow:0 6px 0 rgba(42,22,64,.15); }
+  .strip { height:8px; background:linear-gradient(90deg,#F26B21 0 33.3%,#12B5C9 33.3% 66.6%,#6B2C91 66.6% 100%); }
+  label.lbl { display:block; font-weight:800; margin-bottom:.35rem; }
+  .fld { width:100%; border:2px solid #d8cfe3; border-radius:.75rem; padding:.65rem .85rem; background:#fff; font-size:1rem; }
+  .fld:focus { outline:3px solid #12B5C9; outline-offset:1px; border-color:#12B5C9; }
+  .fld[readonly], .fld:disabled { background:#efeaf4; color:#4A3B5C; cursor:not-allowed; opacity:.8; }
+  textarea.fld { min-height:110px; resize:vertical; }
+  .hint { font-size:.85rem; color:#4A3B5C; margin-top:.25rem; }
+  .err { outline:3px solid #E6307D !important; }
+  .tabbtn[aria-current="step"] { background:#FACC15; color:#2A1640; text-decoration:underline; text-underline-offset:6px; }
+  table.dt { width:100%; border-collapse:collapse; font-size:.95rem; }
+  table.dt th { background:#6B2C91; color:#fff; text-align:left; padding:.5rem .65rem; }
+  table.dt td { border-bottom:1px solid #e5dced; padding:.45rem .65rem; background:#fff; }
+  .doc { background:#fff; border:1px solid #ddd; box-shadow:0 4px 14px rgba(0,0,0,.08); font-family:'Courier New',monospace; white-space:pre-wrap; }
+  .mx input, .mx select { width:100%; min-width:130px; border:1px solid #d8cfe3; border-radius:.4rem; padding:.45rem .5rem; font-size:16px; background:#fff; }
+  .mx th input { font-weight:800; background:#FFF6CC; }
+  .mx td, .mx th { padding:.25rem; vertical-align:top; }
+  .phrase { cursor:pointer; }
+  details > summary { cursor:pointer; font-weight:800; }
+  #toast { transition:opacity .3s; }
+  .sticky-desk { position:static; }
+  @media (min-width:48em) and (min-height:37.5em){ .sticky-desk { position:sticky; top:0; } }
+  @media (pointer:coarse){ input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { font-size:16px !important; } }
+  @media (max-width:47.99em){ input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { font-size:16px !important; } }
+  h1,h2,h3,p,label,li,summary,td,th,legend { overflow-wrap:anywhere; }
+  .fld, .mx select { max-width:100%; }
+  .grid > * { min-width:0; }
+  input[type=checkbox], input[type=radio] { width:1.15rem; height:1.15rem; flex-shrink:0; }
+  @media (prefers-reduced-motion: reduce){ * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body class="font-sans">
+
+<!-- ======= NAVBAR ======= -->
+<header class="bg-purple-900 text-white sticky-desk z-40">
+  <div class="strip"></div>
+  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+    <div class="flex items-center gap-3">
+      <span class="font-display font-bold text-2xl lowercase">instituto i3</span>
+      <span class="hidden sm:inline text-purple-200">·</span>
+      <span class="hidden sm:inline font-bold">Herramientas Informáticas · Sesión 1</span>
+    </div>
+    <div class="flex items-center gap-3 text-sm">
+      <span id="saved-ind" class="opacity-0 transition-opacity bg-lime-400 text-purple-900 font-extrabold px-3 py-1 rounded-full">Guardado ✓</span>
+      <span class="font-bold">Avance: <span id="pct">0</span>%</span>
+    </div>
+  </div>
+  <div class="bg-purple-800">
+    <div class="max-w-6xl mx-auto px-4"><div class="h-2 bg-purple-950/40 rounded-full overflow-hidden"><div id="bar" class="h-2 bg-lime-400 transition-all" style="width:0%"></div></div></div>
+    <nav class="max-w-6xl mx-auto px-2 py-2 flex gap-1 overflow-x-auto" id="tabs" aria-label="Pasos de la actividad"></nav>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="bg-yellow-400">
+  <div class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-5 gap-6 items-center">
+    <div class="md:col-span-3">
+      <p class="inline-block bg-pink-500 text-white font-extrabold uppercase tracking-wider text-xs px-3 py-1 rounded-full mb-3">Reto de la sesión</p>
+      <h1 class="font-display font-bold text-4xl md:text-5xl text-purple-900 leading-tight">Detective digital en tu primer día de Talento Humano</h1>
+      <p class="mt-4 text-lg font-bold">¿Tu computador y tus documentos trabajan para ti, o tú trabajas para ellos?</p>
+    </div>
+    <div class="md:col-span-2 bg-white sticker p-5">
+      <h2 class="font-display font-bold text-xl text-purple-800 mb-2">Tu ruta de trabajo autónomo</h2>
+      <ol class="space-y-2 text-sm">
+        <li><span class="font-extrabold text-purple-800">Paso 1:</span> Lee el caso de la Distribuidora Doña Rosa y repasa la base teórica en «Mis apuntes de la clase».</li>
+        <li><span class="font-extrabold text-purple-800">Paso 2:</span> Responde en las cajas de texto, paso por paso: Momento A, Misiones 1, 2 y 3, y Momento C. Todo se guarda solo.</li>
+        <li><span class="font-extrabold text-purple-800">Paso 3 (obligatorio):</span> En «Revisión y envío», haz clic en <b>Enviar mi trabajo</b> para mandar tus respuestas al sistema docente en Google Sheets.</li>
+        <li><span class="font-extrabold text-purple-800">Paso 4 (evidencia):</span> Haz clic en <b>Vista previa PDF / Imprimir</b>, guarda el reporte y súbelo a la plataforma institucional.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<!-- ======= PASO 0: REGISTRO ======= -->
+<section class="step" data-step="0">
+  <div class="bg-cyan-500 sticker p-6 mb-6">
+    <h2 class="font-display font-bold text-3xl text-purple-900">¡Hola, detective!</h2>
+    <p class="mt-1 font-bold">Antes de empezar, cuéntanos quién eres. Tu avance se guarda solo en este navegador.</p>
+  </div>
+  <div class="bg-white sticker p-6 grid md:grid-cols-2 gap-5">
+    <div><label class="lbl" for="input-materia">Materia</label><input id="input-materia" name="materia" class="fld" value="Herramientas Informáticas" readonly></div>
+    <div><label class="lbl" for="input-actividad-id">ID de la actividad</label><input type="text" id="input-actividad-id" name="actividad_id" value="Herramientas_ACT01" readonly class="fld form-control bg-light opacity-75 cursor-not-allowed"></div>
+    <div><label class="lbl" for="nombre">Nombre completo *</label><input id="nombre" class="fld pf" autocomplete="name" placeholder="Nombres y apellidos"></div>
+    <div><label class="lbl" for="documento">Documento de identidad *</label><input id="documento" class="fld pf" inputmode="numeric" placeholder="Solo números"></div>
+    <div><label class="lbl" for="correo">Correo *</label><input id="correo" type="email" class="fld pf" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>
+    <div><label class="lbl" for="programa">Programa técnico *</label><input id="programa" class="fld pf" placeholder="Ej.: Técnico en Talento Humano"></div>
+    <div class="md:col-span-2"><label class="lbl" for="input-grupo">Grupo o jornada (opcional)</label><input id="input-grupo" class="fld pf" placeholder="Ej.: Grupo 2 · Noche"></div>
+    <input type="hidden" id="input-participantes">
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 1: CASO ======= -->
+<section class="step hidden" data-step="1">
+  <div class="bg-purple-800 text-white sticker p-6 mb-6">
+    <p class="inline-block bg-yellow-400 text-purple-900 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">El caso</p>
+    <h2 class="font-display font-bold text-3xl">«Lunes 7:58 en la Distribuidora Doña Rosa»</h2>
+  </div>
+
+  <div class="bg-white sticker p-6 mb-6 space-y-3">
+    <h3 class="font-display font-bold text-2xl text-purple-800">Contexto</h3>
+    <p>La <b>Distribuidora Doña Rosa</b> es una pyme familiar que lleva granos, aceites, lácteos y aseo a unas 180 tiendas de barrio en el sur de Bogotá. Tiene 34 trabajadores: bodegueros, conductores repartidores, vendedores tienda a tienda y un pequeño equipo administrativo.</p>
+    <p>La empresa está creciendo. Va a abrir una segunda ruta de reparto y necesita contratar 12 personas. Para eso creó un cargo nuevo: <b>auxiliar de Talento Humano</b>. Ese cargo eres tú, y hoy es tu primer día.</p>
+    <p>La oficina es un cuarto encima de la bodega con dos computadores. Uno está en recepción y el otro es el de Talento Humano, que ahora es tuyo. Nadie ha revisado nunca cómo están configurados.</p>
+  </div>
+
+  <h3 class="font-display font-bold text-2xl text-purple-800 mb-3">Personajes</h3>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-orange-500 sticker p-4"><p class="font-display font-bold text-xl">Doña Rosa Méndez</p><p class="font-extrabold text-sm mb-1">Dueña y gerente</p><p class="text-sm">Práctica y directa. Sabe de negocios, no de computadores. Su frase favorita es «aquí todos dicen que el sistema está lento».</p></div>
+    <div class="bg-cyan-500 sticker p-4"><p class="font-display font-bold text-xl">Sandra Patiño</p><p class="font-extrabold text-sm mb-1">Coordinadora administrativa y tu jefa inmediata</p><p class="text-sm">Lleva 9 años haciéndolo todo a mano. Es muy trabajadora, pero todo lo guarda en Word «porque es lo que sé usar».</p></div>
+    <div class="bg-lime-400 sticker p-4"><p class="font-display font-bold text-xl">Don Hernando Castillo Rojas</p><p class="font-extrabold text-sm mb-1">Conductor repartidor</p><p class="text-sm">Lleva casi 6 años en la empresa. Está tramitando un crédito para comprar su moto.</p></div>
+    <div class="bg-yellow-400 sticker p-4"><p class="font-display font-bold text-xl">Tú</p><p class="font-extrabold text-sm mb-1">Auxiliar de Talento Humano</p><p class="text-sm">Recién egresado. Sabes que casi nunca la culpa es solo del sistema o solo del usuario.</p></div>
+  </div>
+
+  <h3 class="font-display font-bold text-2xl text-purple-800 mb-3">El conflicto: tres encargos en una mañana</h3>
+  <div class="space-y-4 mb-6">
+    <div class="bg-white comic p-5">
+      <p class="font-display font-bold text-lg text-purple-800">Escena 1 · 7:58 a. m., el computador se congela</p>
+      <p class="mt-2"><b>Sandra:</b> Bienvenido. Te dejé abiertos los portales de empleo con las vacantes de la segunda ruta y la matriz de la nube para que vayas mirando. Ah, y el computador es lento, ya sabes.</p>
+      <p class="mt-1 italic">(Haces clic en una pestaña. El mouse se queda pegado 12 segundos. Se escucha el disco trabajando sin parar.)</p>
+      <p class="mt-1"><b>Doña Rosa</b> (desde la puerta): ¿Otra vez? Yo creo que el que lo usa lo daña. Mañana compro uno nuevo de dos millones y listo.</p>
+      <p class="mt-1"><b>Tú:</b> Doña Rosa, déjeme revisar primero. Puede que no haya que comprar nada.</p>
+    </div>
+    <div class="bg-white comic p-5">
+      <p class="font-display font-bold text-lg text-purple-800">Escena 2 · 9:30 a. m., los 120 candidatos</p>
+      <p class="mt-2"><b>Sandra:</b> Mira, este Word tiene a todos los que se han postulado para la segunda ruta. Son como 120. Necesito que me digas cuántos van en entrevista y cuántos ya quedaron, porque Doña Rosa me lo pide para el viernes. Yo los cuento con el dedo, pero siempre me da distinto.</p>
+    </div>
+    <div class="bg-white comic p-5">
+      <p class="font-display font-bold text-lg text-purple-800">Escena 3 · 11:15 a. m., el certificado para el banco</p>
+      <p class="mt-2"><b>Don Hernando:</b> Joven, el banco me devolvió esta carta. Dicen que no sirve. Me la hizo Sandra la semana pasada. Yo necesito el crédito para la moto antes de fin de mes.</p>
+      <p class="mt-1"><b>Sandra</b> (apenada): La hice rápido con una que tenía guardada de otra persona…</p>
+    </div>
+  </div>
+
+  <div class="bg-pink-500 text-white comic p-5 mb-6">
+    <p class="font-display font-bold text-xl">Mis apuntes de la clase</p>
+    <p class="text-sm">Ábrelos cuando los necesites durante el reto.</p>
+    <div class="mt-3 space-y-2 text-purple-950">
+      <details class="bg-white rounded-xl p-3"><summary>La encimera digital</summary><ul class="list-disc pl-6 mt-2 text-sm space-y-1"><li><b>Disco duro o SSD = el archivador:</b> guarda todo de forma permanente; es grande, pero sacar algo de ahí toma tiempo.</li><li><b>RAM = la encimera (superficie del escritorio):</b> allí se pone lo que estás usando para trabajar al instante.</li><li><b>CPU = el trabajador:</b> su velocidad define qué tan rápido lee, calcula y firma.</li><li>Escritorio pequeño con 20 carpetas abiertas = el trabajador mueve papeles en vez de trabajar. Eso es la ralentización.</li></ul></details>
+      <details class="bg-white rounded-xl p-3"><summary>Capacidad de RAM</summary><ul class="list-disc pl-6 mt-2 text-sm space-y-1"><li>2 a 4 GB: obsoleta.</li><li>4 a 6 GB: solo tareas básicas, una a la vez.</li><li>8 GB: mínimo recomendado en 2026 para oficina multitarea.</li><li>16 GB o más: ideal para bases de datos grandes o muchos portales abiertos.</li><li>Una pestaña de un portal de empleo gasta de 300 a 800 MB. Cuando la RAM llega al 100 %, el sistema usa el disco (memoria virtual) y todo se vuelve lento: eso es el <i>thrashing</i>.</li><li>Un sistema de 32 bits (x86) solo reconoce 4 GB de RAM.</li></ul></details>
+      <details class="bg-white rounded-xl p-3"><summary>¿Qué herramienta uso?</summary><p class="text-sm mt-2"><b>Si se cuenta → hoja de cálculo. Si se redacta → procesador de texto. Si se le pregunta a muchos → formulario.</b></p><div class="overflow-x-auto mt-2"><table class="dt"><tr><th>Criterio</th><th>Procesador de texto</th><th>Hoja de cálculo</th><th>Formulario</th></tr><tr><td>Naturaleza del contenido</td><td>Narrativo, redactado, cualitativo y formal</td><td>Numérico, en tablas, cuantitativo</td><td>Captura de respuestas primarias</td></tr><tr><td>Estructura principal</td><td>Páginas con párrafos y secciones</td><td>Matriz de filas y celdas conectadas</td><td>Cuestionario campo por campo</td></tr><tr><td>Capacidad de cálculo</td><td>Limitada a tablas simples</td><td>Alta: fórmulas, estadísticas, tablas dinámicas</td><td>Ninguna: la delega a la hoja conectada</td></tr><tr><td>Interacción con el usuario</td><td>Lectura, edición y firma</td><td>Ingreso, filtrado y consolidación</td><td>Llenado rápido desde cualquier dispositivo</td></tr><tr><td>Caso típico en Talento Humano</td><td>Carta de oferta, contrato, certificado</td><td>Matriz de candidatos, indicador de rotación</td><td>Encuesta de clima, registro de aspirantes</td></tr></table></div></details>
+      <details class="bg-white rounded-xl p-3"><summary>Las tres triadas</summary><ul class="list-disc pl-6 mt-2 text-sm space-y-1"><li><b>Valor de la ofimática:</b> almacenamiento seguro → trabajo colaborativo → integración y gobernanza.</li><li><b>Intervención ante la lentitud:</b> atacar el síntoma (cerrar pestañas con Shift + Esc) → control temporal (ahorro de memoria, sitios siempre activos) → solución sistémica (ampliar RAM verificando placa madre y 64 bits).</li><li><b>Madurez documental:</b> operación manual → estandarización digital → gestión automatizada.</li></ul></details>
+      <details class="bg-white rounded-xl p-3"><summary>Certificado laboral y ley</summary><ul class="list-disc pl-6 mt-2 text-sm space-y-1"><li><b>Numeral 7 del artículo 57 del CST:</b> el certificado es obligatorio y debe incluir tiempo de servicio, índole de la labor (cargo y funciones) y salario cuando se pida.</li><li><b>Numeral 8 del artículo 59 del CST:</b> prohibido incluir datos o notas que afecten la empleabilidad.</li><li><b>Certificado:</b> neutro, objetivo, vinculante, sin adjetivos. <b>Carta laboral:</b> así le dicen los bancos al certificado de alguien activo. <b>Recomendación:</b> subjetiva y opcional; no reemplaza al certificado.</li><li>Errores frecuentes: fechas ambiguas, mezclar salario con comisiones sin aclararlo, adjetivos y no poner fecha de expedición.</li></ul></details>
+      <details class="bg-white rounded-xl p-3"><summary>Norma SENA NSCL 220501121</summary><ul class="list-disc pl-6 mt-2 text-sm space-y-1"><li><b>1.1</b> Verificar especificaciones técnicas de hardware y software.</li><li><b>1.2</b> Configurar e inicializar parámetros (sistema operativo, navegador, suite).</li><li><b>1.4</b> Usar las funcionalidades: atajos, fórmulas, funciones, automatizaciones.</li><li><b>1.6</b> Higiene digital, seguridad y periféricos.</li></ul></details>
+    </div>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 2: MOMENTO A ======= -->
+<section class="step hidden" data-step="2">
+  <div class="bg-cyan-500 sticker p-6 mb-6">
+    <p class="inline-block bg-purple-900 text-yellow-300 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">Momento A · Investigación</p>
+    <h2 class="font-display font-bold text-3xl text-purple-900">Ficha diagnóstica de mi equipo</h2>
+    <p class="mt-1 font-bold">Antes de arreglar el computador de la oficina, revisa el tuyo. Así sabrás de qué estamos hablando.</p>
+  </div>
+
+  <div class="bg-white sticker p-5 mb-6 space-y-2">
+    <p class="font-display font-bold text-xl text-purple-800">Mini-guía</p>
+    <details class="bg-yellow-100 rounded-xl p-3"><summary>¿Cómo veo mi RAM y si mi sistema es de 64 bits?</summary><p class="text-sm mt-2">Windows: Configuración → Sistema → Información. Mac: menú Apple → Acerca de este Mac.</p></details>
+    <details class="bg-yellow-100 rounded-xl p-3"><summary>¿Cómo veo cuánto gasta cada pestaña?</summary><p class="text-sm mt-2">Abre Chrome y presiona <b>Shift + Esc</b>. Se abre el administrador de tareas del navegador con la memoria de cada pestaña.</p></details>
+    <details class="bg-yellow-100 rounded-xl p-3"><summary>¿Cómo veo mi disco y cuánto está ocupado?</summary><p class="text-sm mt-2">Windows: abre el Explorador de archivos → «Este equipo»: la barra de cada disco muestra cuánto está lleno. El tipo (SSD o HDD) aparece en el Administrador de tareas (Ctrl + Shift + Esc) → Rendimiento → Disco. Mac: menú Apple → Configuración del Sistema → General → Almacenamiento.</p></details>
+    <details class="bg-yellow-100 rounded-xl p-3"><summary>¿Dónde está el ahorro de memoria?</summary><p class="text-sm mt-2">Chrome → Configuración → Rendimiento.</p></details>
+  </div>
+
+  <div class="bg-white sticker p-6 space-y-5">
+    <fieldset>
+      <legend class="lbl">¿Qué equipo vas a analizar? *</legend>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <label class="flex items-center gap-2 bg-purple-50 rounded-xl px-4 py-3"><input type="radio" name="equipo_tipo" value="propio" class="pf"> Mi propio equipo</label>
+        <label class="flex items-center gap-2 bg-purple-50 rounded-xl px-4 py-3"><input type="radio" name="equipo_tipo" value="referencia" class="pf"> Equipo de referencia (no tengo PC)</label>
+      </div>
+    </fieldset>
+
+    <div id="ref-box" class="hidden bg-yellow-100 comic p-4">
+      <p class="font-display font-bold text-lg text-purple-800 mb-2">Equipo de referencia: PC de recepción de la distribuidora</p>
+      <div class="overflow-x-auto"><table class="dt mb-3"><tr><th>Dato</th><th>Equipo de referencia</th></tr><tr><td>Procesador</td><td>Intel Core i3, 2,1 GHz</td></tr><tr><td>Memoria RAM</td><td>4 GB DDR4 a 2666 MT/s</td></tr><tr><td>Sistema operativo</td><td>Windows 10 de <b>32 bits (x86)</b></td></tr><tr><td>Disco</td><td>HDD de 500 GB, 92 % ocupado</td></tr><tr><td>Escritorio de Windows</td><td>214 archivos sueltos y descargas temporales</td></tr><tr><td>Ahorro de memoria de Chrome</td><td><b>Desactivado</b></td></tr></table></div>
+      <p class="font-bold mb-1">Consumo por pestaña según Shift + Esc:</p>
+      <div class="overflow-x-auto"><table class="dt"><tr><th>Pestaña</th><th>Memoria</th></tr><tr><td>Gmail</td><td>410 MB</td></tr><tr><td>Computrabajo, búsqueda de vacantes</td><td>540 MB</td></tr><tr><td>YouTube (música de fondo)</td><td>690 MB</td></tr><tr><td>Google Sheets, inventario</td><td>380 MB</td></tr><tr><td>Noticias con mucha publicidad</td><td>760 MB</td></tr><tr><td>WhatsApp Web</td><td>330 MB</td></tr></table></div>
+      <p class="hint mt-2">Los datos técnicos se llenaron solos. Tú eliges las 3 pestañas que más consumen y respondes la pregunta de abajo. Pista: mira de cuántos bits es el sistema.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div><label class="lbl" for="a_ram">RAM (GB) *</label><input id="a_ram" type="number" min="0" step="0.5" class="fld pf" placeholder="Ej.: 8"></div>
+      <div><label class="lbl" for="a_cpu">Procesador *</label><input id="a_cpu" class="fld pf" placeholder="Ej.: Intel Core i5, 2,4 GHz"></div>
+      <div><label class="lbl" for="a_bits">Sistema *</label><select id="a_bits" class="fld pf"><option value="">Elige…</option><option>32 bits</option><option>64 bits</option><option>No lo sé</option></select></div>
+      <div><label class="lbl" for="a_disco">Disco (tipo y % ocupado) *</label><input id="a_disco" class="fld pf" placeholder="Ej.: SSD de 256 GB, 70 % ocupado"></div>
+      <div class="md:col-span-2"><label class="lbl" for="a_memsaver">Ahorro de memoria de Chrome *</label><select id="a_memsaver" class="fld pf"><option value="">Elige…</option><option>Desactivado</option><option>Moderado</option><option>Equilibrado</option><option>Máximo</option><option>No uso Chrome</option></select></div>
+      <div class="md:col-span-2"><label class="lbl" for="a_pestanas">Las 3 pestañas que más consumen (nombre y MB) *</label><textarea id="a_pestanas" class="fld pf" placeholder="1. … – … MB&#10;2. … – … MB&#10;3. … – … MB"></textarea></div>
+      <div id="ref-q" class="md:col-span-2 hidden"><label class="lbl" for="a_ref_ram">Equipo de referencia: ¿le serviría ampliar la RAM a 8 GB? ¿Por qué? *</label><textarea id="a_ref_ram" class="fld pf"></textarea></div>
+    </div>
+
+    <div>
+      <p class="font-display font-bold text-xl text-purple-800 mb-1">Clasifica 5 tareas cotidianas</p>
+      <p class="hint mb-3">Elige la herramienta y justifica en una línea. Recuerda: ¿se cuenta, se redacta o se le pregunta a muchos?</p>
+      <div id="tareas" class="space-y-4"></div>
+    </div>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 3: MISIÓN 1 ======= -->
+<section class="step hidden" data-step="3">
+  <div class="bg-orange-500 sticker p-6 mb-6">
+    <p class="inline-block bg-purple-900 text-yellow-300 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">Misión 1</p>
+    <h2 class="font-display font-bold text-3xl text-purple-950">El PC lento de Talento Humano</h2>
+    <p class="mt-1 font-bold">7:58 a. m. El mouse se queda pegado 12 segundos y el disco no para de sonar. Doña Rosa quiere comprar un computador nuevo. Antes, diagnostica.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white sticker p-5 overflow-x-auto">
+      <p class="font-display font-bold text-lg text-purple-800 mb-2">Especificaciones del PC de Talento Humano</p>
+      <table class="dt"><tr><th>Especificación</th><th>Dato</th></tr><tr><td>Procesador</td><td>Intel Core i5, 2,4 GHz</td></tr><tr><td>Memoria RAM</td><td><b>8 GB DDR4 a 3200 MT/s</b> (un solo módulo)</td></tr><tr><td>Ranuras de RAM</td><td>2 (1 ocupada, 1 libre)</td></tr><tr><td>Máximo de RAM que soporta la placa</td><td>32 GB</td></tr><tr><td>Sistema operativo</td><td>Windows 11 de <b>64 bits</b></td></tr><tr><td>Disco</td><td>SSD de 256 GB, 71 % ocupado</td></tr><tr><td>Ahorro de memoria de Chrome</td><td>Desactivado</td></tr><tr><td>Otros programas abiertos</td><td>Sistema operativo y servicios: 2,1 GB · Excel con la nómina: 0,9 GB</td></tr></table>
+      <p class="mt-3 bg-pink-500 text-white font-bold rounded-xl p-3 text-sm">Administrador de tareas a las 7:58 a. m.: <b>RAM al 98 %</b>, <b>disco al 100 %</b> (está usando el archivo de paginación).</p>
+    </div>
+    <div class="bg-white sticker p-5">
+      <p class="font-display font-bold text-lg text-purple-800 mb-1">La encimera (simulador)</p>
+      <p class="hint mb-2">Marca o desmarca lo que está abierto y mira cómo se llena la RAM de 8 GB. Es solo para pensar: no llena tus respuestas.</p>
+      <div class="h-10 bg-purple-100 rounded-xl overflow-hidden border-2 border-purple-300 relative">
+        <div id="enc-bar" class="h-full bg-lime-400 transition-all" style="width:0%"></div>
+        <span id="enc-label" class="absolute inset-0 flex items-center justify-center font-extrabold text-sm"></span>
+      </div>
+      <div id="enc-list" class="mt-3 grid sm:grid-cols-2 gap-1 text-sm max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div class="bg-white sticker p-5 mb-6 overflow-x-auto">
+    <p class="font-display font-bold text-lg text-purple-800 mb-2">Las 15 pestañas que dejó abiertas Sandra</p>
+    <table class="dt" id="tabla-15"></table>
+  </div>
+
+  <div class="bg-white sticker p-6 grid md:grid-cols-2 gap-5">
+    <div class="md:col-span-2"><label class="lbl" for="m1_calculo">Memoria total pedida (GB) y cómo la calculaste *</label><textarea id="m1_calculo" class="fld pf"></textarea></div>
+    <div><label class="lbl" for="m1_causa1">Causa 1, con tus palabras *</label><textarea id="m1_causa1" class="fld pf" placeholder="Pista: ¿cómo trata Chrome cada pestaña?"></textarea><p class="hint">Mínimo 40 caracteres.</p></div>
+    <div><label class="lbl" for="m1_causa2">Causa 2, con tus palabras *</label><textarea id="m1_causa2" class="fld pf" placeholder="Pista: ¿qué pasa cuando la RAM llega al 100 %?"></textarea><p class="hint">Mínimo 40 caracteres.</p></div>
+    <div><label class="lbl" for="m1_n1">Nivel 1, atacar el síntoma: ¿qué harías ya? *</label><textarea id="m1_n1" class="fld pf"></textarea></div>
+    <div><label class="lbl" for="m1_n2">Nivel 2, control temporal: ¿qué configuras? *</label><textarea id="m1_n2" class="fld pf"></textarea></div>
+    <div><label class="lbl" for="m1_exclusion">Sitio que pondrías en «Mantener siempre activo» y por qué *</label><textarea id="m1_exclusion" class="fld pf"></textarea></div>
+    <div><label class="lbl" for="m1_n3">Nivel 3, solución sistémica: ¿qué recomiendas? *</label><textarea id="m1_n3" class="fld pf"></textarea></div>
+    <div class="md:col-span-2"><label class="lbl" for="m1_verificacion">¿Qué verificaste antes de recomendar la ampliación de RAM? *</label><textarea id="m1_verificacion" class="fld pf"></textarea></div>
+    <div class="md:col-span-2"><label class="lbl" for="m1_dona_rosa">Tu respuesta a Doña Rosa: ¿hay que comprar un computador nuevo? *</label><textarea id="m1_dona_rosa" class="fld pf"></textarea><p class="hint">Mínimo 60 caracteres. Háblale claro, como a la dueña del negocio.</p></div>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 4: MISIÓN 2 ======= -->
+<section class="step hidden" data-step="4">
+  <div class="bg-lime-400 sticker p-6 mb-6">
+    <p class="inline-block bg-purple-900 text-yellow-300 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">Misión 2</p>
+    <h2 class="font-display font-bold text-3xl text-purple-950">Los 120 candidatos</h2>
+    <p class="mt-1 font-bold">Sandra cuenta los candidatos «con el dedo» y siempre le da distinto. Doña Rosa necesita los números para el viernes.</p>
+  </div>
+
+  <div class="bg-white sticker p-5 mb-6">
+    <p class="font-display font-bold text-lg text-purple-800 mb-2">Así lleva Sandra el archivo «candidatos segunda ruta FINAL (2).docx» (8 de los 120 registros)</p>
+    <div class="doc p-4 text-sm overflow-x-auto">1. Laura Gómez Pérez - analista de nómina - 310 123 4567 - se postuló el 15 de nov - YA QUEDÓ!! cumple todo
+2. Carlos Ruiz M. – aux contable, cel 3159876543, llegó 16/11/26, falta prueba de excel
+3. Andrea Torres Silva (nómina) 3004567890 entrevista el jueves 18-11
+4. Felipe Patiño Ríos aux. contable 3123334455 20 noviembre NO SIGUE pide mucha plata
+5. Jhon Fredy Arias – conductor – 3204445566 – jhonfa@gmail.com – en revisión
+6. Yuli Castro, vendedora TAT, nov 21, 3017778899, citada
+7. Óscar Lemus conductor repartidor 22/11/2026 oscarlemus@hotmail.com (no dejó cel)
+8. Marisol Díaz - bodega - 3112223344 - prueba técnica de montacargas el lunes
+...
+(112 registros más con el mismo estilo)</div>
+    <p class="hint mt-2">Cargos de la convocatoria: auxiliar de bodega, conductor repartidor, vendedor tienda a tienda, auxiliar contable y analista de nómina.</p>
+  </div>
+
+  <div class="bg-white sticker p-6 grid md:grid-cols-2 gap-5 mb-6">
+    <div><label class="lbl" for="m2_herramienta">Herramienta elegida *</label><select id="m2_herramienta" class="fld pf"><option value="">Elige…</option><option>Procesador de texto</option><option>Hoja de cálculo</option><option>Formulario</option></select></div>
+    <div class="md:row-span-2"><label class="lbl" for="m2_justif">Justificación con al menos 3 criterios de la matriz *</label><textarea id="m2_justif" class="fld pf" style="min-height:170px"></textarea><p class="hint">Mínimo 80 caracteres.</p></div>
+    <div><label class="lbl" for="m2_atajo">¿Por qué el Word le sirvió a Sandra al principio y por qué ya no? *</label><textarea id="m2_atajo" class="fld pf"></textarea></div>
+  </div>
+
+  <div class="bg-yellow-400 sticker p-5 mb-6">
+    <p class="font-display font-bold text-2xl text-purple-900">Constructor de matriz</p>
+    <p class="font-bold text-sm mb-3">1) Escribe los 8 encabezados. 2) Elige cuál columna es el «Estado». 3) Organiza los 8 registros del Word: IDs CAN-2026-001 a 008, fechas AAAA-MM-DD y estados de la lista.</p>
+    <div class="mb-3 max-w-sm"><label class="lbl" for="m2_col_estado">¿Qué columna es el «Estado del proceso»? *</label><select id="m2_col_estado" class="fld pf"><option value="">Elige…</option><option value="1">Columna 1</option><option value="2">Columna 2</option><option value="3">Columna 3</option><option value="4">Columna 4</option><option value="5">Columna 5</option><option value="6">Columna 6</option><option value="7">Columna 7</option><option value="8">Columna 8</option></select></div>
+    <div class="overflow-x-auto bg-white rounded-xl p-2"><table class="mx" id="matriz"></table></div>
+    <div class="mt-3 bg-purple-900 text-white rounded-xl p-3">
+      <p class="font-extrabold text-sm mb-1">Panel en vivo (lo que haría CONTAR.SI):</p>
+      <div id="panel" class="flex flex-wrap gap-2 text-sm"></div>
+      <p class="text-xs mt-2 text-purple-200">Formato condicional de demostración: las filas en «Seleccionado» se pintan de verde y las de «No continúa» de gris.</p>
+    </div>
+  </div>
+
+  <div class="bg-white sticker p-6 grid md:grid-cols-2 gap-5">
+    <div class="md:col-span-2"><label class="lbl" for="m2_funciones">Describe las 4 funciones que aplicarías en Excel o Sheets *</label><textarea id="m2_funciones" class="fld pf" placeholder="Validación de datos…, formato condicional…, filtros…, CONTAR.SI…"></textarea><p class="hint">Mínimo 80 caracteres.</p></div>
+    <div><label class="lbl" for="m2_formula">Escribe la fórmula para contar los «Seleccionados» *</label><input id="m2_formula" class="fld pf" placeholder="=…"><p id="formula-warn" class="hint hidden text-pink-600 font-bold">Pista: revisa si tu fórmula usa CONTAR.SI (o COUNTIF).</p></div>
+    <div><label class="lbl" for="m2_citados">En el archivo completo hay 120 candidatos. ¿Cuántos van en «Citado a entrevista»? *</label><div class="flex flex-wrap gap-2"><input id="m2_citados" type="number" min="0" class="fld pf min-w-0 flex-1"><button type="button" id="btn-verificar" class="bg-cyan-500 hover:bg-cyan-600 font-bold px-4 py-2 rounded-xl">Verificar conteo ▶</button></div><p id="verif-msg" class="hint font-bold"></p></div>
+    <details class="md:col-span-2 bg-cyan-50 rounded-xl p-3"><summary>Ver el conteo real del archivo completo (para comparar)</summary><div class="overflow-x-auto mt-2"><table class="dt"><tr><th>Estado del proceso</th><th>Cantidad</th></tr><tr><td>1. En revisión</td><td>54</td></tr><tr><td>2. Citado a entrevista</td><td>31</td></tr><tr><td>3. Evaluación técnica</td><td>18</td></tr><tr><td>4. Seleccionado</td><td>7</td></tr><tr><td>5. No continúa</td><td>10</td></tr><tr><td><b>Total</b></td><td><b>120</b></td></tr></table></div></details>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 5: MISIÓN 3 ======= -->
+<section class="step hidden" data-step="5">
+  <div class="bg-purple-800 text-white sticker p-6 mb-6">
+    <p class="inline-block bg-yellow-400 text-purple-900 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">Misión 3</p>
+    <h2 class="font-display font-bold text-3xl">El certificado que rechazó el banco</h2>
+    <p class="mt-1 font-bold">Don Hernando necesita su carta laboral para el crédito de la moto antes de fin de mes.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-6 mb-6 items-start">
+    <div class="bg-cyan-500 sticker p-5">
+      <p class="font-display font-bold text-lg text-purple-950 mb-2">Datos reales de Don Hernando (los que figuran en nómina)</p>
+      <ul class="space-y-1 text-sm">
+        <li><b>Nombre:</b> Hernando Castillo Rojas. <b>C.C.:</b> 79.XXX.XXX de Bogotá.</li>
+        <li><b>Ingreso:</b> 3 de marzo de 2019. Sigue <b>activo</b>.</li>
+        <li><b>Contrato:</b> término indefinido. <b>Cargo:</b> conductor repartidor.</li>
+        <li><b>Funciones:</b><ol class="list-decimal pl-6"><li>Conducir el vehículo de reparto asignado según la ruta programada.</li><li>Entregar los pedidos en las tiendas de barrio y verificar las cantidades con el tendero.</li><li>Diligenciar las planillas de entrega y de recaudo diario.</li></ol></li>
+        <li><b>Salario básico mensual:</b> $1.750.000.</li>
+        <li><b>Comisiones variables:</b> en promedio $550.000 al mes. No son fijas.</li>
+        <li><b>Fecha de la solicitud:</b> 4 de diciembre de 2026. Bogotá.</li>
+      </ul>
+    </div>
+    <div class="bg-white sticker p-5">
+      <p class="font-display font-bold text-lg text-purple-800 mb-1">Caza errores</p>
+      <p class="hint mb-3">Este es el documento que hizo Sandra. Marca cada frase que tenga un error y escribe qué norma o regla incumple. Marca mínimo 6. La última opción sirve para señalar lo que le <b>falta</b> al documento.</p>
+      <div id="frases" class="doc p-3 text-sm space-y-2" style="white-space:normal"></div>
+    </div>
+  </div>
+
+  <div class="bg-white sticker p-6 grid md:grid-cols-2 gap-5">
+    <div class="md:col-span-2"><label class="lbl" for="m3_diferencia">Diferencia entre certificado, carta laboral y recomendación *</label><textarea id="m3_diferencia" class="fld pf"></textarea><p class="hint">Mínimo 80 caracteres.</p></div>
+    <div><label class="lbl" for="m3_tipo">¿Cuál necesita Don Hernando? *</label><select id="m3_tipo" class="fld pf"><option value="">Elige…</option><option>Certificado laboral</option><option>Recomendación laboral</option></select></div>
+    <div class="flex items-end"><button type="button" id="btn-plantilla" class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all">Cargar plantilla oficial ▶</button></div>
+    <div class="md:col-span-2"><label class="lbl" for="m3_certificado">Certificado reescrito completo *</label><textarea id="m3_certificado" class="fld pf font-mono text-sm" style="min-height:420px"></textarea><p class="hint">Mínimo 400 caracteres. Reemplaza todos los [CORCHETES] con los datos reales.</p></div>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 6: MOMENTO C ======= -->
+<section class="step hidden" data-step="6">
+  <div class="bg-yellow-400 sticker p-6 mb-6">
+    <p class="inline-block bg-purple-900 text-yellow-300 font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-2">Momento C · Cierre</p>
+    <h2 class="font-display font-bold text-3xl text-purple-900">Triada de madurez documental</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-orange-500 sticker p-4"><p class="font-extrabold text-xs uppercase">Síntoma</p><p class="font-display font-bold text-xl">Operación manual</p><p class="text-sm">Certificados en formatos distintos, archivos dispersos en carpetas locales y errores en nombres, fechas o salarios.</p></div>
+    <div class="bg-cyan-500 sticker p-4"><p class="font-extrabold text-xs uppercase">Control temporal</p><p class="font-display font-bold text-xl">Estandarización digital</p><p class="text-sm">Plantillas .docx según el CST y matriz .xlsx centralizada con validación de datos.</p></div>
+    <div class="bg-purple-800 text-white sticker p-4"><p class="font-extrabold text-xs uppercase">Intervención sistémica</p><p class="font-display font-bold text-xl">Gestión automatizada</p><p class="text-sm">Plataformas de gestión humana (Buk, Kora o Workspace con IA): certificados y seguimiento en un par de clics, con trazabilidad y seguridad.</p></div>
+  </div>
+  <div class="bg-white sticker p-6 space-y-5">
+    <fieldset>
+      <legend class="lbl">¿En qué fase está la Distribuidora Doña Rosa? *</legend>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <label class="flex items-center gap-2 bg-purple-50 rounded-xl px-4 py-3"><input type="radio" name="c_fase" value="Operación manual" class="pf"> Operación manual</label>
+        <label class="flex items-center gap-2 bg-purple-50 rounded-xl px-4 py-3"><input type="radio" name="c_fase" value="Estandarización digital" class="pf"> Estandarización digital</label>
+        <label class="flex items-center gap-2 bg-purple-50 rounded-xl px-4 py-3"><input type="radio" name="c_fase" value="Gestión automatizada" class="pf"> Gestión automatizada</label>
+      </div>
+    </fieldset>
+    <div><label class="lbl" for="c_justif">¿Por qué? Usa evidencias del caso *</label><textarea id="c_justif" class="fld pf"></textarea><p class="hint">Mínimo 60 caracteres.</p></div>
+    <div><label class="lbl" for="c_propia">¿Y tú? ¿En qué nivel está tu práctica o la de tu organización? *</label><textarea id="c_propia" class="fld pf"></textarea></div>
+    <div><label class="lbl" for="c_paso_hoy">El paso que doy hoy *</label><textarea id="c_paso_hoy" class="fld pf"></textarea><p class="hint">Mínimo 30 caracteres.</p></div>
+  </div>
+  <div class="navrow mt-6"></div>
+</section>
+
+<!-- ======= PASO 7: REVISIÓN Y ENVÍO ======= -->
+<section class="step hidden" data-step="7">
+  <div class="bg-purple-900 text-white sticker p-6 mb-6">
+    <h2 class="font-display font-bold text-3xl">Revisión y envío</h2>
+    <p class="mt-1">Revisa que todo esté completo, envía tu trabajo y luego descarga tu evidencia en PDF.</p>
+  </div>
+
+  <div id="resumen" class="grid md:grid-cols-2 gap-4 mb-6"></div>
+
+  <div class="bg-pink-500 text-white comic p-5 mb-6">
+    <p class="font-display font-bold text-xl mb-2">Criterios de éxito</p>
+    <ol class="list-decimal pl-6 space-y-1 text-sm">
+      <li><b>Diagnóstico técnico:</b> reconozco la RAM, los bits y el consumo de mi equipo, y explico la lentitud con la encimera, el aislamiento de pestañas y el thrashing.</li>
+      <li><b>Intervención con criterio:</b> propongo una acción para cada nivel de la triada y verifico los 64 bits y la placa antes de ampliar la RAM.</li>
+      <li><b>Herramienta correcta:</b> elijo y justifico la herramienta con la matriz de criterios y entiendo cuándo un atajo deja de servir.</li>
+      <li><b>Matriz funcional:</b> estructuro los 8 campos y aplico validación, formato condicional, filtros y CONTAR.SI.</li>
+      <li><b>Certificado conforme a la ley:</b> detecto los errores, distingo los tres documentos y redacto un certificado neutro con lo que exige el artículo 57 y sin lo que prohíbe el artículo 59.</li>
+      <li><b>Reflexión:</b> ubico a la empresa y me ubico a mí mismo en la triada de madurez, con un compromiso concreto.</li>
+    </ol>
+  </div>
+
+  <div class="bg-white sticker p-6">
+    <div class="flex flex-wrap gap-3">
+      <button type="button" id="btn-enviar" class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all">🚀 Enviar mi trabajo ▶</button>
+      <button type="button" id="btn-pdf" class="bg-gray-300 text-gray-600 font-bold py-3 px-6 rounded-xl shadow-md transition-all cursor-not-allowed" disabled>📄 Vista previa PDF / Imprimir ▶</button>
+      <button type="button" id="btn-json" class="bg-cyan-500 hover:bg-cyan-600 font-bold py-3 px-6 rounded-xl shadow-md transition-all">💾 Descargar JSON</button>
+      <label class="bg-lime-400 hover:bg-lime-500 font-bold py-3 px-6 rounded-xl shadow-md transition-all cursor-pointer">📂 Cargar JSON<input type="file" id="file-json" accept=".json,application/json" class="hidden"></label>
+      <button type="button" id="btn-reset" class="bg-orange-500 hover:bg-orange-600 font-bold py-3 px-6 rounded-xl shadow-md transition-all">🔄 Empezar de nuevo</button>
+    </div>
+    <p id="send-note" class="hint mt-3 font-bold text-pink-600"></p>
+    <p id="pdf-note" class="hint mt-1">La vista previa PDF se activa cuando tu envío quede confirmado.</p>
+  </div>
+
+  <!-- Campos estándar para el webhook (se llenan solos) -->
+  <textarea id="item-1" class="hidden" aria-hidden="true"></textarea>
+  <textarea id="item-2" class="hidden" aria-hidden="true"></textarea>
+  <textarea id="item-3" class="hidden" aria-hidden="true"></textarea>
+  <textarea id="item-4" class="hidden" aria-hidden="true"></textarea>
+  <textarea id="item-5" class="hidden" aria-hidden="true"></textarea>
+  <div class="navrow mt-6"></div>
+</section>
+</main>
+
+<footer class="bg-purple-900 text-purple-100 text-center text-sm py-6 mt-8">
+  <p class="font-display font-bold text-lg lowercase text-white">instituto i3</p>
+  <p><span class="text-orange-300 font-bold">inclusión</span> • <span class="text-cyan-300 font-bold">inflexión</span> • <span class="text-purple-300 font-bold">impacto</span></p>
+</footer>
+
+<!-- Botón subir -->
+<button type="button" id="to-top" aria-label="Volver arriba" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-white border-4 border-purple-200 shadow-lg font-extrabold text-purple-800">▲</button>
+
+<!-- Toast y modal -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none px-5 py-3 rounded-xl font-bold shadow-lg max-w-md text-center"></div>
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="bg-white sticker p-6 max-w-lg w-full">
+    <h3 id="modal-title" class="font-display font-bold text-2xl text-purple-800 mb-2"></h3>
+    <div id="modal-body" class="text-sm mb-4"></div>
+    <div id="modal-actions" class="flex flex-wrap gap-2 justify-end"></div>
+  </div>
+</div>
+
+<script>
+/* ================= CONFIGURACIÓN ================= */
+const ACTIVIDAD_ID = "Herramientas_ACT01";
+const STORAGE_KEY = "i3_Herramientas_ACT01_v1";
+const BACKUP_VERSION = 1;
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec";
+const STEPS = ["Registro","Caso","Momento A","Misión 1","Misión 2","Misión 3","Momento C","Revisión y envío"];
+const ESTADOS = ["1. En revisión","2. Citado a entrevista","3. Evaluación técnica","4. Seleccionado","5. No continúa"];
+const TAREAS = [
+  "Hacer el acta de la reunión de los lunes.",
+  "Llevar el registro de llegadas tarde del mes y sacar el total por persona.",
+  "Preguntarles a los 34 trabajadores qué día prefieren para la integración de fin de año.",
+  "Escribir la carta de bienvenida a un trabajador nuevo.",
+  "Controlar cuántos pedidos entregó cada conductor por semana."
+];
+const PESTANAS = [
+  ["Computrabajo: Auxiliar de bodega",520],["Computrabajo: Conductor repartidor",480],["Computrabajo: Vendedor tienda a tienda",610],
+  ["Computrabajo: Hoja de vida 1",350],["Computrabajo: Hoja de vida 2",330],["LinkedIn: inicio",780],["LinkedIn: perfil de candidato A",450],
+  ["LinkedIn: perfil de candidato B",430],["LinkedIn: mensajes",390],["elempleo: publicación de la vacante",560],["elempleo: lista de candidatos",720],
+  ["elempleo: hoja de vida 3",340],["elempleo: hoja de vida 4",310],["Gmail corporativo",420],["Google Sheets: matriz de candidatos en la nube (no se puede perder)",650]
+];
+const FRASES = [
+  "RECOMENDACIÓN LABORAL",
+  "A quien interese:",
+  "Por medio de la presente hacemos constar que el señor Hernando Castillo",
+  "trabajó con nosotros un tiempo como conductor.",
+  "Es una persona excelente, muy responsable y colaboradora,",
+  "aunque en 2023 tuvo un llamado de atención por llegar tarde.",
+  "Gana $2.300.000 mensuales.",
+  "Cordialmente,",
+  "Sandra",
+  "Distribuidora Doña Rosa",
+  "(Lo que le FALTA al documento: datos, partes o elementos que no aparecen)"
+];
+const PLANTILLA = `================================================================================
+                    [MEMBRETE CORPORATIVO DE LA EMPRESA]
+                    NIT: 900.XXX.XXX-X | Ciudad de Origen
+================================================================================
+
+EL SUSCRITO DIRECTOR DE TALENTO HUMANO DE [NOMBRE DE LA EMPRESA]
+
+CERTIFICA:
+
+Que el(la) señor(a) [NOMBRE COMPLETO DEL TRABAJADOR], identificado(a) con Cédula
+de Ciudadanía No. [NÚMERO DE DOCUMENTO] expedida en [CIUDAD], labora / laboró en
+nuestra organización desde el [FECHA DÍA/MES/AÑO DE INGRESO] hasta el [FECHA RETIRO
+O "LA FECHA ACTUAL"], mediante contrato de trabajo a término [TIPO DE CONTRATO],
+desempeñando el cargo de [DENOMINACIÓN DEL CARGO].
+
+Durante su vinculación laboral, el(la) colaborador(a) ha desarrollado / desarrolló
+las siguientes funciones principales:
+
+1. [Descripción clara y objetiva de la función 1]
+2. [Descripción clara y objetiva de la función 2]
+3. [Descripción clara y objetiva de la función 3]
+
+El salario mensual devengado a la fecha corresponde a la suma de [VALOR EN LETRAS]
+PESOS M/CTE ($[VALOR EN NÚMEROS]).
+
+La presente certificación se expide a solicitud del interesado en [CIUDAD], a los
+[DÍA] días del mes de [MES] de [AÑO].
+
+Cordialmente,
+
+________________________________________
+[NOMBRE DEL RESPONSABLE DE TH]
+Director de Talento Humano
+[Nombre de la Empresa]
+Teléfono de contacto: +57 (601) XXX-XXXX
+Correo electrónico: talentohumano@empresa.com
+================================================================================`;
+const REF_DATA = { a_ram:"4", a_cpu:"Intel Core i3, 2,1 GHz", a_bits:"32 bits", a_disco:"HDD de 500 GB, 92 % ocupado", a_memsaver:"Desactivado" };
+
+/* ================= ESTADO ================= */
+let state = { f:{}, step:0, enviado:false, enviadoEn:"", pdfOK:false };
+let saveTimer = null, sending = false, restaurando = false, reiniciando = false;
+const $ = id => document.getElementById(id);
+
+function loadState(){
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw){ const s = JSON.parse(raw); if (s && typeof s.f === 'object'){ state = Object.assign(state, s); if (typeof s.pdfOK !== 'boolean') state.pdfOK = !!s.enviado; } } }
+  catch(e){ /* almacenamiento no disponible */ }
+}
+function persist(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); flashSaved(); }
+  catch(e){ toast("No se pudo guardar en este navegador. Descarga tu respaldo JSON.", "warn"); }
+}
+function scheduleSave(){ if (reiniciando) return; clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ saveTimer = null; persist(); }, 500); }
+function flashSaved(){ const s = $('saved-ind'); s.style.opacity = 1; clearTimeout(s._t); s._t = setTimeout(()=> s.style.opacity = 0, 1200); }
+function v(k){ const x = state.f[k]; return (x === undefined || x === null) ? "" : String(x); }
+function len(k){ return v(k).trim().length; }
+
+/* ================= CONSTRUCCIÓN DINÁMICA ================= */
+function buildTareas(){
+  const box = $('tareas'); box.innerHTML = "";
+  TAREAS.forEach((t,i)=>{
+    const n = i+1;
+    const wrap = document.createElement('div'); wrap.className = "bg-purple-50 rounded-xl p-4 grid md:grid-cols-3 gap-3";
+    const p = document.createElement('p'); p.className = "md:col-span-3 font-bold"; p.textContent = n + ". " + t;
+    const sel = document.createElement('select'); sel.id = "a_t"+n+"_herr"; sel.className = "fld pf"; sel.setAttribute('aria-label', "Herramienta para la tarea "+n);
+    ["","Procesador de texto","Hoja de cálculo","Formulario"].forEach(o=>{ const op=document.createElement('option'); op.value=o; op.textContent=o||"Elige herramienta…"; sel.appendChild(op); });
+    const inp = document.createElement('input'); inp.id = "a_t"+n+"_just"; inp.className = "fld pf md:col-span-2"; inp.placeholder = "¿Por qué? (una línea)"; inp.setAttribute('aria-label', "Justificación de la tarea "+n);
+    wrap.append(p, sel, inp); box.appendChild(wrap);
+  });
+}
+function buildTabla15(){
+  const t = $('tabla-15'); let total = 0;
+  const head = document.createElement('tr'); ["#","Pestaña","Memoria"].forEach(h=>{ const th=document.createElement('th'); th.textContent=h; head.appendChild(th); }); t.appendChild(head);
+  PESTANAS.forEach((p,i)=>{ total += p[1]; const tr=document.createElement('tr'); [String(i+1), p[0], p[1]+" MB"].forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); }); t.appendChild(tr); });
+  const tr=document.createElement('tr'); const a=document.createElement('td'); const b=document.createElement('td'); b.innerHTML="<b>Total de Chrome</b>"; const c=document.createElement('td'); c.innerHTML="<b>7.340 MB ≈ 7,2 GB</b>"; tr.append(a,b,c); t.appendChild(tr);
+}
+function buildEncimera(){
+  const list = $('enc-list');
+  const items = [["Sistema operativo y servicios",2100],["Excel con la nómina",900]].concat(PESTANAS);
+  items.forEach((it,i)=>{
+    const lab = document.createElement('label'); lab.className = "flex items-center gap-2 bg-purple-50 rounded-lg px-2 py-1";
+    const cb = document.createElement('input'); cb.type="checkbox"; cb.checked = true; cb.dataset.mb = it[1]; cb.className="enc-cb";
+    const sp = document.createElement('span'); sp.textContent = it[0] + " (" + (it[1]>=1000 ? (it[1]/1000).toString().replace('.',',')+" GB" : it[1]+" MB") + ")";
+    lab.append(cb, sp); list.appendChild(lab);
+  });
+  list.addEventListener('change', updateEncimera); updateEncimera();
+}
+function updateEncimera(){
+  let mb = 0; document.querySelectorAll('.enc-cb').forEach(c=>{ if(c.checked) mb += Number(c.dataset.mb); });
+  const gb = mb/1000, pct = Math.min(100, gb/8*100), over = gb > 8;
+  const bar = $('enc-bar'); bar.style.width = pct + "%";
+  bar.className = "h-full transition-all " + (over ? "bg-pink-500" : "bg-lime-400");
+  $('enc-label').textContent = gb.toFixed(1).replace('.',',') + " GB pedidos de 8 GB" + (over ? " · ¡Usando el archivador (disco)! 🐢" : " · Cabe en la encimera ✓");
+}
+function buildFrases(){
+  const box = $('frases'); box.innerHTML = "";
+  FRASES.forEach((f,i)=>{
+    const row = document.createElement('div'); row.className = "phrase rounded-lg p-2 border border-dashed border-purple-200";
+    const lab = document.createElement('label'); lab.className = "flex gap-3 items-center cursor-pointer py-2"; lab.style.minHeight = "44px";
+    const cb = document.createElement('input'); cb.type="checkbox"; cb.id="m3_e"+i; cb.className="pf mt-1";
+    const sp = document.createElement('span'); sp.textContent = f; if (i===10) sp.className = "italic text-purple-700";
+    lab.append(cb, sp);
+    const j = document.createElement('input'); j.id = "m3_j"+i; j.className = "fld pf mt-2 hidden"; j.placeholder = "¿Qué norma o regla incumple?"; j.setAttribute('aria-label', "Justificación del error en la frase " + (i+1));
+    row.append(lab, j); box.appendChild(row);
+  });
+}
+function updateFrases(){
+  FRASES.forEach((f,i)=>{ const on = state.f["m3_e"+i] === true; const j=$("m3_j"+i); if(j) j.classList.toggle('hidden', !on); const row = $("m3_e"+i)?.closest('.phrase'); if(row){ row.classList.toggle('bg-yellow-100', on); } });
+}
+
+/* ================= MATRIZ ================= */
+function renderMatrix(){
+  const col = parseInt(v('m2_col_estado') || "0", 10);
+  const t = $('matriz'); t.innerHTML = "";
+  const thead = document.createElement('tr');
+  const th0 = document.createElement('th'); th0.textContent = "#"; thead.appendChild(th0);
+  for (let c=1;c<=8;c++){ const th=document.createElement('th'); const inp=document.createElement('input'); inp.id="m2_enc_"+c; inp.className="pf"; inp.placeholder="Encabezado "+c+(c===col?" (Estado)":""); inp.setAttribute('aria-label',"Encabezado columna "+c); inp.value=v("m2_enc_"+c); th.appendChild(inp); thead.appendChild(th); }
+  t.appendChild(thead);
+  for (let r=1;r<=8;r++){
+    const tr=document.createElement('tr'); tr.id="m2_row_"+r;
+    const td0=document.createElement('td'); td0.className="font-extrabold text-purple-800 text-center"; td0.textContent=r; tr.appendChild(td0);
+    for (let c=1;c<=8;c++){
+      const td=document.createElement('td'); const id="m2_r"+r+"_c"+c; let el;
+      if (c===col){
+        el=document.createElement('select'); const blank=document.createElement('option'); blank.value=""; blank.textContent="Estado…"; el.appendChild(blank);
+        ESTADOS.forEach(e=>{ const o=document.createElement('option'); o.value=e; o.textContent=e; el.appendChild(o); });
+        const cur=v(id); if(cur && ESTADOS.indexOf(cur)===-1){ const o=document.createElement('option'); o.value=cur; o.textContent=cur+" (revisar)"; el.appendChild(o); }
+        el.value=cur;
+      } else { el=document.createElement('input'); el.value=v(id); }
+      el.id=id; el.className="pf"; el.setAttribute('aria-label',"Fila "+r+", columna "+c);
+      td.appendChild(el); tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  updateMatrixUI();
+}
+function updateMatrixUI(){
+  const col = parseInt(v('m2_col_estado') || "0", 10);
+  const counts = {}; ESTADOS.forEach(e=>counts[e]=0);
+  for (let r=1;r<=8;r++){
+    const tr=$("m2_row_"+r); if(!tr) continue;
+    const est = col ? v("m2_r"+r+"_c"+col) : "";
+    if (counts[est] !== undefined) counts[est]++;
+    tr.style.background = est==="4. Seleccionado" ? "#d9f99d" : (est==="5. No continúa" ? "#e5e7eb" : "");
+  }
+  const panel=$('panel'); panel.innerHTML="";
+  ESTADOS.forEach(e=>{ const s=document.createElement('span'); s.className="bg-white text-purple-900 font-extrabold rounded-full px-3 py-1"; s.textContent=e+": "+counts[e]; panel.appendChild(s); });
+  if(!col){ const s=document.createElement('span'); s.className="text-yellow-300 font-bold"; s.textContent="Elige la columna de Estado para ver el conteo."; panel.appendChild(s); }
+}
+function matrixRowsUsed(){ const rows=[]; for(let r=1;r<=8;r++){ let any=false; for(let c=1;c<=8;c++){ if(v("m2_r"+r+"_c"+c).trim()) any=true; } if(any) rows.push(r); } return rows; }
+function matrixRowComplete(r){ for(let c=1;c<=8;c++){ if(!v("m2_r"+r+"_c"+c).trim()) return false; } return true; }
+function matrixTSV(){
+  const lines=[]; const h=[]; for(let c=1;c<=8;c++) h.push(v("m2_enc_"+c).replace(/\t|\n/g," ")); lines.push(h.join("\t"));
+  matrixRowsUsed().forEach(r=>{ const row=[]; for(let c=1;c<=8;c++) row.push(v("m2_r"+r+"_c"+c).replace(/\t|\n/g," ")); lines.push(row.join("\t")); });
+  return lines.join("\n");
+}
+
+/* ================= REACCIONES A CAMBIOS ================= */
+function applyEquipo(){
+  const ref = v('equipo_tipo') === "referencia";
+  $('ref-box').classList.toggle('hidden', !ref);
+  $('ref-q').classList.toggle('hidden', !ref);
+  Object.keys(REF_DATA).forEach(k=>{
+    const el=$(k);
+    if (ref){ el.value = REF_DATA[k]; state.f[k] = REF_DATA[k]; el.setAttribute('readonly',''); if(el.tagName==='SELECT') el.disabled = true; }
+    else { el.removeAttribute('readonly'); el.disabled = false; }
+  });
+}
+function afterChange(el){
+  const k = el.type==='radio' ? el.name : el.id;
+  if (k==='equipo_tipo'){
+    if (v('equipo_tipo')==="propio"){ Object.keys(REF_DATA).forEach(x=>{ if(state.f[x]===REF_DATA[x]){ state.f[x]=""; $(x).value=""; } }); }
+    applyEquipo();
+  }
+  if (k==='m2_col_estado') renderMatrix();
+  if (/^m2_(r\d+_c\d+|enc_\d+)$/.test(k)) updateMatrixUI();
+  if (/^m3_e\d+$/.test(k)) updateFrases();
+  if (k==='m2_formula'){ const f=v('m2_formula').toUpperCase(); $('formula-warn').classList.toggle('hidden', !f.trim() || f.includes('CONTAR.SI') || f.includes('COUNTIF')); }
+  if (el.classList.contains('err')) el.classList.remove('err');
+  updateProgress();
+}
+function onField(e){
+  const el = e.target;
+  if (!el.classList || !el.classList.contains('pf')) return;
+  if (el.type==='radio'){ if(!el.checked) return; state.f[el.name] = el.value; }
+  else if (el.type==='checkbox'){ state.f[el.id] = el.checked; }
+  else { state.f[el.id] = el.value; }
+  markEdited();
+  afterChange(el); scheduleSave();
+}
+function markEdited(){
+  if (restaurando || !state.pdfOK) return;
+  state.pdfOK = false; lockPDF();
+  toast("Hiciste cambios después de enviar. Vuelve a enviar tu trabajo para habilitar el PDF.", "warn");
+}
+function restoreFields(){
+  document.querySelectorAll('.pf').forEach(el=>{
+    const k = el.type==='radio' ? el.name : el.id; if (!(k in state.f)) return;
+    const val = state.f[k];
+    if (el.type==='radio') el.checked = (el.value === val);
+    else if (el.type==='checkbox') el.checked = !!val;
+    else el.value = val;
+  });
+}
+
+/* ================= VALIDACIÓN ================= */
+function req(k,min,label,step,out){ if (len(k) < (min||1)) out.push({step, id:k, msg: label + (min>1 ? " (mínimo "+min+" caracteres)" : "")}); }
+function validateStep(s){
+  const out=[];
+  if (s===0){
+    if (v('nombre').trim().split(/\s+/).filter(Boolean).length < 2) out.push({step:0,id:'nombre',msg:"Nombre completo (mínimo 2 palabras)"});
+    if (!/^\d{6,12}$/.test(v('documento').trim())) out.push({step:0,id:'documento',msg:"Documento de 6 a 12 dígitos, solo números"});
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo').trim())) out.push({step:0,id:'correo',msg:"Correo válido"});
+    req('programa',1,"Programa técnico",0,out);
+  }
+  if (s===2){
+    if (!v('equipo_tipo')) out.push({step:2,id:null,msg:"Elige qué equipo vas a analizar"});
+    req('a_ram',1,"RAM",2,out); req('a_cpu',1,"Procesador",2,out); req('a_bits',1,"Sistema (32 o 64 bits)",2,out); req('a_disco',1,"Disco",2,out); req('a_memsaver',1,"Ahorro de memoria",2,out);
+    req('a_pestanas',20,"Las 3 pestañas que más consumen",2,out);
+    if (v('equipo_tipo')==="referencia") req('a_ref_ram',10,"Pregunta del equipo de referencia",2,out);
+    for (let n=1;n<=5;n++){ req('a_t'+n+'_herr',1,"Herramienta de la tarea "+n,2,out); req('a_t'+n+'_just',10,"Justificación de la tarea "+n,2,out); }
+  }
+  if (s===3){
+    req('m1_calculo',1,"Memoria total pedida",3,out); req('m1_causa1',40,"Causa 1",3,out); req('m1_causa2',40,"Causa 2",3,out);
+    req('m1_n1',1,"Nivel 1",3,out); req('m1_n2',1,"Nivel 2",3,out); req('m1_exclusion',1,"Sitio siempre activo",3,out); req('m1_n3',1,"Nivel 3",3,out);
+    req('m1_verificacion',1,"Verificación antes de ampliar RAM",3,out); req('m1_dona_rosa',60,"Respuesta a Doña Rosa",3,out);
+  }
+  if (s===4){
+    req('m2_herramienta',1,"Herramienta elegida",4,out); req('m2_justif',80,"Justificación con 3 criterios",4,out); req('m2_atajo',1,"El atajo de Sandra",4,out);
+    for (let c=1;c<=8;c++){ if(!v('m2_enc_'+c).trim()){ out.push({step:4,id:'m2_enc_'+c,msg:"Los 8 encabezados de la matriz"}); break; } }
+    const col = v('m2_col_estado'); if(!col) out.push({step:4,id:'m2_col_estado',msg:"Columna de Estado de la matriz"});
+    let complete=0; for(let r=1;r<=8;r++){ if(matrixRowComplete(r)) complete++; }
+    if (complete < 6) out.push({step:4,id:null,msg:"Al menos 6 filas completas en la matriz (llevas "+complete+")"});
+    if (col){ const sinEstado = matrixRowsUsed().filter(r=>!v("m2_r"+r+"_c"+col)); if(sinEstado.length) out.push({step:4,id:null,msg:"Estado asignado en todas las filas usadas (faltan filas "+sinEstado.join(", ")+")"}); }
+    req('m2_funciones',80,"Las 4 funciones",4,out); req('m2_formula',1,"Fórmula de conteo",4,out); req('m2_citados',1,"Conteo de citados a entrevista",4,out);
+  }
+  if (s===5){
+    let marked=0, sinJust=0; FRASES.forEach((f,i)=>{ if(state.f["m3_e"+i]===true){ marked++; if(!v("m3_j"+i).trim()) sinJust++; } });
+    if (marked < 6) out.push({step:5,id:null,msg:"Marca al menos 6 errores (llevas "+marked+")"});
+    if (sinJust) out.push({step:5,id:null,msg:"Justifica cada frase marcada (faltan "+sinJust+")"});
+    req('m3_diferencia',80,"Diferencia entre los tres documentos",5,out); req('m3_tipo',1,"Documento que necesita Don Hernando",5,out); req('m3_certificado',400,"Certificado reescrito",5,out);
+  }
+  if (s===6){
+    if (!v('c_fase')) out.push({step:6,id:null,msg:"Fase de la Distribuidora Doña Rosa"});
+    req('c_justif',60,"Justificación con evidencias",6,out); req('c_propia',1,"Tu nivel",6,out); req('c_paso_hoy',30,"El paso que doy hoy",6,out);
+  }
+  return out;
+}
+const CHECK_STEPS = [0,2,3,4,5,6];
+function validateAll(){ let all=[]; CHECK_STEPS.forEach(s=> all = all.concat(validateStep(s))); return all; }
+function updateSendButton(){
+  const btn=$('btn-enviar'); if(!btn || sending) return;
+  const n = validateAll().length;
+  btn.disabled = n>0;
+  btn.className = n>0 ? "bg-gray-300 text-gray-600 font-bold py-3 px-6 rounded-xl shadow-md transition-all cursor-not-allowed" : "bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all";
+  $('send-note').textContent = n>0 ? "El botón Enviar se activa cuando completes todo. Te faltan "+n+" puntos: míralos en las tarjetas de arriba." : "";
+}
+function updateProgress(){
+  const done = CHECK_STEPS.filter(s=>validateStep(s).length===0).length;
+  const pct = Math.round(done / CHECK_STEPS.length * 100);
+  $('pct').textContent = pct; $('bar').style.width = pct + "%";
+  document.querySelectorAll('.tabbtn').forEach(b=>{ const s=Number(b.dataset.s); const ok = CHECK_STEPS.includes(s) && validateStep(s).length===0; b.querySelector('.ok').textContent = ok ? " ✓" : ""; });
+  if (state.step === 7) renderResumen();
+  updateSendButton();
+}
+
+/* ================= NAVEGACIÓN ================= */
+function buildTabs(){
+  const nav=$('tabs');
+  STEPS.forEach((s,i)=>{ const b=document.createElement('button'); b.type="button"; b.className="tabbtn whitespace-nowrap text-white font-bold text-sm px-3 py-2 rounded-lg hover:bg-purple-700"; b.dataset.s=i; b.innerHTML='<span class="lbl-t"></span><span class="ok text-lime-300"></span>'; b.querySelector('.lbl-t').textContent=(i)+". "+s; b.addEventListener('click',()=>showStep(i)); nav.appendChild(b); });
+  document.querySelectorAll('.navrow').forEach(row=>{
+    const s = Number(row.closest('.step').dataset.step);
+    row.className = "navrow mt-6 flex flex-wrap justify-between gap-3";
+    const prev=document.createElement('button'); prev.type="button"; prev.className="bg-white border-4 border-purple-200 font-bold py-3 px-6 rounded-xl"; prev.textContent = s>0 ? "◀ "+STEPS[s-1] : ""; if(s===0) prev.style.visibility="hidden"; prev.addEventListener('click',()=>showStep(s-1));
+    const next=document.createElement('button'); next.type="button"; next.className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all"; next.textContent = s<STEPS.length-1 ? "Siguiente: "+STEPS[s+1]+" ▶" : ""; if(s===STEPS.length-1) next.style.visibility="hidden"; next.addEventListener('click',()=>showStep(s+1));
+    row.append(prev,next);
+  });
+}
+function showStep(n){
+  n = Math.max(0, Math.min(STEPS.length-1, n));
+  document.querySelectorAll('.step').forEach(sec=> sec.classList.toggle('hidden', Number(sec.dataset.step)!==n));
+  document.querySelectorAll('.tabbtn').forEach(b=>{ if(Number(b.dataset.s)===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  state.step = n; scheduleSave();
+  if (n===7) renderResumen();
+  const main = document.querySelector('main'); const head = document.querySelector('header');
+  const headH = getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
+  window.scrollTo({top: n===0 ? 0 : Math.max(0, main.offsetTop - headH), behavior:'smooth'});
+}
+
+/* ================= RESUMEN ================= */
+function renderResumen(){
+  const box=$('resumen'); box.innerHTML="";
+  CHECK_STEPS.forEach(s=>{
+    const errs = validateStep(s);
+    const card=document.createElement('div'); card.className = "sticker p-4 " + (errs.length ? "bg-white" : "bg-lime-400");
+    const h=document.createElement('p'); h.className="font-display font-bold text-lg"; h.textContent = STEPS[s] + (errs.length ? " · pendiente" : " · completo ✓"); card.appendChild(h);
+    if (errs.length){
+      const ul=document.createElement('ul'); ul.className="list-disc pl-5 text-sm text-pink-700 font-bold";
+      errs.forEach(e=>{ const li=document.createElement('li'); li.textContent=e.msg; ul.appendChild(li); }); card.appendChild(ul);
+      const go=document.createElement('button'); go.type="button"; go.className="mt-2 bg-purple-700 text-white font-bold text-sm py-2 px-4 rounded-xl"; go.textContent="Ir a "+STEPS[s]+" ▶"; go.addEventListener('click',()=>{ showStep(s); markErrors(errs); }); card.appendChild(go);
+    }
+    box.appendChild(card);
+  });
+}
+function markErrors(errs){ errs.forEach(e=>{ if(e.id && $(e.id)) $(e.id).classList.add('err'); }); }
+
+/* ================= COMPOSICIÓN DE RESPUESTAS ================= */
+function frasesMarcadas(){ const out=[]; FRASES.forEach((f,i)=>{ if(state.f["m3_e"+i]===true) out.push({frase:f, justificacion:v("m3_j"+i)}); }); return out; }
+function composeItems(){
+  const L = (a,b)=> a + ": " + (b||"—");
+  const i1 = [
+    L("Equipo analizado", v('equipo_tipo')==="referencia" ? "Equipo de referencia (PC de recepción)" : "Mi propio equipo"),
+    L("RAM (GB)", v('a_ram')), L("Procesador", v('a_cpu')), L("Sistema", v('a_bits')), L("Disco", v('a_disco')), L("Ahorro de memoria de Chrome", v('a_memsaver')),
+    L("3 pestañas que más consumen", v('a_pestanas'))
+  ];
+  if (v('equipo_tipo')==="referencia") i1.push(L("¿Le serviría ampliar la RAM a 8 GB?", v('a_ref_ram')));
+  TAREAS.forEach((t,i)=>{ const n=i+1; i1.push("Tarea "+n+" ("+t+"): "+(v('a_t'+n+'_herr')||"—")+" · "+(v('a_t'+n+'_just')||"—")); });
+  const i2 = [
+    L("Memoria total pedida y cálculo", v('m1_calculo')), L("Causa 1", v('m1_causa1')), L("Causa 2", v('m1_causa2')),
+    L("Nivel 1 (síntoma)", v('m1_n1')), L("Nivel 2 (control temporal)", v('m1_n2')), L("Sitio siempre activo", v('m1_exclusion')),
+    L("Nivel 3 (solución sistémica)", v('m1_n3')), L("Verificación antes de ampliar RAM", v('m1_verificacion')), L("Respuesta a Doña Rosa", v('m1_dona_rosa'))
+  ];
+  const col = v('m2_col_estado');
+  const i3 = [
+    L("Herramienta elegida", v('m2_herramienta')), L("Justificación", v('m2_justif')), L("El atajo de Sandra", v('m2_atajo')),
+    L("Columna de Estado", col ? "Columna "+col : ""), "Matriz (TSV):\n" + matrixTSV(),
+    L("Las 4 funciones", v('m2_funciones')), L("Fórmula", v('m2_formula')), L("Citados a entrevista (de 120)", v('m2_citados'))
+  ];
+  const i4 = ["Errores detectados:"];
+  frasesMarcadas().forEach((e,k)=> i4.push((k+1)+". «"+e.frase+"» → "+(e.justificacion||"—")));
+  i4.push(L("Diferencia certificado / carta / recomendación", v('m3_diferencia')), L("Documento que necesita Don Hernando", v('m3_tipo')), "Certificado reescrito:\n" + v('m3_certificado'));
+  const i5 = [ L("Fase de la Distribuidora Doña Rosa", v('c_fase')), L("Justificación", v('c_justif')), L("Mi nivel", v('c_propia')), L("El paso que doy hoy", v('c_paso_hoy')) ];
+  $('item-1').value = i1.join("\n"); $('item-2').value = i2.join("\n"); $('item-3').value = i3.join("\n"); $('item-4').value = i4.join("\n"); $('item-5').value = i5.join("\n");
+  $('input-participantes').value = [v('nombre').trim(), "Doc. "+v('documento').trim(), v('correo').trim(), v('programa').trim()].join(" | ");
+}
+
+/* ================= WEBHOOK ================= */
+function getFormData() {
+  return {
+    materia: document.getElementById('input-materia')?.value || "Nombre de Materia",
+    actividad_id: document.getElementById('input-actividad-id')?.value || "ACT01",
+    grupo: document.getElementById('input-grupo')?.value || "",
+    participantes: document.getElementById('input-participantes')?.value || "",
+    item1: document.getElementById('item-1')?.value || "",
+    item2: document.getElementById('item-2')?.value || "",
+    item3: document.getElementById('item-3')?.value || "",
+    item4: document.getElementById('item-4')?.value || "",
+    item5: document.getElementById('item-5')?.value || "",
+    estado: "Entregado"
+  };
+}
+async function enviar(){
+  if (sending) return;
+  const errs = validateAll();
+  if (errs.length){ renderResumen(); markErrors(errs); toast("Aún faltan "+errs.length+" puntos. Revisa las tarjetas en rosado.", "warn"); return; }
+  const cert = v('m3_certificado');
+  if (/\[[^\]]*\]/.test(cert)){
+    const ok = await confirmModal("Tu certificado aún tiene [CORCHETES]", "Parece que quedaron partes de la plantilla sin reemplazar. ¿Quieres enviar así o volver a corregir?", "Enviar así", "Volver a corregir");
+    if (!ok){ showStep(5); $('m3_certificado').classList.add('err'); return; }
+  }
+  if (state.enviado){
+    const again = await confirmModal("Ya enviaste tu trabajo", "Tu trabajo ya fue enviado el "+state.enviadoEn+". ¿Quieres reenviarlo con tus cambios?", "Reenviar", "Cancelar");
+    if (!again) return;
+  }
+  sending = true; const btn=$('btn-enviar'); btn.disabled = true; btn.textContent = "Enviando…";
+  composeItems();
+  try {
+    await fetch(WEBHOOK_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(getFormData()) });
+    state.enviado = true; state.pdfOK = true; state.enviadoEn = new Date().toLocaleString('es-CO'); persist(); unlockPDF();
+    infoModal("¡Trabajo enviado! 🎉", "Tu trabajo fue enviado al sistema docente. Ahora haz clic en «Vista previa PDF / Imprimir», guarda el reporte y súbelo a la plataforma institucional. Como respaldo, descarga también tu JSON.");
+  } catch(e){
+    toast("No se pudo enviar: parece que no hay conexión. Tus respuestas siguen guardadas aquí. Inténtalo de nuevo y, mientras tanto, descarga tu JSON.", "warn");
+  } finally {
+    sending = false; btn.textContent = "🚀 Enviar mi trabajo ▶"; updateSendButton();
+  }
+}
+function lockPDF(){
+  const b=$('btn-pdf'); b.disabled=true; b.className="bg-gray-300 text-gray-600 font-bold py-3 px-6 rounded-xl shadow-md transition-all cursor-not-allowed";
+  $('pdf-note').textContent = state.enviado ? "Cambiaste respuestas después de enviar. Vuelve a enviar tu trabajo para habilitar el PDF." : "La vista previa PDF se activa cuando tu envío quede confirmado.";
+}
+function unlockPDF(){
+  const b=$('btn-pdf'); if(!state.pdfOK){ lockPDF(); return; }
+  b.disabled=false; b.className="bg-yellow-400 hover:bg-yellow-500 text-purple-900 font-bold py-3 px-6 rounded-xl shadow-md transition-all";
+  $('pdf-note').textContent = "Trabajo enviado el " + state.enviadoEn + ". Ya puedes abrir la vista previa PDF.";
+}
+
+/* ================= PDF ================= */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function box(label, val){ return '<div class="q"><p class="ql">'+esc(label)+'</p><div class="a">'+esc(val||"—")+'</div></div>'; }
+function openPreview(){
+  if (!state.pdfOK){ toast("Primero envía tu trabajo (o vuelve a enviarlo si hiciste cambios).", "warn"); return; }
+  composeItems();
+  const w = window.open('', '_blank');
+  if (!w){ toast("Tu navegador bloqueó la ventana. Permite ventanas emergentes e inténtalo otra vez.", "warn"); return; }
+  const col = v('m2_col_estado');
+  let mx = '<table class="mx"><tr>'; for(let c=1;c<=8;c++) mx += '<th>'+esc(v('m2_enc_'+c))+'</th>'; mx += '</tr>';
+  matrixRowsUsed().forEach(r=>{ mx += '<tr>'; for(let c=1;c<=8;c++) mx += '<td>'+esc(v('m2_r'+r+'_c'+c))+'</td>'; mx += '</tr>'; }); mx += '</table>';
+  let tareas = ""; TAREAS.forEach((t,i)=>{ const n=i+1; tareas += box("Tarea "+n+": "+t, (v('a_t'+n+'_herr')||"—")+" · "+(v('a_t'+n+'_just')||"—")); });
+  let errores = ""; frasesMarcadas().forEach((e,k)=>{ errores += box("Error "+(k+1)+": «"+e.frase+"»", e.justificacion); });
+  const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reporte '+esc(ACTIVIDAD_ID)+' - '+esc(v('nombre'))+'</title><style>'+
+    '@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;margin:32px;line-height:1.45;font-size:13px;overflow-wrap:anywhere;word-break:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    'h1{color:#1e40af;font-size:22px;margin:0 0 6px}h2{color:#1e40af;font-size:17px;border-bottom:2px solid #1e40af;padding-bottom:4px;margin-top:26px}'+
+    '.meta{border:1px solid #999;padding:10px;border-radius:6px;margin:12px 0}.meta p{margin:2px 0}'+
+    '.q{border:1px solid #bbb;border-radius:6px;padding:8px 10px;margin:8px 0;page-break-inside:avoid;break-inside:avoid}.ql{font-weight:bold;margin:0 0 4px}.a{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}'+
+    'table.mx{border-collapse:collapse;width:100%;font-size:11px;margin:8px 0;table-layout:fixed}table.mx th,table.mx td{border:1px solid #888;padding:4px;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}table.mx th{background:#e8edfb}'+
+    '.cert{font-family:"Courier New",monospace;font-size:11px}.btn{background:#1e40af;color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:14px;cursor:pointer;margin-bottom:16px}'+
+    '@media (max-width:600px){body{margin:12px}table.mx{font-size:9px}}@media print{.no-print{display:none !important}body{margin:0}h2{page-break-after:avoid;break-after:avoid}}'+
+    '</style></head><body>'+
+    '<button class="btn no-print" onclick="window.print()">Imprimir o Guardar como PDF</button>'+
+    '<h1>Detective digital en tu primer día de Talento Humano</h1>'+
+    '<div class="meta"><p><b>Institución:</b> Instituto i3</p><p><b>Materia:</b> '+esc($('input-materia').value)+'</p><p><b>ID de la actividad:</b> '+esc(ACTIVIDAD_ID)+'</p>'+
+    '<p><b>Estudiante:</b> '+esc(v('nombre'))+'</p><p><b>Documento:</b> '+esc(v('documento'))+'</p><p><b>Correo:</b> '+esc(v('correo'))+'</p><p><b>Programa:</b> '+esc(v('programa'))+'</p><p><b>Grupo:</b> '+esc(v('input-grupo')||"—")+'</p>'+
+    '<p><b>Enviado:</b> '+esc(state.enviadoEn)+'</p></div>'+
+    '<h2>Momento A · Ficha diagnóstica de mi equipo</h2>'+
+    box("Equipo analizado", v('equipo_tipo')==="referencia" ? "Equipo de referencia (PC de recepción)" : "Mi propio equipo")+
+    box("RAM (GB)", v('a_ram'))+box("Procesador", v('a_cpu'))+box("Sistema", v('a_bits'))+box("Disco", v('a_disco'))+box("Ahorro de memoria de Chrome", v('a_memsaver'))+box("Las 3 pestañas que más consumen", v('a_pestanas'))+
+    (v('equipo_tipo')==="referencia" ? box("¿Le serviría ampliar la RAM a 8 GB?", v('a_ref_ram')) : "")+tareas+
+    '<h2>Misión 1 · El PC lento</h2>'+
+    box("Memoria total pedida y cálculo", v('m1_calculo'))+box("Causa 1", v('m1_causa1'))+box("Causa 2", v('m1_causa2'))+box("Nivel 1 · Atacar el síntoma", v('m1_n1'))+box("Nivel 2 · Control temporal", v('m1_n2'))+box("Sitio siempre activo", v('m1_exclusion'))+box("Nivel 3 · Solución sistémica", v('m1_n3'))+box("Verificación antes de ampliar la RAM", v('m1_verificacion'))+box("Respuesta a Doña Rosa", v('m1_dona_rosa'))+
+    '<h2>Misión 2 · Los 120 candidatos</h2>'+
+    box("Herramienta elegida", v('m2_herramienta'))+box("Justificación", v('m2_justif'))+box("El atajo de Sandra", v('m2_atajo'))+
+    '<div class="q"><p class="ql">Matriz de control de candidatos'+(col?' (Estado en la columna '+esc(col)+')':'')+'</p>'+mx+'</div>'+
+    box("Las 4 funciones", v('m2_funciones'))+box("Fórmula", v('m2_formula'))+box("Citados a entrevista (de 120)", v('m2_citados'))+
+    '<h2>Misión 3 · El certificado para el banco</h2>'+errores+
+    box("Diferencia entre certificado, carta laboral y recomendación", v('m3_diferencia'))+box("Documento que necesita Don Hernando", v('m3_tipo'))+
+    '<div class="q"><p class="ql">Certificado reescrito</p><div class="a cert">'+esc(v('m3_certificado'))+'</div></div>'+
+    '<h2>Momento C · Cierre</h2>'+
+    box("Fase de la Distribuidora Doña Rosa", v('c_fase'))+box("Justificación", v('c_justif'))+box("Mi nivel", v('c_propia'))+box("El paso que doy hoy", v('c_paso_hoy'))+
+    '</body></html>';
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ================= JSON ================= */
+function downloadBackup(){
+  const data = { actividad_id: ACTIVIDAD_ID, version: BACKUP_VERSION, guardado: new Date().toISOString(), estado: state };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const nom = (v('nombre').trim() || "estudiante").replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ]+/g,"_");
+  a.download = ACTIVIDAD_ID + "_" + nom + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast("Respaldo descargado ✓", "ok");
+}
+function handleFileUpload(ev){
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || data.actividad_id !== ACTIVIDAD_ID || !data.estado || typeof data.estado.f !== 'object') throw new Error("archivo");
+      state = Object.assign({ f:{}, step:0, enviado:false, enviadoEn:"" }, data.estado); state.pdfOK = false;
+      persist(); restaurando = true; restoreFields(); applyEquipo(); renderMatrix(); updateFrases(); restaurando = false; lockPDF(); updateProgress(); showStep(state.step||0);
+      toast("Avance restaurado ✓. Si ya habías enviado, vuelve a enviar para habilitar el PDF.", "ok");
+    } catch(e){ toast("Ese archivo no es un respaldo válido de esta actividad.", "warn"); }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+
+/* ================= RESET ================= */
+async function resetAll(){
+  const a = await confirmModal("¿Empezar de nuevo?", "Se borrarán todas tus respuestas de este navegador. Te recomendamos descargar tu JSON antes.", "Sí, borrar", "Cancelar");
+  if (!a) return;
+  const b = await confirmModal("Confirmación final", "Esta acción no se puede deshacer. ¿Seguro que quieres borrar todo?", "Borrar todo", "No, volver");
+  if (!b) return;
+  reiniciando = true; clearTimeout(saveTimer); saveTimer = null;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  location.reload();
+}
+
+/* ================= UI: TOAST Y MODAL ================= */
+function toast(msg, kind){
+  const t=$('toast'); t.textContent = msg;
+  t.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl font-bold shadow-lg max-w-md text-center " + (kind==="ok" ? "bg-lime-400 text-purple-900" : "bg-pink-500 text-white");
+  t.style.opacity = 1; clearTimeout(t._t); t._t = setTimeout(()=> t.style.opacity = 0, 3800);
+}
+function openModal(title, body, actions){
+  $('modal-title').textContent = title; $('modal-body').textContent = body;
+  const box=$('modal-actions'); box.innerHTML="";
+  actions.forEach(a=>{ const b=document.createElement('button'); b.type="button"; b.textContent=a.label; b.className = a.primary ? "bg-purple-700 hover:bg-purple-800 text-white font-bold py-2 px-5 rounded-xl" : "bg-white border-4 border-purple-200 font-bold py-2 px-5 rounded-xl"; b.addEventListener('click', ()=>{ closeModal(); a.fn(); }); box.appendChild(b); });
+  const m=$('modal'); m.classList.remove('hidden'); m.classList.add('flex'); box.lastChild && box.lastChild.focus();
+}
+function closeModal(){ const m=$('modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function confirmModal(title, body, yes, no){ return new Promise(res=> openModal(title, body, [{label:no, fn:()=>res(false)},{label:yes, primary:true, fn:()=>res(true)}])); }
+function infoModal(title, body){ openModal(title, body, [{label:"Entendido ▶", primary:true, fn:()=>{}}]); }
+document.addEventListener('keydown', e=>{ if(e.key==="Escape" && !$('modal').classList.contains('hidden')){ const btns=$('modal-actions').querySelectorAll('button'); if(btns[0]) btns[0].click(); } });
+
+/* ================= INICIO ================= */
+function init(){
+  loadState();
+  buildTabs(); buildTareas(); buildTabla15(); buildEncimera(); buildFrases();
+  restaurando = true; restoreFields(); applyEquipo(); renderMatrix(); updateFrases(); restaurando = false;
+  if (v('m2_formula')) afterChange($('m2_formula'));
+  document.addEventListener('input', onField); document.addEventListener('change', onField);
+  const flush = ()=>{ if (saveTimer && !reiniciando){ clearTimeout(saveTimer); saveTimer=null; persist(); } };
+  window.addEventListener('pagehide', flush); window.addEventListener('beforeunload', flush);
+  document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='hidden') flush(); });
+  $('btn-verificar').addEventListener('click', ()=>{ const n=Number(v('m2_citados')); const m=$('verif-msg'); if(!v('m2_citados')){ m.textContent="Escribe primero tu número."; return; } m.textContent = n===31 ? "¡Exacto! Son 31. Con CONTAR.SI no hay que contar con el dedo. ✓" : "Casi. Revisa la tabla del conteo real: compara tu número con «Citado a entrevista»."; m.className = "hint font-bold " + (n===31 ? "text-green-700" : "text-pink-600"); });
+  $('btn-plantilla').addEventListener('click', async ()=>{ const ta=$('m3_certificado'); if (ta.value.trim()){ const ok = await confirmModal("¿Reemplazar tu texto?", "Ya escribiste algo en el certificado. Si cargas la plantilla, se reemplaza.", "Cargar plantilla", "Cancelar"); if(!ok) return; } ta.value = PLANTILLA; state.f.m3_certificado = PLANTILLA; markEdited(); scheduleSave(); updateProgress(); toast("Plantilla cargada. Reemplaza los [CORCHETES] con los datos reales.", "ok"); });
+  $('btn-enviar').addEventListener('click', enviar);
+  $('btn-pdf').addEventListener('click', openPreview);
+  $('btn-json').addEventListener('click', downloadBackup);
+  $('file-json').addEventListener('change', handleFileUpload);
+  $('btn-reset').addEventListener('click', resetAll);
+  $('to-top').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  unlockPDF(); updateProgress(); showStep(state.step || 0);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
