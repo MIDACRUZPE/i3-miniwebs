@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-yellow-400">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Despliegue Local y Soberanía de Datos - Instituto i3</title>
+    
+    
+    
+
+    <style>
+        html { -webkit-text-size-adjust: 100%; }
+        main, section, header, footer, nav, article { min-width: 0; max-width: 100%; }
+        h1, h2, h3, h4, h5, p, label, li, span, strong, td, th, #submit-feedback, #req-hint, #step1-status-msg, pre, #cli-output, #json-output { overflow-wrap: anywhere; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .sr-only-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        label:focus-within, button:focus-visible, .step-tab:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+        @media (max-width: 47.99em) {
+            input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea { font-size: 16px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+        .sticker-shadow {
+            box-shadow: 0 8px 0 rgba(17, 24, 39, 0.25);
+        }
+        .sticker-shadow-sm {
+            box-shadow: 0 4px 0 rgba(17, 24, 39, 0.2);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b4b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7e22ce;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9333ea;
+        }
+    </style>
+<style>*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*/
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: Fira Code, ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+.container {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.collapse {
+  visibility: collapse;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.right-4 {
+  right: 1rem;
+}
+
+.top-4 {
+  top: 1rem;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-1\.5 {
+  margin-bottom: 0.375rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-5 {
+  margin-bottom: 1.25rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mr-1 {
+  margin-right: 0.25rem;
+}
+
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-1\.5 {
+  margin-top: 0.375rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.flex {
+  display: flex;
+}
+
+.table {
+  display: table;
+}
+
+.grid {
+  display: grid;
+}
+
+.hidden {
+  display: none;
+}
+
+.h-5 {
+  height: 1.25rem;
+}
+
+.h-52 {
+  height: 13rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-64 {
+  height: 16rem;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.min-w-0 {
+  min-width: 0px;
+}
+
+.min-w-\[860px\] {
+  min-width: 860px;
+}
+
+.max-w-7xl {
+  max-width: 80rem;
+}
+
+.max-w-\[calc\(100vw-2rem\)\] {
+  max-width: calc(100vw - 2rem);
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+.shrink-0 {
+  flex-shrink: 0;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.border-collapse {
+  border-collapse: collapse;
+}
+
+.translate-x-full {
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.list-inside {
+  list-style-position: inside;
+}
+
+.list-decimal {
+  list-style-type: decimal;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.25rem;
+}
+
+.gap-1\.5 {
+  gap: 0.375rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-2\.5 {
+  gap: 0.625rem;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.75rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.75rem * calc(1 - var(--tw-space-x-reverse)));
+}
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
+}
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
+
+.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+.break-all {
+  word-break: break-all;
+}
+
+.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-2 {
+  border-width: 2px;
+}
+
+.border-4 {
+  border-width: 4px;
+}
+
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+
+.border-b-4 {
+  border-bottom-width: 4px;
+}
+
+.border-t {
+  border-top-width: 1px;
+}
+
+.border-t-2 {
+  border-top-width: 2px;
+}
+
+.border-t-4 {
+  border-top-width: 4px;
+}
+
+.border-black\/10 {
+  border-color: rgb(0 0 0 / 0.1);
+}
+
+.border-black\/20 {
+  border-color: rgb(0 0 0 / 0.2);
+}
+
+.border-lime-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(163 230 53 / var(--tw-border-opacity, 1));
+}
+
+.border-orange-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(249 115 22 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(126 34 206 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(107 33 168 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-900 {
+  --tw-border-opacity: 1;
+  border-color: rgb(88 28 135 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-950 {
+  --tw-border-opacity: 1;
+  border-color: rgb(59 7 100 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+}
+
+.border-white {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+
+.border-white\/60 {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.border-yellow-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(250 204 21 / var(--tw-border-opacity, 1));
+}
+
+.bg-cyan-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(6 182 212 / var(--tw-bg-opacity, 1));
+}
+
+.bg-cyan-500\/10 {
+  background-color: rgb(6 182 212 / 0.1);
+}
+
+.bg-cyan-500\/15 {
+  background-color: rgb(6 182 212 / 0.15);
+}
+
+.bg-cyan-500\/20 {
+  background-color: rgb(6 182 212 / 0.2);
+}
+
+.bg-cyan-500\/30 {
+  background-color: rgb(6 182 212 / 0.3);
+}
+
+.bg-lime-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(163 230 53 / var(--tw-bg-opacity, 1));
+}
+
+.bg-lime-400\/25 {
+  background-color: rgb(163 230 53 / 0.25);
+}
+
+.bg-orange-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 146 60 / var(--tw-bg-opacity, 1));
+}
+
+.bg-orange-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 115 22 / var(--tw-bg-opacity, 1));
+}
+
+.bg-orange-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 88 12 / var(--tw-bg-opacity, 1));
+}
+
+.bg-pink-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 72 153 / var(--tw-bg-opacity, 1));
+}
+
+.bg-pink-500\/15 {
+  background-color: rgb(236 72 153 / 0.15);
+}
+
+.bg-pink-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(219 39 119 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(126 34 206 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 33 168 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(88 28 135 / var(--tw-bg-opacity, 1));
+}
+
+.bg-purple-900\/60 {
+  background-color: rgb(88 28 135 / 0.6);
+}
+
+.bg-purple-950 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 7 100 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(148 163 184 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-950 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(2 6 23 / var(--tw-bg-opacity, 1));
+}
+
+.bg-teal-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(45 212 191 / var(--tw-bg-opacity, 1));
+}
+
+.bg-teal-400\/20 {
+  background-color: rgb(45 212 191 / 0.2);
+}
+
+.bg-teal-400\/25 {
+  background-color: rgb(45 212 191 / 0.25);
+}
+
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-yellow-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1));
+}
+
+.bg-yellow-400\/25 {
+  background-color: rgb(250 204 21 / 0.25);
+}
+
+.bg-yellow-400\/30 {
+  background-color: rgb(250 204 21 / 0.3);
+}
+
+.bg-yellow-400\/40 {
+  background-color: rgb(250 204 21 / 0.4);
+}
+
+.p-0\.5 {
+  padding: 0.125rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-2\.5 {
+  padding: 0.625rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-3\.5 {
+  padding: 0.875rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-5 {
+  padding: 1.25rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
+}
+
+.pt-4 {
+  padding-top: 1rem;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.font-mono {
+  font-family: Fira Code, ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace;
+}
+
+.font-sans {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-\[11px\] {
+  font-size: 11px;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extrabold {
+  font-weight: 800;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.leading-relaxed {
+  line-height: 1.625;
+}
+
+.leading-tight {
+  line-height: 1.25;
+}
+
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.text-cyan-200 {
+  --tw-text-opacity: 1;
+  color: rgb(165 243 252 / var(--tw-text-opacity, 1));
+}
+
+.text-cyan-300 {
+  --tw-text-opacity: 1;
+  color: rgb(103 232 249 / var(--tw-text-opacity, 1));
+}
+
+.text-lime-300 {
+  --tw-text-opacity: 1;
+  color: rgb(190 242 100 / var(--tw-text-opacity, 1));
+}
+
+.text-lime-400 {
+  --tw-text-opacity: 1;
+  color: rgb(163 230 53 / var(--tw-text-opacity, 1));
+}
+
+.text-lime-900 {
+  --tw-text-opacity: 1;
+  color: rgb(54 83 20 / var(--tw-text-opacity, 1));
+}
+
+.text-orange-300 {
+  --tw-text-opacity: 1;
+  color: rgb(253 186 116 / var(--tw-text-opacity, 1));
+}
+
+.text-orange-400 {
+  --tw-text-opacity: 1;
+  color: rgb(251 146 60 / var(--tw-text-opacity, 1));
+}
+
+.text-orange-600 {
+  --tw-text-opacity: 1;
+  color: rgb(234 88 12 / var(--tw-text-opacity, 1));
+}
+
+.text-pink-600 {
+  --tw-text-opacity: 1;
+  color: rgb(219 39 119 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-800 {
+  --tw-text-opacity: 1;
+  color: rgb(107 33 168 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-900 {
+  --tw-text-opacity: 1;
+  color: rgb(88 28 135 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-950 {
+  --tw-text-opacity: 1;
+  color: rgb(59 7 100 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-200 {
+  --tw-text-opacity: 1;
+  color: rgb(226 232 240 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-300 {
+  --tw-text-opacity: 1;
+  color: rgb(203 213 225 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-400 {
+  --tw-text-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-600 {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-700 {
+  --tw-text-opacity: 1;
+  color: rgb(51 65 85 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-800 {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-900 {
+  --tw-text-opacity: 1;
+  color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-950 {
+  --tw-text-opacity: 1;
+  color: rgb(2 6 23 / var(--tw-text-opacity, 1));
+}
+
+.text-teal-700 {
+  --tw-text-opacity: 1;
+  color: rgb(15 118 110 / var(--tw-text-opacity, 1));
+}
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.text-white\/90 {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.text-yellow-300 {
+  --tw-text-opacity: 1;
+  color: rgb(253 224 71 / var(--tw-text-opacity, 1));
+}
+
+.text-yellow-400 {
+  --tw-text-opacity: 1;
+  color: rgb(250 204 21 / var(--tw-text-opacity, 1));
+}
+
+.accent-pink-500 {
+  accent-color: #ec4899;
+}
+
+.accent-purple-800 {
+  accent-color: #6b21a8;
+}
+
+.opacity-90 {
+  opacity: 0.9;
+}
+
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.outline {
+  outline-style: solid;
+}
+
+.ring-4 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.ring-yellow-300 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(253 224 71 / var(--tw-ring-opacity, 1));
+}
+
+.drop-shadow {
+  --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.duration-500 {
+  transition-duration: 500ms;
+}
+
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover\:bg-cyan-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 211 238 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-cyan-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 254 255 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-lime-300:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(190 242 100 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-orange-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 88 12 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-purple-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 33 168 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-slate-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}
+
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus\:ring-4:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.focus\:ring-yellow-400:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(250 204 21 / var(--tw-ring-opacity, 1));
+}
+
+@media (min-width: 640px) {
+  .sm\:max-w-md {
+    max-width: 28rem;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sm\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .sm\:text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .sm\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .sm\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:hidden {
+    display: none;
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .md\:justify-end {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .lg\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}</style></head>
+<body class="min-h-screen font-sans font-bold text-slate-900 bg-yellow-400 flex flex-col justify-between">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed top-4 right-4 z-50 transform translate-x-full transition-transform duration-300 ease-in-out bg-purple-900 text-white border-4 border-white rounded-2xl p-4 shadow-2xl flex items-center gap-3 max-w-[calc(100vw-2rem)] sm:max-w-md">
+        <span id="toast-icon" aria-hidden="true" class="text-xl">ℹ️</span>
+        <span id="toast-message" class="text-xs font-extrabold">Notificación del sistema</span>
+    </div>
+
+    <!-- NAVBAR INSTITUTO I3 -->
+    <header class="bg-purple-900 text-white border-b-4 border-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 min-w-0 max-w-full">
+                <div class="bg-yellow-400 text-purple-900 px-3 py-2 rounded-2xl border-4 border-white font-extrabold text-xl tracking-wider shadow-md">
+                    i3
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold text-white uppercase tracking-wide">Instituto i3</h1>
+                    <p class="text-xs text-yellow-400 font-bold">Herramientas Informáticas 2 — Despliegue Local, Soberanía y Evaluación</p>
+                </div>
+            </div>
+            
+            <!-- Global Utilities (JSON Backup / Restore) -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span id="autosave-badge" role="status" class="bg-purple-800 text-white text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-white shadow-md">● Autoguardado activo</span>
+                <button type="button" onclick="downloadBackup()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl border-2 border-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+                    <span aria-hidden="true">⬇</span> Descargar JSON
+                </button>
+                <label class="bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl border-2 border-white shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+                    <span aria-hidden="true">⬆</span> Cargar JSON
+                    <input type="file" id="jsonInput" onchange="handleFileUpload(event)" class="sr-only-file" accept=".json,application/json">
+                </label>
+                <button type="button" id="btn-reset" aria-label="Reiniciar datos" onclick="clearForm()" class="bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-3 py-2 rounded-xl border-2 border-white shadow-md transition-all cursor-pointer" title="Reiniciar datos">
+                    <span aria-hidden="true">🔄</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6">
+
+        <!-- RUTA DE TRABAJO AUTÓNOMO (GUÍA PASO A PASO) -->
+        <section class="bg-cyan-500 border-4 border-white shadow-lg rounded-2xl p-5 text-slate-950">
+            <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-purple-900 text-yellow-400 px-3 py-1 rounded-xl border-2 border-white text-xs font-extrabold uppercase tracking-wider">Ruta de Trabajo Autónomo</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-white drop-shadow">¿Cómo completar esta guía interactiva?</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white rounded-3xl border-2 border-black/10 p-3.5 shadow-md">
+                    <span class="inline-block bg-purple-800 text-white font-extrabold px-2.5 py-0.5 rounded-lg mb-1">Etapa A</span>
+                    <p class="font-bold text-slate-800">Lectura del Caso Pyme y la Base Teórica (Módulo 0 y Diagnóstico).</p>
+                </div>
+                <div class="bg-white rounded-3xl border-2 border-black/10 p-3.5 shadow-md">
+                    <span class="inline-block bg-purple-800 text-white font-extrabold px-2.5 py-0.5 rounded-lg mb-1">Etapa B</span>
+                    <p class="font-bold text-slate-800">Diligenciamiento guiado de la simulación y de las respuestas en las cajas asignadas.</p>
+                </div>
+                <div class="bg-white rounded-3xl border-2 border-black/10 p-3.5 shadow-md">
+                    <span class="inline-block bg-orange-500 text-white font-extrabold px-2.5 py-0.5 rounded-lg mb-1">Etapa C (Obligatoria)</span>
+                    <p class="font-bold text-slate-800">Hacer clic en <strong>"Enviar Trabajo"</strong> para transmitir las respuestas al sistema docente en Google Sheets.</p>
+                </div>
+                <div class="bg-white rounded-3xl border-2 border-black/10 p-3.5 shadow-md">
+                    <span class="inline-block bg-lime-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-lg mb-1">Etapa D (Evidencia)</span>
+                    <p class="font-bold text-slate-800">Hacer clic en <strong>"Exportar a PDF / Imprimir"</strong> para guardar el reporte e ingresar la evidencia en la plataforma institucional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 0 / DATOS DEL TALLER -->
+        <section class="bg-purple-800 border-4 border-white shadow-lg rounded-2xl p-5 text-white">
+            <div class="flex items-center gap-2 mb-4">
+                <span aria-hidden="true" class="text-yellow-400 text-xl">🆔</span>
+                <h2 class="text-base font-extrabold uppercase tracking-wide text-yellow-400">Datos de Registro del Taller</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div>
+                    <label for="input-actividad-id" class="block text-xs font-extrabold text-yellow-400 mb-1">ID Actividad (Fijo)</label>
+                    <input type="text" id="input-actividad-id" name="actividad_id" value="I3Herramientas2_ACT01" readonly class="w-full bg-purple-950 border-2 border-white/60 rounded-xl px-3 py-2 text-xs font-mono font-extrabold text-lime-400 opacity-90 cursor-not-allowed">
+                </div>
+                <div>
+                    <label for="input-materia" class="block text-xs font-extrabold text-yellow-400 mb-1">Asignatura / Materia</label>
+                    <input type="text" id="input-materia" oninput="saveData()" value="Herramientas Informáticas 2" readonly class="w-full bg-purple-950 border-2 border-white/60 rounded-xl px-3 py-2 text-xs font-extrabold text-white cursor-not-allowed">
+                </div>
+                <div>
+                    <label for="input-grupo" class="block text-xs font-extrabold text-yellow-400 mb-1">Grupo / Ficha / Jornada</label>
+                    <input type="text" id="input-grupo" maxlength="200" autocomplete="off" oninput="saveData()" placeholder="Ej: Auxiliar Admin - Sábados" class="w-full bg-white border-2 border-purple-950 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400">
+                </div>
+                <div>
+                    <label for="input-participantes" class="block text-xs font-extrabold text-yellow-400 mb-1">Participantes (Nombre Completo)</label>
+                    <input type="text" id="input-participantes" maxlength="300" autocomplete="name" oninput="saveData()" placeholder="Ej: Ana Gómez, Carlos Ruiz" class="w-full bg-white border-2 border-purple-950 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400">
+                </div>
+                <div>
+                    <label for="id_docente" class="block text-xs font-extrabold text-yellow-400 mb-1">Docente / Facilitador</label>
+                    <input type="text" id="id_docente" readonly value="Miguel Cruz" class="w-full bg-purple-950 border-2 border-white/60 rounded-xl px-3 py-2 text-xs font-extrabold text-cyan-300 cursor-not-allowed">
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE NAVEGACIÓN DE PASOS -->
+        <nav>
+            <ol class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-center text-xs font-extrabold">
+                <li id="step-tab-0" role="button" tabindex="0" class="step-tab bg-purple-900 text-white py-3 px-2 rounded-2xl border-4 border-white shadow-lg flex items-center justify-center gap-1.5 cursor-pointer transition-all" onclick="goToStep(0)">
+                    <span class="w-6 h-6 rounded-full bg-yellow-400 text-purple-950 font-extrabold flex items-center justify-center text-xs shrink-0">0</span>
+                    <span class="leading-tight">Contexto</span>
+                </li>
+                <li id="step-tab-1" role="button" tabindex="0" class="step-tab bg-white text-purple-900 py-3 px-2 rounded-2xl border-4 border-purple-900 shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all" onclick="goToStep(1)">
+                    <span class="w-6 h-6 rounded-full bg-purple-800 text-white font-extrabold flex items-center justify-center text-xs shrink-0">1</span>
+                    <span class="leading-tight">Diagnóstico (2 Casos)</span>
+                </li>
+                <li id="step-tab-2" role="button" tabindex="0" class="step-tab bg-white text-purple-900 py-3 px-2 rounded-2xl border-4 border-purple-900 shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all" onclick="goToStep(2)">
+                    <span class="w-6 h-6 rounded-full bg-purple-800 text-white font-extrabold flex items-center justify-center text-xs shrink-0">2</span>
+                    <span class="leading-tight">Servidor & Consola</span>
+                </li>
+                <li id="step-tab-3" role="button" tabindex="0" class="step-tab bg-white text-purple-900 py-3 px-2 rounded-2xl border-4 border-purple-900 shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all" onclick="goToStep(3)">
+                    <span class="w-6 h-6 rounded-full bg-purple-800 text-white font-extrabold flex items-center justify-center text-xs shrink-0">3</span>
+                    <span class="leading-tight">Auditoría y Rúbrica</span>
+                </li>
+                <li id="step-tab-4" role="button" tabindex="0" class="step-tab bg-white text-purple-900 py-3 px-2 rounded-2xl border-4 border-purple-900 shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all" onclick="goToStep(4)">
+                    <span class="w-6 h-6 rounded-full bg-purple-800 text-white font-extrabold flex items-center justify-center text-xs shrink-0">4</span>
+                    <span class="leading-tight">Envío y PDF</span>
+                </li>
+            </ol>
+        </nav>
+
+        <!-- WIZARD PANELS -->
+        <div id="wizard-container" class="space-y-6">
+
+            <!-- ==================== PASO 0: CONTEXTUALIZACIÓN INICIAL ==================== -->
+            <section id="step-0" class="step-content space-y-6">
+                <div class="bg-white border-4 border-white shadow-lg rounded-2xl p-6 text-slate-900">
+                    <div class="flex items-center gap-3 mb-4 bg-purple-900 text-white p-4 rounded-2xl border-4 border-yellow-400">
+                        <div class="bg-yellow-400 text-purple-950 p-3 rounded-xl font-extrabold">
+                            <span aria-hidden="true" class="text-2xl">🎓</span>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold">Módulo 0: Bienvenidos al Mundo de la Inteligencia Artificial Local</h2>
+                            <p class="text-xs text-lime-400 font-extrabold">Guía de Inicio y Conceptos Fundamentales (Nivel Inicial)</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-800 text-sm mb-6 leading-relaxed font-bold">
+                        ¡Hola! Antes de resolver los casos reales de nuestras PYMEs, aclaremos los conceptos básicos de forma sencilla. No necesitas ser un programador ni un experto en sistemas para entender cómo funciona la IA en tu propia empresa.
+                    </p>
+
+                    <!-- Context Cards Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-cyan-500/20 rounded-3xl border-2 border-black/10 p-5 shadow-md">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-orange-500 text-white p-2 rounded-xl"><span aria-hidden="true" class="text-base">☁️</span></span>
+                                <h3 class="font-extrabold text-purple-950 text-sm">1. ¿Qué es un Modelo Local de IA?</h3>
+                            </div>
+                            <p class="text-xs text-slate-800 leading-relaxed font-bold">
+                                Cuando usas aplicaciones como ChatGPT público, tus textos viajan por internet hacia computadores en otros países. Un <strong class="font-extrabold text-purple-900">Modelo Local</strong> es un programa de IA que instalas y ejecutas <u>dentro del computador de tu propia oficina</u>. Funciona de manera autónoma sin conectarse a internet.
+                            </p>
+                        </div>
+
+                        <div class="bg-lime-400/25 rounded-3xl border-2 border-black/10 p-5 shadow-md">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-purple-800 text-white p-2 rounded-xl"><span aria-hidden="true" class="text-base">🖥️</span></span>
+                                <h3 class="font-extrabold text-purple-950 text-sm">2. ¿Qué es un Servidor?</h3>
+                            </div>
+                            <p class="text-xs text-slate-800 leading-relaxed font-bold">
+                                Piensa en un <strong class="font-extrabold text-purple-900">Servidor</strong> simplemente como un computador muy potente dedicado a guardar datos y ejecutar programas para todo un equipo de trabajo. Puede ser <strong class="font-extrabold">Local</strong> (una torre física conectada en tu oficina) o <strong class="font-extrabold">Virtual</strong> (un espacio reservado en un centro de datos).
+                            </p>
+                        </div>
+
+                        <div class="bg-pink-500/15 rounded-3xl border-2 border-black/10 p-5 shadow-md">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-pink-500 text-white p-2 rounded-xl"><span aria-hidden="true" class="text-base">📦</span></span>
+                                <h3 class="font-extrabold text-purple-950 text-sm">3. ¿Qué se instala en un Servidor Local?</h3>
+                            </div>
+                            <ul class="text-xs text-slate-800 space-y-1.5 list-disc list-inside font-bold">
+                                <li><strong class="font-extrabold text-purple-900">El Motor de IA:</strong> Los archivos del cerebro matemático (ej. Mistral o Llama).</li>
+                                <li><strong class="font-extrabold text-purple-900">El Gestor Local:</strong> Un programa ejecutor como <em>Ollama</em> o <em>LM Studio</em>.</li>
+                                <li><strong class="font-extrabold text-purple-900">La Interfaz de Usuario:</strong> La pantalla o chat donde los empleados escriben sus consultas.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-yellow-400/30 rounded-3xl border-2 border-black/10 p-5 shadow-md">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-cyan-500 text-slate-950 p-2 rounded-xl"><span aria-hidden="true" class="text-base">🛡️</span></span>
+                                <h3 class="font-extrabold text-purple-950 text-sm">4. ¿Por qué es crucial para la Privacidad?</h3>
+                            </div>
+                            <p class="text-xs text-slate-800 leading-relaxed font-bold">
+                                En Colombia, la <strong class="font-extrabold text-purple-900">Ley 1581 de 2012 (Habeas Data)</strong> exige proteger datos sensibles (cédulas, registros médicos, salarios). Si envías esta información a la nube pública, cometes una infracción legal. ¡Un servidor local garantiza que el 100% de la información jamás salga de tus instalaciones!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-pink-500 text-white border-4 border-white rounded-2xl p-4 text-xs shadow-lg flex items-start gap-3">
+                        <span aria-hidden="true" class="text-yellow-400 text-2xl mt-0.5">🧭</span>
+                        <div>
+                            <strong class="font-extrabold block text-sm mb-1 text-yellow-300">Nota de Navegación — ¿Qué sigue?</strong>
+                            <p class="mb-2 font-bold">Esta aplicación te llevará paso a paso hasta tu entrega final:</p>
+                            <ol class="list-decimal list-inside space-y-1 font-bold">
+                                <li><strong class="font-extrabold">Paso 1 - Diagnóstico:</strong> Analizarás 2 casos de empresas reales para clasificar si sus datos son sensibles o públicos.</li>
+                                <li><strong class="font-extrabold">Paso 2 - Servidor & Consola:</strong> Elegirás el modelo y ajustarás parámetros técnicos clave (VRAM, Contexto, Temperatura, Top-P).</li>
+                                <li><strong class="font-extrabold">Paso 3 - Auditoría y Rúbrica:</strong> Responderás los 5 ítems de análisis y revisarás la rúbrica de calificación.</li>
+                                <li><strong class="font-extrabold">Paso 4 - Envío y PDF:</strong> Transmitirás tus respuestas a Google Sheets y descargarás tu evidencia en PDF.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="goToStep(1)" class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white transition-all flex items-center gap-2 cursor-pointer">
+                        Siguiente: Paso 1 Diagnóstico ▶
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PASO 1: DIAGNÓSTICO DE 2 CASOS ==================== -->
+            <section id="step-1" class="step-content hidden space-y-6">
+                <div class="bg-white border-4 border-white shadow-lg rounded-2xl p-6 text-slate-900">
+                    <div class="bg-teal-400 border-4 border-white rounded-2xl p-4 mb-5 shadow-md">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-purple-950 flex items-center gap-2">
+                            <span aria-hidden="true">📑</span> Paso 1: Diagnóstico de Casos de Negocio y Privacidad
+                        </h2>
+                        <p class="text-slate-900 text-xs sm:text-sm mt-1 font-bold">
+                            Lee con atención los dos tickets recibidos por el departamento de tecnología. Para cada área, determina si los datos deben procesarse estrictamente de forma local o si pueden enviarse a la nube pública.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <!-- CASO 1: OPERACIONES / DROGUERÍA SAN PEDRO -->
+                        <div class="bg-slate-50 rounded-3xl border-2 border-black/10 p-5 flex flex-col justify-between shadow-md">
+                            <div>
+                                <div class="flex flex-wrap justify-between items-start mb-3 gap-2">
+                                    <span class="bg-purple-800 text-yellow-400 px-3 py-1 rounded-xl text-xs font-mono font-extrabold">Caso 1 - Área Operaciones</span>
+                                    <span class="bg-orange-500 text-white px-2.5 py-1 rounded-xl text-xs font-extrabold"><span aria-hidden="true">⚠️</span> Urgencia: Alta</span>
+                                </div>
+                                <h3 class="font-extrabold text-purple-950 text-base mb-1">Droguería San Pedro (Ticket #9482)</h3>
+                                <p class="text-xs text-slate-600 mb-3 font-bold">Cliente: Carlos Mendoza | Cédula: 79.845.123</p>
+                                
+                                <div class="bg-purple-950 p-3.5 rounded-2xl text-xs text-white font-mono space-y-1.5 border-2 border-purple-800 mb-4">
+                                    <p><span class="text-yellow-400 font-extrabold">[INCIDENCIA]:</span> Lote de insulina refrigerada en riesgo por falla en cadena de frío.</p>
+                                    <p><span class="text-yellow-400 font-extrabold">[DATOS AFECTADOS]:</span> Historial médico de entrega de medicamentos biológicos e identificación del paciente.</p>
+                                    <p><span class="text-yellow-400 font-extrabold">[VALOR LOTE]:</span> $45.000.000 COP.</p>
+                                </div>
+
+                                <label for="clasificacion_caso1" class="block text-xs font-extrabold text-purple-950 mb-2">
+                                    Clasificación Legal (Caso 1 - Operaciones):
+                                </label>
+                                <select id="clasificacion_caso1" onchange="handleClasificacionChange()" class="w-full bg-white border-2 border-purple-800 rounded-xl p-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400">
+                                    <option value="">-- Seleccionar Clasificación --</option>
+                                    <option value="publicos">Datos Públicos (Permite Nube Pública)</option>
+                                    <option value="sensibles">Datos Sensibles (Ley 1581 - Exige Servidor Local)</option>
+                                </select>
+                            </div>
+
+                            <div id="alert-caso1-ok" class="hidden mt-3 bg-lime-400 border-2 border-black/10 rounded-2xl p-3 text-slate-950 text-xs font-bold">
+                                <span aria-hidden="true" class="text-purple-900 mr-1">✅</span> <strong class="font-extrabold">¡Correcto!</strong> La cédula y el tratamiento de salud son datos sensibles protegidos por la Ley 1581.
+                            </div>
+                            <div id="alert-caso1-err" class="hidden mt-3 bg-orange-500 border-2 border-black/10 rounded-2xl p-3 text-white text-xs font-bold">
+                                <span aria-hidden="true" class="mr-1">❌</span> <strong class="font-extrabold">Riesgo Legal:</strong> Revelar registros de medicamentos y cédulas viola el Habeas Data colombiano.
+                            </div>
+                        </div>
+
+                        <!-- CASO 2: RECURSOS HUMANOS / DISTRIBUIDORA DEL NORTE -->
+                        <div class="bg-slate-50 rounded-3xl border-2 border-black/10 p-5 flex flex-col justify-between shadow-md">
+                            <div>
+                                <div class="flex flex-wrap justify-between items-start mb-3 gap-2">
+                                    <span class="bg-cyan-500 text-slate-950 px-3 py-1 rounded-xl text-xs font-mono font-extrabold">Caso 2 - Área Talento Humano</span>
+                                    <span class="bg-pink-500 text-white px-2.5 py-1 rounded-xl text-xs font-extrabold"><span aria-hidden="true">⏱️</span> Prioridad: Media</span>
+                                </div>
+                                <h3 class="font-extrabold text-purple-950 text-base mb-1">Distribuidora del Norte (Ticket #9510)</h3>
+                                <p class="text-xs text-slate-600 mb-3 font-bold">Sujeto: Empleados de Planta | Registros de Nómina y Salud Ocupacional</p>
+                                
+                                <div class="bg-purple-950 p-3.5 rounded-2xl text-xs text-white font-mono space-y-1.5 border-2 border-purple-800 mb-4">
+                                    <p><span class="text-cyan-300 font-extrabold">[SOLICITUD]:</span> Extraer salario, diagnósticos de incapacidades médicas e historial de descuentos a empleados.</p>
+                                    <p><span class="text-cyan-300 font-extrabold">[DATOS AFECTADOS]:</span> Salarios de 120 empleados, cuentas bancarias y diagnósticos médicos de invalidez temporal.</p>
+                                    <p><span class="text-cyan-300 font-extrabold">[OBJETIVO]:</span> Generar reporte estructurado para la auditoría interna anual.</p>
+                                </div>
+
+                                <label for="clasificacion_caso2" class="block text-xs font-extrabold text-purple-950 mb-2">
+                                    Clasificación Legal (Caso 2 - Talento Humano):
+                                </label>
+                                <select id="clasificacion_caso2" onchange="handleClasificacionChange()" class="w-full bg-white border-2 border-purple-800 rounded-xl p-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400">
+                                    <option value="">-- Seleccionar Clasificación --</option>
+                                    <option value="publicos">Datos Públicos (Permite Nube Pública)</option>
+                                    <option value="sensibles">Datos Sensibles (Ley 1581 - Exige Servidor Local)</option>
+                                </select>
+                            </div>
+
+                            <div id="alert-caso2-ok" class="hidden mt-3 bg-lime-400 border-2 border-black/10 rounded-2xl p-3 text-slate-950 text-xs font-bold">
+                                <span aria-hidden="true" class="text-purple-900 mr-1">✅</span> <strong class="font-extrabold">¡Correcto!</strong> Salarios e incapacidades médicas son datos de privacidad absoluta en Colombia.
+                            </div>
+                            <div id="alert-caso2-err" class="hidden mt-3 bg-orange-500 border-2 border-black/10 rounded-2xl p-3 text-white text-xs font-bold">
+                                <span aria-hidden="true" class="mr-1">❌</span> <strong class="font-extrabold">Riesgo Legal:</strong> Filtrar cuentas bancarias y diagnósticos de salud laboral expondría a la PYME a sanciones millonarias.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="step1-status-msg" class="p-3.5 bg-yellow-400 border-2 border-black/10 rounded-2xl text-xs text-purple-950 text-center font-extrabold">
+                        Debes clasificar correctamente ambos casos como <strong>Datos Sensibles</strong> para habilitar el Paso 2: Servidor & Consola.
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="goToStep(0)" class="bg-white hover:bg-slate-100 text-purple-900 font-bold py-3 px-6 rounded-xl shadow-md border-2 border-purple-900 transition-all flex items-center gap-2 cursor-pointer">
+                        ◀ Anterior: Paso 0 Contexto
+                    </button>
+                    <button id="btn-to-step-2" onclick="goToStep(2)" disabled class="bg-slate-400 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white cursor-not-allowed transition-all flex items-center gap-2">
+                        Siguiente: Paso 2 Servidor & Consola ▶
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PASO 2: CONFIGURACIÓN Y CONSOLA INTERACTIVA ==================== -->
+            <section id="step-2" class="step-content hidden space-y-6">
+                <div class="bg-white border-4 border-white shadow-lg rounded-2xl p-6 text-slate-900">
+                    <div class="bg-cyan-500 border-4 border-white rounded-2xl p-4 mb-5 shadow-md">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white drop-shadow flex items-center gap-2">
+                            <span aria-hidden="true">🎚️</span> Paso 2: Laboratorio de Configuración y Consola en Tiempo Real
+                        </h2>
+                        <p class="text-slate-950 text-xs sm:text-sm mt-1 font-bold">
+                            Ajusta la capacidad del servidor local y los parámetros del modelo. Si el modelo seleccionado supera la memoria disponible, ¡verás cómo el sistema colapsa en tiempo real!
+                        </p>
+                    </div>
+
+                    <!-- GLOSARIO EDUCATIVO ULTRA CLARO -->
+                    <div class="bg-purple-900 border-4 border-yellow-400 rounded-2xl p-4 mb-6 space-y-3 shadow-lg text-white">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400 flex items-center gap-1.5">
+                            <span aria-hidden="true" class="text-base">🎓</span> Glosario Fácil: ¿Qué significa cada parámetro?
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div class="bg-white text-slate-900 p-3.5 rounded-3xl border-2 border-black/10">
+                                <span class="text-purple-800 font-extrabold block mb-1 flex items-center gap-1">
+                                    <span aria-hidden="true">🔧</span> 1. Memoria VRAM (GPU)
+                                </span>
+                                <p class="text-slate-700 text-[11px] leading-relaxed font-bold">
+                                    <strong class="font-extrabold text-purple-950">"La Mesa de Trabajo Física"</strong>. Es el tamaño del escritorio de la computadora. El modelo de IA debe caber entero sobre la mesa. Si el modelo es gigante y la mesa es pequeña, ¡todo se cae al piso (Crash Out of Memory)!
+                                </p>
+                            </div>
+
+                            <div class="bg-white text-slate-900 p-3.5 rounded-3xl border-2 border-black/10">
+                                <span class="text-teal-700 font-extrabold block mb-1 flex items-center gap-1">
+                                    <span aria-hidden="true">📖</span> 2. Ventana Contexto (num_ctx)
+                                </span>
+                                <p class="text-slate-700 text-[11px] leading-relaxed font-bold">
+                                    <strong class="font-extrabold text-purple-950">"La Memoria a Corto Plazo"</strong>. Es la cantidad de páginas o texto que la IA puede mantener abiertas al mismo tiempo mientras habla contigo. A más páginas abiertas, más espacio ocupa en la mesa VRAM.
+                                </p>
+                            </div>
+
+                            <div class="bg-white text-slate-900 p-3.5 rounded-3xl border-2 border-black/10">
+                                <span class="text-orange-600 font-extrabold block mb-1 flex items-center gap-1">
+                                    <span aria-hidden="true">🔥</span> 3. Temperatura
+                                </span>
+                                <p class="text-slate-700 text-[11px] leading-relaxed font-bold">
+                                    <strong class="font-extrabold text-purple-950">"La Perilla de la Imaginación"</strong>. En <strong class="font-extrabold">0.1</strong> actúa como un contador público exacto y frío. En <strong class="font-extrabold">0.9</strong> actúa como un poeta creativo que inventa historias. Para extraer datos exactos en JSON se exige temperatura muy baja.
+                                </p>
+                            </div>
+
+                            <div class="bg-white text-slate-900 p-3.5 rounded-3xl border-2 border-black/10">
+                                <span class="text-pink-600 font-extrabold block mb-1 flex items-center gap-1">
+                                    <span aria-hidden="true">🔎</span> 4. Sampling Top-P
+                                </span>
+                                <p class="text-slate-700 text-[11px] leading-relaxed font-bold">
+                                    <strong class="font-extrabold text-purple-950">"El Filtro de Opciones"</strong>. Controla si la IA solo considera las palabras más probables (Top-P bajo) o si abre el diccionario a respuestas más raras e inusuales (Top-P alto).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLES DE CONFIGURACIÓN -->
+                    <div class="space-y-6">
+                        
+                        <!-- SELECCIÓN DE HARDWARE DEL SERVIDOR -->
+                        <div class="bg-yellow-400/30 border-2 border-black/10 p-4 rounded-3xl">
+                            <p id="lbl-hw" class="block text-xs font-extrabold text-purple-950 uppercase tracking-wider mb-3">
+                                <span aria-hidden="true" class="mr-1">🖥️</span> 1. Selecciona la Capacidad Física del Servidor (VRAM disponible):
+                            </p>
+                            <div role="radiogroup" aria-labelledby="lbl-hw" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div id="hw-card-8" onclick="selectHardware('8')" class="hw-card border-2 border-purple-900 bg-white hover:bg-cyan-50 rounded-2xl p-3.5 cursor-pointer transition flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="vram_choice" value="8" id="vram-8" aria-label="8 GB VRAM" class="accent-purple-800 cursor-pointer">
+                                        <div>
+                                            <div class="text-xs font-extrabold text-purple-950">8 GB VRAM</div>
+                                            <div class="text-[11px] text-slate-600 font-bold">PC Estándar de Oficina</div>
+                                        </div>
+                                    </div>
+                                    <span aria-hidden="true" class="text-purple-800 text-lg">🖥️</span>
+                                </div>
+
+                                <div id="hw-card-16" onclick="selectHardware('16')" class="hw-card border-2 border-purple-900 bg-white hover:bg-cyan-50 rounded-2xl p-3.5 cursor-pointer transition flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="vram_choice" value="16" id="vram-16" aria-label="16 GB VRAM" class="accent-purple-800 cursor-pointer">
+                                        <div>
+                                            <div class="text-xs font-extrabold text-purple-950">16 GB VRAM</div>
+                                            <div class="text-[11px] text-slate-600 font-bold">Workstation Especializada</div>
+                                        </div>
+                                    </div>
+                                    <span aria-hidden="true" class="text-purple-800 text-lg">🔧</span>
+                                </div>
+
+                                <div id="hw-card-24" onclick="selectHardware('24')" class="hw-card border-2 border-purple-900 bg-white hover:bg-cyan-50 rounded-2xl p-3.5 cursor-pointer transition flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="vram_choice" value="24" id="vram-24" aria-label="24 GB VRAM" class="accent-purple-800 cursor-pointer">
+                                        <div>
+                                            <div class="text-xs font-extrabold text-purple-950">24 GB VRAM</div>
+                                            <div class="text-[11px] text-slate-600 font-bold">Servidor GPU Pro (RTX 4090)</div>
+                                        </div>
+                                    </div>
+                                    <span aria-hidden="true" class="text-purple-800 text-lg">🖥️</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SELECCIÓN DE MODELO DE IA -->
+                        <div>
+                            <p id="lbl-model" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                2. Haz clic sobre el Motor / Modelo de IA que deseas instalar:
+                            </p>
+                            
+                            <div role="radiogroup" aria-labelledby="lbl-model" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <!-- MODEL 1: Llama-3.3-70B -->
+                                <div id="model-card-llama3_70b" onclick="selectModel('llama3_70b')" class="model-card border-2 border-purple-900 bg-white rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="font-extrabold text-purple-950 text-xs">Llama-3.3-70B</span>
+                                        <input type="radio" name="model_choice" value="llama3_70b" aria-label="Llama-3.3-70B" class="accent-purple-800 cursor-pointer pointer-events-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div class="inline-block bg-orange-500 text-white text-[11px] px-2.5 py-0.5 rounded-lg font-mono font-extrabold">42.0 GB VRAM Base</div>
+                                        <p class="text-[11px] text-slate-700 leading-tight font-bold">Modelo gigante industrial de máxima inteligencia.</p>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-orange-600 font-mono font-extrabold flex items-center gap-1">
+                                        <span aria-hidden="true">🏢</span> Exige Cluster Servidor
+                                    </div>
+                                </div>
+
+                                <!-- MODEL 2: DeepSeek-R1-70B -->
+                                <div id="model-card-deepseek_70b" onclick="selectModel('deepseek_70b')" class="model-card border-2 border-purple-900 bg-white rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="font-extrabold text-purple-950 text-xs">DeepSeek-R1-70B</span>
+                                        <input type="radio" name="model_choice" value="deepseek_70b" aria-label="DeepSeek-R1-70B" class="accent-purple-800 cursor-pointer pointer-events-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div class="inline-block bg-orange-500 text-white text-[11px] px-2.5 py-0.5 rounded-lg font-mono font-extrabold">40.0 GB VRAM Base</div>
+                                        <p class="text-[11px] text-slate-700 leading-tight font-bold">Razonamiento matemático complejo de alta carga.</p>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-orange-600 font-mono font-extrabold flex items-center gap-1">
+                                        <span aria-hidden="true">🧠</span> Exige GPU de Servidor
+                                    </div>
+                                </div>
+
+                                <!-- MODEL 3: Mistral-7B-Q4 -->
+                                <div id="model-card-mistral_7b_q4" onclick="selectModel('mistral_7b_q4')" class="model-card border-2 border-purple-900 bg-white rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="font-extrabold text-purple-950 text-xs">Mistral-7B-Q4</span>
+                                        <input type="radio" name="model_choice" value="mistral_7b_q4" aria-label="Mistral-7B-Q4" class="accent-purple-800 cursor-pointer pointer-events-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div class="inline-block bg-lime-400 text-slate-950 text-[11px] px-2.5 py-0.5 rounded-lg font-mono font-extrabold">4.5 GB VRAM Base</div>
+                                        <p class="text-[11px] text-slate-700 leading-tight font-bold">Modelo compacto ideal (Q4) balanceado para oficinas.</p>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-teal-700 font-mono font-extrabold flex items-center gap-1">
+                                        <span aria-hidden="true">✅</span> Recomendado PYME
+                                    </div>
+                                </div>
+
+                                <!-- MODEL 4: Phi-3-Mini-Q4 -->
+                                <div id="model-card-phi3_mini" onclick="selectModel('phi3_mini')" class="model-card border-2 border-purple-900 bg-white rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="font-extrabold text-purple-950 text-xs">Phi-3-Mini-Q4</span>
+                                        <input type="radio" name="model_choice" value="phi3_mini" aria-label="Phi-3-Mini-Q4" class="accent-purple-800 cursor-pointer pointer-events-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div class="inline-block bg-cyan-500 text-slate-950 text-[11px] px-2.5 py-0.5 rounded-lg font-mono font-extrabold">2.2 GB VRAM Base</div>
+                                        <p class="text-[11px] text-slate-700 leading-tight font-bold">Modelo ultra-ligero de alta velocidad para tareas livianas.</p>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] text-purple-800 font-mono font-extrabold flex items-center gap-1">
+                                        <span aria-hidden="true">⚡</span> Máxima Veloz (2.2GB)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDERS TÉCNICOS: CONTEXTO, TEMPERATURA Y TOP-P -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-teal-400/25 border-2 border-black/10 p-4 rounded-3xl">
+                            <!-- Ventana de Contexto (num_ctx) -->
+                            <div>
+                                <div class="flex flex-wrap gap-1 justify-between items-center mb-1.5">
+                                    <label for="num_ctx_val" class="text-xs font-extrabold text-purple-950">Ventana Contexto (num_ctx):</label>
+                                    <span id="ctx-display" class="font-mono text-white font-extrabold text-xs bg-purple-800 px-2.5 py-0.5 rounded-lg">4096 tok</span>
+                                </div>
+                                <select id="num_ctx_val" onchange="handleParamChange()" class="w-full bg-white border-2 border-purple-800 rounded-xl p-2 text-xs font-bold text-slate-900 focus:outline-none">
+                                    <option value="2048">2048 Tokens (+0.3 GB VRAM)</option>
+                                    <option value="4096" selected>4096 Tokens (+0.6 GB VRAM)</option>
+                                    <option value="8192">8192 Tokens (+1.4 GB VRAM)</option>
+                                </select>
+                            </div>
+
+                            <!-- Temperature Slider -->
+                            <div>
+                                <div class="flex flex-wrap gap-1 justify-between items-center mb-1.5">
+                                    <label for="temperatura_valor" class="text-xs font-extrabold text-purple-950">Temperatura (Creatividad):</label>
+                                    <span id="temp-display" class="font-mono text-slate-950 font-extrabold text-xs bg-yellow-400 px-2.5 py-0.5 rounded-lg border border-black/20">0.2</span>
+                                </div>
+                                <input type="range" id="temperatura_valor" min="0.0" max="1.0" step="0.1" value="0.2" oninput="handleTempChange(this.value)" class="w-full accent-purple-800 bg-white rounded-lg h-6 cursor-pointer mt-2">
+                            </div>
+
+                            <!-- Top-P Slider -->
+                            <div>
+                                <div class="flex flex-wrap gap-1 justify-between items-center mb-1.5">
+                                    <label for="topp_valor" class="text-xs font-extrabold text-purple-950">Top-P (Vocabulario):</label>
+                                    <span id="topp-display" class="font-mono text-white font-extrabold text-xs bg-pink-500 px-2.5 py-0.5 rounded-lg">0.9</span>
+                                </div>
+                                <input type="range" id="topp_valor" min="0.1" max="1.0" step="0.05" value="0.9" oninput="handleTopPChange(this.value)" class="w-full accent-pink-500 bg-white rounded-lg h-6 cursor-pointer mt-2">
+                            </div>
+                        </div>
+
+                        <!-- Prompt Input -->
+                        <div>
+                            <label for="prompt_extraccion" class="block text-sm font-extrabold text-purple-950 mb-1">Instrucción / Prompt para Extracción JSON:</label>
+                            <textarea id="prompt_extraccion" maxlength="2000" oninput="saveData(); updateConsoleView();" rows="2" class="w-full bg-slate-50 border-2 border-purple-800 rounded-2xl p-3 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400">Extraer del ticket los campos clave en formato JSON estricto: ticket_id, empresa, sujeto_cedula, monto_riesgo, privacidad_status.</textarea>
+                        </div>
+                    </div>
+
+                    <!-- VISUAL VRAM GAUGE & CONSOLA EN TIEMPO REAL -->
+                    <div class="mt-8 bg-purple-950 border-4 border-purple-800 rounded-3xl overflow-hidden shadow-xl text-white">
+                        
+                        <!-- VISUAL HARDWARE MEMORY BAR -->
+                        <div class="bg-purple-900 border-b-2 border-purple-700 p-4 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-mono">
+                                <span class="text-yellow-400 font-extrabold flex items-center gap-2">
+                                    <span aria-hidden="true">📊</span> Ocupación de Memoria VRAM GPU:
+                                </span>
+                                <span id="vram-percentage-label" class="font-extrabold text-lime-400">56.2%</span>
+                            </div>
+                            <div class="w-full bg-purple-950 h-5 rounded-full overflow-hidden p-0.5 border-2 border-white">
+                                <div id="vram-meter-bar" class="h-full rounded-full transition-all duration-500 bg-lime-400" style="width: 56.2%;"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-[11px] text-cyan-200 font-mono font-bold">
+                                <span>0 GB</span>
+                                <span id="vram-text-detail">Consumo: 4.5 GB de 8.0 GB Físicos</span>
+                                <span id="vram-max-label">Límite: 8.0 GB</span>
+                            </div>
+                        </div>
+
+                        <!-- Console Header Metrics -->
+                        <div class="bg-purple-900/60 border-b-2 border-purple-800 p-3 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono">
+                            <div class="bg-purple-950 p-2.5 rounded-xl border border-purple-700">
+                                <span class="text-slate-300 block text-[11px]">Uso Total VRAM</span>
+                                <span id="metric-vram" class="text-lime-400 font-extrabold text-xs">5.1 GB / 8.0 GB</span>
+                            </div>
+                            <div class="bg-purple-950 p-2.5 rounded-xl border border-purple-700">
+                                <span class="text-slate-300 block text-[11px]">Estado Servidor</span>
+                                <span id="metric-status" class="text-lime-400 font-extrabold text-xs">LISTO (127.0.0.1)</span>
+                            </div>
+                            <div class="bg-purple-950 p-2.5 rounded-xl border border-purple-700">
+                                <span class="text-slate-300 block text-[11px]">Velocidad Inferencia</span>
+                                <span id="metric-speed" class="text-yellow-400 font-extrabold text-xs">19.2 tok/s</span>
+                            </div>
+                            <div class="bg-purple-950 p-2.5 rounded-xl border border-purple-700">
+                                <span class="text-slate-300 block text-[11px]">Host / Puerto Local</span>
+                                <span class="text-cyan-300 font-extrabold text-xs">localhost:11434</span>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC VISUAL CRASH BANNER -->
+                        <div id="visual-crash-banner" class="hidden bg-orange-500 border-b-4 border-white p-4 text-white">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-purple-950 text-yellow-400 p-2.5 rounded-xl text-xl font-extrabold">
+                                    <span aria-hidden="true">⚠️</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-extrabold text-sm">¡ALERTA DE COLAPSO DE HARDWARE (OUT OF MEMORY)!</h4>
+                                    <p class="text-xs font-bold">
+                                        El modelo seleccionado intenta cargar un archivo demasiado grande para la GPU del servidor. La memoria RAM de video colapsó, provocando la caída del servicio local.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Console Split Display -->
+                        <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- CLI Terminal -->
+                            <div>
+                                <div class="text-[11px] font-mono text-yellow-400 font-extrabold mb-1.5 flex items-center gap-1.5">
+                                    <span aria-hidden="true">💻</span> Ejecución en Servidor Local CLI
+                                </div>
+                                <div id="cli-output" class="bg-slate-950 border-2 border-purple-700 rounded-2xl p-3 font-mono text-xs text-slate-200 h-52 overflow-y-auto space-y-1">
+                                </div>
+                            </div>
+
+                            <!-- Live JSON Output -->
+                            <div>
+                                <div class="text-[11px] font-mono text-cyan-300 font-extrabold mb-1.5 flex items-center gap-1.5">
+                                    <span aria-hidden="true">🧾</span> Respuesta JSON en Vivo
+                                </div>
+                                <pre id="json-output" class="bg-slate-950 border-2 border-purple-700 rounded-2xl p-3 font-mono text-xs text-lime-400 h-52 overflow-y-auto whitespace-pre-wrap"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="goToStep(1)" class="bg-white hover:bg-slate-100 text-purple-900 font-bold py-3 px-6 rounded-xl shadow-md border-2 border-purple-900 transition-all flex items-center gap-2 cursor-pointer">
+                        ◀ Anterior: Paso 1 Diagnóstico
+                    </button>
+                    <button id="btn-to-step-3" onclick="goToStep(3)" disabled class="bg-slate-400 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white cursor-not-allowed transition-all flex items-center gap-2">
+                        Siguiente: Paso 3 Auditoría y Rúbrica ▶
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PASO 3: FORMULARIO DE AUDITORÍA (5 ÍTEMS) Y RÚBRICA ==================== -->
+            <section id="step-3" class="step-content hidden space-y-6">
+                <div class="bg-white border-4 border-white shadow-lg rounded-2xl p-6 space-y-6 text-slate-900">
+                    <div class="bg-purple-900 text-white border-4 border-yellow-400 rounded-2xl p-4 flex items-center gap-3">
+                        <div class="bg-yellow-400 text-purple-950 p-3 rounded-xl font-extrabold">
+                            <span aria-hidden="true" class="text-2xl">✏️</span>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold">Paso 3: Cuestionario de Auditoría Técnica y Gerencial (5 Ítems)</h2>
+                            <p class="text-xs text-cyan-300 font-bold">Diligencia cada uno de los 5 ítems con tus propias palabras fundamentando tus decisiones en los pasos anteriores.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- ITEM 1 -->
+                        <div class="bg-cyan-500/15 rounded-3xl border-2 border-black/10 p-5">
+                            <label for="item-1" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                Ítem 1. Diagnóstico Legal y Soberanía de Datos (Ley 1581 de 2012):
+                                <span class="block text-xs font-bold text-slate-700 mt-1">
+                                    ¿Por qué fue indispensable clasificar los casos de Droguería San Pedro y Distribuidora del Norte como Datos Sensibles y procesarlos en un servidor local (127.0.0.1) en lugar de usar herramientas públicas en la nube?
+                                </span>
+                            </label>
+                            <div class="mb-3 rounded-2xl border-2 border-purple-800 bg-white p-3 text-xs font-bold text-slate-800"><p class="font-extrabold text-purple-950 mb-1">Tu respuesta debe incluir (según la rúbrica):</p><ol class="list-decimal list-inside space-y-1"><li>Clasifica los <strong>dos casos</strong> (Droguería San Pedro y Distribuidora del Norte) como datos sensibles según la Ley 1581 de 2012 y di qué datos de cada caso lo demuestran.</li><li>Explica por qué se procesan en el <strong>servidor local (127.0.0.1)</strong> y no en una herramienta pública en la nube.</li><li>Señala qué riesgo corre la empresa si esos datos salen (sanciones) y qué garantiza el servidor local.</li></ol><p class="mt-2 text-slate-700">Puedes empezar así: «Clasifiqué ambos casos como datos sensibles porque…»</p></div>
+                            <textarea id="item-1" oninput="saveData()" rows="5" maxlength="5000" aria-describedby="count-item-1" class="w-full bg-white border-2 border-purple-800 rounded-2xl p-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400" placeholder="Escribe aquí tu respuesta para el Ítem 1..."></textarea>
+                            <p id="count-item-1" class="mt-1.5 text-xs font-extrabold text-orange-600"></p>
+                        </div>
+
+                        <!-- ITEM 2 -->
+                        <div class="bg-teal-400/20 rounded-3xl border-2 border-black/10 p-5">
+                            <label for="item-2" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                Ítem 2. Dimensionamiento de Hardware (VRAM) y Selección del Modelo:
+                                <span class="block text-xs font-bold text-slate-700 mt-1">
+                                    ¿Qué relación existe entre el tamaño del modelo seleccionado (ej. Mistral-7B-Q4 frente a Llama-3.3-70B) y la memoria VRAM física del servidor? Explica qué ocurre en la consola cuando el peso supera la capacidad disponible.
+                                </span>
+                            </label>
+                            <div class="mb-3 rounded-2xl border-2 border-purple-800 bg-white p-3 text-xs font-bold text-slate-800"><p class="font-extrabold text-purple-950 mb-1">Tu respuesta debe incluir (según la rúbrica):</p><ol class="list-decimal list-inside space-y-1"><li>Di cuántos <strong>GB pesa el modelo</strong> que elegiste y cuántos GB de VRAM tiene el servidor.</li><li>Explica por qué el modelo debe <strong>caber completo</strong> en la VRAM.</li><li>Compara un modelo ligero (Mistral-7B-Q4 o Phi-3) con uno de 70B usando las cifras del simulador.</li><li>Cuenta qué muestra la consola cuando el modelo no cabe (<em>Out Of Memory</em>).</li></ol><p class="mt-2 text-slate-700">Puedes empezar así: «El modelo pesa … GB y mi servidor tiene … GB de VRAM, por eso…»</p></div>
+                            <textarea id="item-2" oninput="saveData()" rows="5" maxlength="5000" aria-describedby="count-item-2" class="w-full bg-white border-2 border-purple-800 rounded-2xl p-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400" placeholder="Escribe aquí tu respuesta para el Ítem 2..."></textarea>
+                            <p id="count-item-2" class="mt-1.5 text-xs font-extrabold text-orange-600"></p>
+                        </div>
+
+                        <!-- ITEM 3 -->
+                        <div class="bg-yellow-400/25 rounded-3xl border-2 border-black/10 p-5">
+                            <label for="item-3" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                Ítem 3. Gestión de Ventana de Contexto (num_ctx):
+                                <span class="block text-xs font-bold text-slate-700 mt-1">
+                                    ¿Cómo afecta aumentar la ventana de contexto (2048, 4096 u 8192 tokens) al consumo de memoria VRAM y a la capacidad de análisis simultáneo de documentos extensos en la oficina?
+                                </span>
+                            </label>
+                            <div class="mb-3 rounded-2xl border-2 border-purple-800 bg-white p-3 text-xs font-bold text-slate-800"><p class="font-extrabold text-purple-950 mb-1">Tu respuesta debe incluir (según la rúbrica):</p><ol class="list-decimal list-inside space-y-1"><li>Explica qué es la ventana de contexto (<em>num_ctx</em>) y que se mide en <strong>tokens</strong>.</li><li>Indica cuánta VRAM adicional suma cada valor (2048, 4096 y 8192 tokens) según el simulador.</li><li>Explica el equilibrio: más contexto permite leer documentos más largos, pero reserva más VRAM y puede saturar el servidor.</li></ol><p class="mt-2 text-slate-700">Puedes empezar así: «La ventana de contexto sirve para… y al subirla de … a … tokens la VRAM…»</p></div>
+                            <textarea id="item-3" oninput="saveData()" rows="5" maxlength="5000" aria-describedby="count-item-3" class="w-full bg-white border-2 border-purple-800 rounded-2xl p-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400" placeholder="Escribe aquí tu respuesta para el Ítem 3..."></textarea>
+                            <p id="count-item-3" class="mt-1.5 text-xs font-extrabold text-orange-600"></p>
+                        </div>
+
+                        <!-- ITEM 4 -->
+                        <div class="bg-pink-500/15 rounded-3xl border-2 border-black/10 p-5">
+                            <label for="item-4" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                Ítem 4. Calibración de Temperatura y Top-P para Extracción JSON:
+                                <span class="block text-xs font-bold text-slate-700 mt-1">
+                                    ¿Por qué se configuran valores bajos de Temperatura (0.1 - 0.2) junto con el filtro Top-P para extraer datos estructurados en formato JSON? ¿Qué fallo observaste en la simulación al subir la Temperatura por encima de 0.6?
+                                </span>
+                            </label>
+                            <div class="mb-3 rounded-2xl border-2 border-purple-800 bg-white p-3 text-xs font-bold text-slate-800"><p class="font-extrabold text-purple-950 mb-1">Tu respuesta debe incluir (según la rúbrica):</p><ol class="list-decimal list-inside space-y-1"><li>Explica por qué una <strong>temperatura baja</strong> (0.1 a 0.2) ayuda a obtener un JSON estable.</li><li>Explica qué hace <strong>Top-P</strong> y cómo se combina con la temperatura al elegir las palabras.</li><li>Cuenta qué fallo viste en la consola cuando subiste la temperatura por encima de 0.6.</li></ol><p class="mt-2 text-slate-700">Puedes empezar así: «Con temperatura baja el modelo… y cuando la subo por encima de 0.6…»</p></div>
+                            <textarea id="item-4" oninput="saveData()" rows="5" maxlength="5000" aria-describedby="count-item-4" class="w-full bg-white border-2 border-purple-800 rounded-2xl p-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400" placeholder="Escribe aquí tu respuesta para el Ítem 4..."></textarea>
+                            <p id="count-item-4" class="mt-1.5 text-xs font-extrabold text-orange-600"></p>
+                        </div>
+
+                        <!-- ITEM 5 -->
+                        <div class="bg-lime-400/25 rounded-3xl border-2 border-black/10 p-5">
+                            <label for="item-5" class="block text-sm font-extrabold text-purple-950 mb-2">
+                                Ítem 5. Recomendación Ejecutiva para la Dirección de la PYME:
+                                <span class="block text-xs font-bold text-slate-700 mt-1">
+                                    Redacta una recomendación práctica para la gerencia sobre qué configuración exacta (Hardware VRAM, Modelo, Contexto y Temperatura) debe implementar la empresa para operar con seguridad jurídica y estabilidad técnica.
+                                </span>
+                            </label>
+                            <div class="mb-3 rounded-2xl border-2 border-purple-800 bg-white p-3 text-xs font-bold text-slate-800"><p class="font-extrabold text-purple-950 mb-1">Tu respuesta debe incluir (según la rúbrica):</p><ol class="list-decimal list-inside space-y-1"><li>Escribe los <strong>cuatro valores exactos</strong> que recomiendas: VRAM del servidor, modelo, contexto y temperatura.</li><li>Explica por qué esa configuración protege los datos (seguridad jurídica) y funciona sin colapsar (estabilidad técnica).</li><li>Justifica el costo-beneficio frente a otras opciones (por ejemplo, un servidor más grande o uno más pequeño).</li></ol><p class="mt-2 text-slate-700">Puedes empezar así: «Recomiendo un servidor de … GB de VRAM con el modelo …, contexto de … tokens y temperatura …, porque…»</p></div>
+                            <textarea id="item-5" oninput="saveData()" rows="5" maxlength="5000" aria-describedby="count-item-5" class="w-full bg-white border-2 border-purple-800 rounded-2xl p-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-yellow-400" placeholder="Escribe aquí tu respuesta para el Ítem 5..."></textarea>
+                            <p id="count-item-5" class="mt-1.5 text-xs font-extrabold text-orange-600"></p>
+                        </div>
+                    </div>
+
+                    <!-- RÚBRICA DE EVALUACIÓN DE 5 ÍTEMS (ESCALA 1 A 5 - PROMEDIO SIMPLE) -->
+                    <div class="rounded-3xl border-2 border-black/10 bg-slate-50 p-5 shadow-md space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-extrabold text-purple-950 flex items-center gap-2">
+                                <span aria-hidden="true" class="text-purple-800">📋</span> Rúbrica de Evaluación (5 Ítems — Escala 1 a 5 — Promedio Simple)
+                            </h3>
+                            <span class="bg-lime-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-xl border border-black/10">Nota Final = Promedio Simple de los 5 Ítems</span>
+                        </div>
+                        <p class="md:hidden text-xs font-extrabold text-purple-900">↔ Desliza la tabla hacia los lados para ver los 5 niveles.</p>
+                        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Rúbrica de evaluación (se desplaza horizontalmente)">
+                            <table class="w-full min-w-[860px] text-xs text-left border-collapse rounded-2xl overflow-hidden">
+                                <thead>
+                                    <tr class="bg-purple-900 text-white font-extrabold">
+                                        <th class="p-3 border border-purple-700">Criterio / Ítem</th>
+                                        <th class="p-3 border border-purple-700">Nivel 1 (Inicial - 1.0)</th>
+                                        <th class="p-3 border border-purple-700">Nivel 2 (Básico - 2.0)</th>
+                                        <th class="p-3 border border-purple-700">Nivel 3 (En Proceso - 3.0)</th>
+                                        <th class="p-3 border border-purple-700">Nivel 4 (Competente - 4.0)</th>
+                                        <th class="p-3 border border-purple-700">Nivel 5 (Sobresaliente - 5.0)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-bold text-slate-800">
+                                    <tr class="bg-white">
+                                        <td class="p-3 border border-slate-300 font-extrabold text-purple-950">1. Diagnóstico Legal y Soberanía de Datos (Ley 1581)</td>
+                                        <td class="p-3 border border-slate-300">No identifica la naturaleza sensible de los datos ni menciona la Ley 1581 de 2012.</td>
+                                        <td class="p-3 border border-slate-300">Menciona la privacidad de forma general sin relacionar las cédulas, salarios o historias médicas con el servidor local.</td>
+                                        <td class="p-3 border border-slate-300">Identifica los datos sensibles de ambos casos, pero explica parcialmente por qué se prohíbe la nube pública.</td>
+                                        <td class="p-3 border border-slate-300">Clasifica correctamente ambos casos bajo la Ley 1581 y justifica el uso de servidor local (127.0.0.1) para evitar fuga de información.</td>
+                                        <td class="p-3 border border-slate-300">Sustenta con rigor jurídico y operativo ambos casos bajo la Ley 1581, detallando riesgos de sanción y garantías de aislamiento local.</td>
+                                    </tr>
+                                    <tr class="bg-cyan-500/10">
+                                        <td class="p-3 border border-slate-300 font-extrabold text-purple-950">2. Dimensionamiento de Hardware (VRAM) y Modelo</td>
+                                        <td class="p-3 border border-slate-300">No explica la relación entre memoria VRAM y el peso del modelo seleccionado.</td>
+                                        <td class="p-3 border border-slate-300">Confunde memoria VRAM con almacenamiento en disco o no interpreta el error de sobrecarga.</td>
+                                        <td class="p-3 border border-slate-300">Reconoce que modelos pesados fallan en equipos pequeños, sin precisar los valores de VRAM del simulador.</td>
+                                        <td class="p-3 border border-slate-300">Explica con claridad cómo el peso del modelo (GB) debe caber en la VRAM física y describe el fallo Out Of Memory.</td>
+                                        <td class="p-3 border border-slate-300">Contrasta con precisión el consumo base de modelos ligeros (Mistral-7B-Q4 / Phi-3) frente a modelos de 70B y explica el colapso de GPU.</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="p-3 border border-slate-300 font-extrabold text-purple-950">3. Gestión de Ventana de Contexto (num_ctx)</td>
+                                        <td class="p-3 border border-slate-300">Omite el papel de la ventana de contexto en el funcionamiento del servidor local.</td>
+                                        <td class="p-3 border border-slate-300">Define el contexto de forma ambigua sin vincularlo con tokens ni consumo de memoria.</td>
+                                        <td class="p-3 border border-slate-300">Indica que el contexto permite leer más texto, pero no explica su impacto adicional sobre la VRAM.</td>
+                                        <td class="p-3 border border-slate-300">Explica la función de num_ctx en tokens y cómo valores mayores (4096/8192) incrementan la ocupación de VRAM.</td>
+                                        <td class="p-3 border border-slate-300">Analiza el equilibrio operativo entre capacidad de lectura de documentos y reserva de VRAM adicional para evitar saturación del servidor.</td>
+                                    </tr>
+                                    <tr class="bg-cyan-500/10">
+                                        <td class="p-3 border border-slate-300 font-extrabold text-purple-950">4. Calibración de Temperatura y Top-P para JSON</td>
+                                        <td class="p-3 border border-slate-300">No diferencia el efecto de la temperatura ni del parámetro Top-P en la salida del modelo.</td>
+                                        <td class="p-3 border border-slate-300">Menciona la temperatura sin explicar por qué afecta la estructura del formato JSON.</td>
+                                        <td class="p-3 border border-slate-300">Señala que la temperatura baja reduce la creatividad, omitiendo el impacto de Top-P o la evidencia de la consola.</td>
+                                        <td class="p-3 border border-slate-300">Justifica el uso de temperatura baja (0.1-0.2) y Top-P controlado para obtener JSON estable y describe la distorsión con temperatura alta.</td>
+                                        <td class="p-3 border border-slate-300">Explica con precisión técnica la interacción entre Temperatura y Top-P en el muestreo de palabras y demuestra con el simulador cómo preserva la sintaxis JSON.</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="p-3 border border-slate-300 font-extrabold text-purple-950">5. Recomendación Ejecutiva para la PYME</td>
+                                        <td class="p-3 border border-slate-300">No presenta recomendación técnica ni gerencial aplicable a la empresa.</td>
+                                        <td class="p-3 border border-slate-300">Formula una sugerencia genérica sin especificar hardware, modelo ni parámetros de operación.</td>
+                                        <td class="p-3 border border-slate-300">Propone una configuración viable, pero omite justificar su costo-beneficio o seguridad operativa.</td>
+                                        <td class="p-3 border border-slate-300">Entrega una recomendación clara especificando capacidad VRAM, modelo cuantizado, contexto y temperatura para la PYME.</td>
+                                        <td class="p-3 border border-slate-300">Formula una propuesta ejecutiva integral y accionable con parámetros exactos que garantizan continuidad operativa y cumplimiento legal en la PYME.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="goToStep(2)" class="bg-white hover:bg-slate-100 text-purple-900 font-bold py-3 px-6 rounded-xl shadow-md border-2 border-purple-900 transition-all flex items-center gap-2 cursor-pointer">
+                        ◀ Anterior: Paso 2 Servidor & Consola
+                    </button>
+                    <button onclick="goToStep(4)" class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white transition-all flex items-center gap-2 cursor-pointer">
+                        Siguiente: Paso 4 Envío y PDF ▶
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== PASO 4: CERTIFICACIÓN, ENVÍO Y EXPORTACIÓN PDF ==================== -->
+            <section id="step-4" class="step-content hidden space-y-6">
+                <div class="bg-white border-4 border-white shadow-lg rounded-2xl p-6 space-y-6 text-slate-900">
+                    <div class="bg-lime-400 border-4 border-white rounded-2xl p-4 shadow-md">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-purple-950 flex items-center gap-2">
+                            <span aria-hidden="true">📜</span> Paso 4: Envío a Google Sheets y Exportación de Evidencia PDF
+                        </h2>
+                        <p class="text-slate-900 text-xs sm:text-sm mt-1 font-bold">
+                            Primero transmite tu trabajo al sistema docente (Etapa C de la ruta de trabajo) y luego abre la vista previa para guardar tu reporte PDF (Etapa D de la ruta de trabajo).
+                        </p>
+                    </div>
+
+                    <div class="bg-purple-950 border-4 border-purple-800 rounded-2xl p-4 text-center text-white">
+                        <span class="text-xs font-mono text-yellow-400 uppercase block mb-1 font-extrabold">Hash de Validación Técnica Simulado</span>
+                        <span id="hash-code" class="text-sm sm:text-base font-mono font-extrabold text-lime-400 tracking-wider break-all">HASH-MISTRAL_7B_Q4-HW8GB-CTX4096-TEMP0.2-TOPP0.9-I32026</span>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                            <p id="lbl-pkg" class="text-sm font-extrabold text-purple-950">Paquete de Entrega Consolidado:</p>
+                            <button type="button" onclick="copiarPaquete()" class="text-xs bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl border-2 border-black/10 transition flex items-center gap-1.5 cursor-pointer">
+                                <span aria-hidden="true">📋</span> Copiar Texto Consolidado
+                            </button>
+                        </div>
+                        <pre id="paquete-texto" tabindex="0" aria-labelledby="lbl-pkg" class="bg-slate-900 border-2 border-purple-800 rounded-2xl p-4 font-mono text-xs text-lime-300 whitespace-pre-wrap h-64 overflow-y-auto leading-relaxed"></pre>
+                    </div>
+
+                    <!-- ESTADO DE TRANSMISIÓN -->
+                    <div id="submit-feedback" role="status" class="hidden rounded-2xl border-2 border-purple-900 p-4 text-xs font-extrabold"></div>
+
+                    <p id="req-hint" class="hidden text-xs font-extrabold text-purple-950"></p>
+
+                    <!-- BOTONES DE ACCIÓN FINAL -->
+                    <div class="flex flex-wrap gap-4 pt-4 border-t-2 border-slate-200 justify-center md:justify-end">
+                        <button type="button" id="btn-enviar-trabajo" onclick="enviarTrabajoSheets()" disabled class="bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-3 px-6 rounded-xl shadow-md border-2 border-white transition-all flex items-center gap-2 cursor-pointer">
+                            <span aria-hidden="true">📤</span> Enviar Trabajo ▶
+                        </button>
+                        <button type="button" id="btn-pdf" onclick="openPreview()" disabled class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white transition-all flex items-center gap-2 cursor-pointer">
+                            <span aria-hidden="true">📄</span> Exportar a PDF / Imprimir ▶
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-start">
+                    <button onclick="goToStep(3)" class="bg-white hover:bg-slate-100 text-purple-900 font-bold py-3 px-6 rounded-xl shadow-md border-2 border-purple-900 transition-all flex items-center gap-2 cursor-pointer">
+                        ◀ Anterior: Paso 3 Auditoría y Rúbrica
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER INSTITUTO I3 -->
+    <footer class="bg-purple-900 text-white border-t-4 border-white py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs font-bold space-y-1">
+            <p class="text-yellow-400 font-extrabold">Instituto i3 — Formación Técnico Laboral</p>
+            <p class="text-white/90">Herramientas Informáticas 2 (I3Herramientas2_ACT01) — Simulador de Despliegue Local y Soberanía de Datos</p>
+        </div>
+    </footer>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec";
+    const STORAGE_KEY = 'i3_herramientas2_act01_data';
+    const ACTIVIDAD_ID = 'I3Herramientas2_ACT01';
+    const MATERIA = 'Herramientas Informáticas 2';
+    const DOCENTE = 'Miguel Cruz';
+    const ITEM_IDS = ['item-1', 'item-2', 'item-3', 'item-4', 'item-5'];
+    const ITEM_NAMES = [
+      'Ítem 1. Diagnóstico Legal y Soberanía de Datos (Ley 1581 de 2012)',
+      'Ítem 2. Dimensionamiento de Hardware (VRAM) y Selección del Modelo',
+      'Ítem 3. Gestión de Ventana de Contexto (num_ctx)',
+      'Ítem 4. Calibración de Temperatura y Top-P para Extracción JSON',
+      'Ítem 5. Recomendación Ejecutiva para la Dirección de la PYME'
+    ];
+    // Mínimos por ítem: caracteres y palabras distintas (el ítem 5 pide cuatro valores y su justificación)
+    const ITEM_RULES = [{ c: 150, w: 14 }, { c: 150, w: 14 }, { c: 150, w: 14 }, { c: 150, w: 14 }, { c: 200, w: 18 }];
+    const MODELS = {
+      llama3_70b:    { base: 42.0, file: 'llama-3.3-70b-instruct.gguf', speed: '11.4 tok/s' },
+      deepseek_70b:  { base: 40.0, file: 'deepseek-r1-70b.gguf', speed: '11.4 tok/s' },
+      mistral_7b_q4: { base: 4.5,  file: 'mistral-7b-instruct-v0.2.Q4_K_M.gguf', speed: '19.2 tok/s' },
+      phi3_mini:     { base: 2.2,  file: 'phi-3-mini-4k-instruct-Q4.gguf', speed: '38.5 tok/s' }
+    };
+    const CTX_OVERHEAD = { '2048': 0.3, '4096': 0.6, '8192': 1.4 };
+    const HW_OPTIONS = ['8', '16', '24'];
+    const DEFAULT_PROMPT = 'Extraer del ticket los campos clave en formato JSON estricto: ticket_id, empresa, sujeto_cedula, monto_riesgo, privacidad_status.';
+    const DEFAULTS = { vram_capacidad: '8', modelo: 'mistral_7b_q4' };
+    const TAB_ON = 'step-tab bg-purple-900 text-white py-3 px-2 rounded-2xl border-4 border-white shadow-lg flex items-center justify-center gap-1.5 cursor-pointer transition-all';
+    const TAB_DONE = 'step-tab bg-lime-400 text-slate-950 py-3 px-2 rounded-2xl border-4 border-white shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all';
+    const TAB_OFF = 'step-tab bg-white text-purple-900 py-3 px-2 rounded-2xl border-4 border-purple-900 shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all';
+    const BTN_NEXT_ON = 'bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white transition-all flex items-center gap-2 cursor-pointer';
+    const BTN_NEXT_OFF = 'bg-slate-400 text-white font-bold py-3 px-6 rounded-xl shadow-md border-2 border-white cursor-not-allowed transition-all flex items-center gap-2';
+    const C_OK = 'bg-lime-400 text-slate-950';
+    const C_WARN = 'bg-orange-600 text-white';
+    const C_ERR = 'bg-pink-600 text-white';
+
+    let appData = { vram_capacidad: DEFAULTS.vram_capacidad, modelo: DEFAULTS.modelo };
+    let isSubmitted = false, isSubmitting = false, submittedAt = null, submittedSnapshot = null;
+    let lsOk = true, currentStep = 0, resetArmed = false, resetTimer = null, toastTimer = null;
+
+    // ---------- utilidades ----------
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function escMulti(str, vacio) {
+      const t = String(str ?? '');
+      return t.trim() ? esc(t).replace(/\n/g, '<br>') : (vacio || 'Sin respuesta.');
+    }
+    function lsGet() { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { lsOk = false; return null; } }
+    function lsSet(v) { try { localStorage.setItem(STORAGE_KEY, v); lsOk = true; return true; } catch (e) { lsOk = false; return false; } }
+    function lsRemove() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* sin almacenamiento */ } }
+    function distinctWords(t) { return new Set((String(t ?? '').toLowerCase().match(/[a-záéíóúüñ]{2,}/g) || [])).size; }
+    function distinctChars(t) { return new Set(String(t ?? '').toLowerCase().replace(/\s+/g, '')).size; }
+    function textoValido(t, minLen, minWords, minChars) {
+      const c = String(t ?? '').trim();
+      if (c.length < minLen) return false;
+      if (distinctChars(c) < minChars) return false;
+      return distinctWords(c) >= minWords;
+    }
+    function normTemp(v) {
+      let n = parseFloat(v); if (!Number.isFinite(n)) n = 0.2;
+      n = Math.min(1, Math.max(0, n));
+      return String(Math.round(n * 10) / 10);
+    }
+    function normTopP(v) {
+      let n = parseFloat(v); if (!Number.isFinite(n)) n = 0.9;
+      n = Math.min(1, Math.max(0.1, n));
+      return String(Math.round(n * 20) / 20);
+    }
+    function setBtn(btn, icon, text) {
+      if (!btn) return;
+      btn.textContent = '';
+      const i = document.createElement('span');
+      i.setAttribute('aria-hidden', 'true');
+      i.textContent = icon + ' ';
+      btn.appendChild(i);
+      btn.appendChild(document.createTextNode(text));
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById('toast-notification');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-message');
+      if (!toast || !icon || !msg) return;
+      msg.textContent = message;
+      icon.textContent = type === 'success' ? '✅' : (type === 'error' ? '⚠️' : 'ℹ️');
+      toast.classList.remove('translate-x-full');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-x-full'), 5000);
+    }
+    function showStatus(msg, cls) {
+      const box = document.getElementById('submit-feedback');
+      if (box) {
+        box.className = 'rounded-2xl border-2 border-purple-900 p-4 text-xs font-extrabold ' + cls;
+        box.textContent = msg;
+      }
+      if (currentStep !== 4) showToast(msg, cls === C_OK ? 'success' : 'error');
+    }
+
+    // ---------- estado ----------
+    function leerEstado() {
+      const g = id => (document.getElementById(id)?.value ?? '');
+      return {
+        grupo: g('input-grupo').trim(),
+        participantes: g('input-participantes').trim(),
+        clasificacion_caso1: g('clasificacion_caso1'),
+        clasificacion_caso2: g('clasificacion_caso2'),
+        vram_capacidad: appData.vram_capacidad,
+        modelo: appData.modelo,
+        num_ctx: g('num_ctx_val') || '4096',
+        temperatura: normTemp(g('temperatura_valor')),
+        top_p: normTopP(g('topp_valor')),
+        prompt: g('prompt_extraccion'),
+        item1: g('item-1'), item2: g('item-2'), item3: g('item-3'), item4: g('item-4'), item5: g('item-5')
+      };
+    }
+    // Huella de lo que se envía y de lo que muestra el PDF (el prompt no se envía ni se imprime)
+    function huella() { const e = leerEstado(); delete e.prompt; return JSON.stringify(e); }
+    function getFormData() {
+      const c = leerEstado();
+      return {
+        materia: MATERIA, actividad_id: ACTIVIDAD_ID, grupo: c.grupo, participantes: c.participantes,
+        item1: c.item1.trim(), item2: c.item2.trim(), item3: c.item3.trim(), item4: c.item4.trim(), item5: c.item5.trim(),
+        estado: 'Entregado'
+      };
+    }
+    function calcVram() {
+      const c = leerEstado();
+      const m = MODELS[c.modelo] || MODELS[DEFAULTS.modelo];
+      const hw = parseFloat(c.vram_capacidad) || 8;
+      const over = CTX_OVERHEAD[c.num_ctx] ?? 0.6;
+      const total = parseFloat((m.base + over).toFixed(1));
+      return { total, hw, over, model: m, oom: total > hw };
+    }
+
+    function saveToLocalStorage() {
+      const state = leerEstado();
+      state.enviado = isSubmitted ? { submittedAt: submittedAt, snapshot: submittedSnapshot } : null;
+      const ok = lsSet(JSON.stringify(state));
+      const badge = document.getElementById('autosave-badge');
+      if (badge) {
+        if (ok) {
+          const t = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          badge.textContent = '● Guardado ' + t;
+          badge.className = 'bg-lime-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-white shadow-md';
+        } else {
+          badge.textContent = '⚠ Sin autoguardado: usa «Descargar JSON»';
+          badge.className = 'bg-orange-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-white shadow-md';
+        }
+      }
+    }
+
+    // Aplica un estado con lista blanca y largos acotados. Devuelve cuántos campos reconocidos aplicó.
+    function aplicarEstado(st) {
+      if (!st || typeof st !== 'object' || Array.isArray(st)) return 0;
+      let n = 0;
+      const put = (id, v, max) => {
+        const el = document.getElementById(id);
+        if (el && typeof v === 'string') { el.value = v.slice(0, max); n++; }
+      };
+      put('input-grupo', st.grupo, 200);
+      put('input-participantes', st.participantes, 300);
+      ['clasificacion_caso1', 'clasificacion_caso2'].forEach(k => {
+        if (typeof st[k] === 'string' && ['', 'publicos', 'sensibles'].includes(st[k])) { document.getElementById(k).value = st[k]; n++; }
+      });
+      if (HW_OPTIONS.includes(String(st.vram_capacidad))) { appData.vram_capacidad = String(st.vram_capacidad); n++; }
+      if (typeof st.modelo === 'string' && Object.prototype.hasOwnProperty.call(MODELS, st.modelo)) { appData.modelo = st.modelo; n++; }
+      if (Object.prototype.hasOwnProperty.call(CTX_OVERHEAD, String(st.num_ctx))) { document.getElementById('num_ctx_val').value = String(st.num_ctx); n++; }
+      const t = parseFloat(st.temperatura);
+      if (Number.isFinite(t) && t >= 0 && t <= 1) { document.getElementById('temperatura_valor').value = normTemp(t); n++; }
+      const p = parseFloat(st.top_p);
+      if (Number.isFinite(p) && p >= 0.1 && p <= 1) { document.getElementById('topp_valor').value = normTopP(p); n++; }
+      put('prompt_extraccion', st.prompt, 2000);
+      ['item1', 'item2', 'item3', 'item4', 'item5'].forEach((k, i) => put(ITEM_IDS[i], st[k], 5000));
+      return n;
+    }
+
+    function loadFromLocalStorage() {
+      const saved = lsGet();
+      if (!saved) return;
+      let state;
+      try { state = JSON.parse(saved); } catch (e) { return; }
+      if (!aplicarEstado(state)) return;
+      const env = state.enviado;
+      // "Enviado" solo se restaura si lo guardado coincide exactamente con lo que se envió
+      if (env && typeof env === 'object' && typeof env.snapshot === 'string' && env.snapshot === huella() &&
+          typeof env.submittedAt === 'string' && env.submittedAt.length >= 8 && validar().length === 0) {
+        isSubmitted = true; submittedAt = env.submittedAt; submittedSnapshot = env.snapshot;
+      }
+    }
+
+    // ---------- JSON ----------
+    function downloadBackup() {
+      const data = Object.assign({ actividad_id: ACTIVIDAD_ID, materia: MATERIA }, leerEstado(), { exportado_en: new Date().toISOString() });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (data.participantes || 'Estudiante').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').substring(0, 25);
+      a.href = url;
+      a.download = ACTIVIDAD_ID + '_' + safeName + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Respaldo JSON descargado correctamente.', 'info');
+    }
+
+    function handleFileUpload(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showStatus('El archivo es demasiado grande para ser un respaldo válido.', C_ERR);
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (aplicarEstado(data) === 0) throw new Error('sin campos reconocidos');
+          isSubmitted = false; submittedAt = null; submittedSnapshot = null;
+          updateUI();
+          saveToLocalStorage();
+          if (currentStep > maxStep()) goToStep(maxStep());
+          showStatus('Respaldo JSON restaurado. Revisa tus respuestas y presiona «Enviar Trabajo» en el Paso 4 para registrar la entrega y habilitar el PDF.', C_OK);
+        } catch (err) {
+          showStatus('El archivo seleccionado no es un respaldo JSON válido de esta actividad.', C_ERR);
+        }
+      };
+      reader.onerror = () => showStatus('No se pudo leer el archivo seleccionado.', C_ERR);
+      reader.readAsText(file);
+      input.value = '';
+    }
+
+    function disarmReset() {
+      resetArmed = false; clearTimeout(resetTimer);
+      const b = document.getElementById('btn-reset');
+      if (b) { b.textContent = '🔄'; b.classList.remove('ring-4', 'ring-yellow-300'); }
+    }
+    function clearForm() {
+      const b = document.getElementById('btn-reset');
+      if (!resetArmed) {
+        resetArmed = true;
+        if (b) { b.textContent = '¿Borrar todo? Toca de nuevo'; b.classList.add('ring-4', 'ring-yellow-300'); }
+        resetTimer = setTimeout(disarmReset, 4000);
+        return;
+      }
+      disarmReset();
+      appData = { vram_capacidad: DEFAULTS.vram_capacidad, modelo: DEFAULTS.modelo };
+      isSubmitted = false; isSubmitting = false; submittedAt = null; submittedSnapshot = null;
+      ['input-grupo', 'input-participantes', 'clasificacion_caso1', 'clasificacion_caso2', 'item-1', 'item-2', 'item-3', 'item-4', 'item-5'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      document.getElementById('num_ctx_val').value = '4096';
+      document.getElementById('temperatura_valor').value = '0.2';
+      document.getElementById('topp_valor').value = '0.9';
+      document.getElementById('prompt_extraccion').value = DEFAULT_PROMPT;
+      const fb = document.getElementById('submit-feedback'); if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+      lsRemove();
+      updateUI();
+      goToStep(0);
+      showToast('Datos reiniciados. Puedes empezar de nuevo.', 'info');
+    }
+
+    // ---------- validación y candados ----------
+    function validar() {
+      const c = leerEstado();
+      const faltan = [];
+      if (!textoValido(c.grupo, 3, 0, 3)) faltan.push('Grupo / Ficha / Jornada');
+      if (!textoValido(c.participantes, 5, 1, 4)) faltan.push('Nombre completo');
+      if (!(c.clasificacion_caso1 === 'sensibles' && c.clasificacion_caso2 === 'sensibles')) faltan.push('Paso 1: clasificar ambos casos como Datos Sensibles');
+      if (calcVram().oom) faltan.push('Paso 2: elegir una configuración que no colapse');
+      ITEM_RULES.forEach((r, i) => { if (!textoValido(c['item' + (i + 1)], r.c, r.w, 8)) faltan.push('Ítem ' + (i + 1)); });
+      return faltan;
+    }
+    function canPrintPDF() {
+      return isSubmitted === true && typeof submittedAt === 'string' && submittedSnapshot !== null &&
+             submittedSnapshot === huella() && validar().length === 0;
+    }
+    function syncLocks() {
+      const faltan = validar();
+      const sendBtn = document.getElementById('btn-enviar-trabajo');
+      const pdfBtn = document.getElementById('btn-pdf');
+      const hint = document.getElementById('req-hint');
+      if (sendBtn) {
+        sendBtn.disabled = faltan.length > 0 || isSubmitting;
+        if (!isSubmitting) setBtn(sendBtn, faltan.length ? '🔒' : '📤', faltan.length ? 'Completa tu trabajo para enviar' : (isSubmitted ? 'Reenviar actualización ▶' : 'Enviar Trabajo ▶'));
+      }
+      if (pdfBtn) {
+        const ok = canPrintPDF();
+        pdfBtn.disabled = !ok;
+        setBtn(pdfBtn, ok ? '📄' : '🔒', ok ? 'Exportar a PDF / Imprimir ▶' : 'Exportar a PDF (envía primero)');
+      }
+      if (hint) {
+        hint.textContent = faltan.length
+          ? 'Falta completar o ampliar: ' + faltan.join('; ') + '. Cada ítem pide un mínimo de caracteres y de palabras distintas (indicado bajo cada caja de respuesta).'
+          : '';
+        hint.classList.toggle('hidden', faltan.length === 0);
+      }
+    }
+    function updateCounters() {
+      const c = leerEstado();
+      ITEM_RULES.forEach((r, i) => {
+        const el = document.getElementById('count-item-' + (i + 1));
+        if (!el) return;
+        const t = c['item' + (i + 1)].trim();
+        const ok = textoValido(t, r.c, r.w, 8);
+        el.textContent = (ok ? '✓ ' : '') + t.length + ' / ' + r.c + ' caracteres · ' + distinctWords(t) + ' / ' + r.w + ' palabras distintas' + (ok ? '' : (t.length >= r.c ? ' · falta variedad en las palabras' : ''));
+        el.className = 'mt-1.5 text-xs font-extrabold ' + (ok ? 'text-lime-900' : 'text-orange-600');
+      });
+    }
+
+    // Se llama cuando cambia cualquier dato: relockea el PDF si ya se había enviado
+    function saveData() {
+      if (isSubmitted && submittedSnapshot !== huella()) {
+        isSubmitted = false; submittedAt = null; submittedSnapshot = null;
+        showStatus('Modificaste tu entrega después de enviarla. Ve al Paso 4 y presiona de nuevo «Enviar Trabajo» para registrar la versión final y habilitar el PDF.', C_WARN);
+      }
+      saveToLocalStorage();
+      syncLocks();
+      updateCounters();
+      updateDeliveryPackage();
+    }
+
+    // ---------- navegación ----------
+    function maxStep() {
+      const c = leerEstado();
+      if (!(c.clasificacion_caso1 === 'sensibles' && c.clasificacion_caso2 === 'sensibles')) return 1;
+      if (calcVram().oom) return 2;
+      return 4;
+    }
+    function goToStep(stepNumber) {
+      let n = parseInt(stepNumber, 10);
+      if (!Number.isFinite(n) || n < 0) n = 0;
+      if (n > 4) n = 4;
+      const mx = maxStep();
+      if (n > mx) {
+        showToast(mx === 1 ? 'Primero clasifica ambos casos como Datos Sensibles en el Paso 1.' : 'Elige una configuración que no colapse en el Paso 2 para continuar.', 'error');
+        n = mx;
+      }
+      currentStep = n;
+      document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('step-' + n);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        tab.className = idx === n ? TAB_ON : (idx < n ? TAB_DONE : TAB_OFF);
+        if (idx === n) tab.setAttribute('aria-current', 'step'); else tab.removeAttribute('aria-current');
+      });
+      if (n === 4) { updateDeliveryPackage(); syncLocks(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Paso 1: clasificación ----------
+    function applyClasificacionUI() {
+      const c1 = document.getElementById('clasificacion_caso1')?.value || '';
+      const c2 = document.getElementById('clasificacion_caso2')?.value || '';
+      const show = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); };
+      show('alert-caso1-ok', c1 === 'sensibles'); show('alert-caso1-err', c1 === 'publicos');
+      show('alert-caso2-ok', c2 === 'sensibles'); show('alert-caso2-err', c2 === 'publicos');
+      const btn = document.getElementById('btn-to-step-2');
+      const msg = document.getElementById('step1-status-msg');
+      const ok = c1 === 'sensibles' && c2 === 'sensibles';
+      if (btn) { btn.disabled = !ok; btn.className = ok ? BTN_NEXT_ON : BTN_NEXT_OFF; }
+      if (msg) {
+        if (ok) {
+          msg.className = 'p-3.5 bg-lime-400 border-2 border-black/10 rounded-2xl text-xs text-slate-950 text-center font-extrabold';
+          msg.textContent = '✅ ¡Ambos casos diagnosticados correctamente según Ley 1581! Habilitado el Paso 2: Servidor & Consola.';
+        } else {
+          msg.className = 'p-3.5 bg-yellow-400 border-2 border-black/10 rounded-2xl text-xs text-purple-950 text-center font-extrabold';
+          msg.textContent = 'Debes clasificar correctamente ambos casos como Datos Sensibles para habilitar el Paso 2: Servidor & Consola.';
+        }
+      }
+    }
+    function handleClasificacionChange() { applyClasificacionUI(); updateConsoleView(); saveData(); }
+
+    // ---------- Paso 2: simulador ----------
+    function syncDisplays() {
+      const c = leerEstado();
+      const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      set('ctx-display', c.num_ctx + ' tok'); set('temp-display', c.temperatura); set('topp-display', c.top_p);
+    }
+    function handleParamChange() { syncDisplays(); updateConsoleView(); saveData(); }
+    function handleTempChange() { syncDisplays(); updateConsoleView(); saveData(); }
+    function handleTopPChange() { syncDisplays(); updateConsoleView(); saveData(); }
+
+    function selectModel(modelKey) {
+      if (!Object.prototype.hasOwnProperty.call(MODELS, modelKey) || appData.modelo === modelKey) return;
+      appData.modelo = modelKey;
+      syncModelCardHighlight(); updateConsoleView(); saveData();
+      showToast('Modelo seleccionado: ' + modelKey.toUpperCase(), 'info');
+    }
+    function selectHardware(hwKey) {
+      if (!HW_OPTIONS.includes(String(hwKey)) || appData.vram_capacidad === String(hwKey)) return;
+      appData.vram_capacidad = String(hwKey);
+      syncHardwareCardHighlight(); updateConsoleView(); saveData();
+      showToast('Servidor configurado con ' + hwKey + ' GB VRAM', 'info');
+    }
+    function syncModelCardHighlight() {
+      Object.keys(MODELS).forEach(k => {
+        const card = document.getElementById('model-card-' + k);
+        const radio = document.querySelector('input[name="model_choice"][value="' + k + '"]');
+        const on = k === appData.modelo;
+        if (card) card.className = on
+          ? 'model-card border-4 border-purple-900 bg-yellow-400/40 rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-lg'
+          : 'model-card border-2 border-purple-900 bg-white rounded-3xl p-4 cursor-pointer transition flex flex-col justify-between shadow-sm';
+        if (radio) radio.checked = on;
+      });
+    }
+    function syncHardwareCardHighlight() {
+      HW_OPTIONS.forEach(k => {
+        const card = document.getElementById('hw-card-' + k);
+        const radio = document.querySelector('input[name="vram_choice"][value="' + k + '"]');
+        const on = k === appData.vram_capacidad;
+        if (card) card.className = on
+          ? 'hw-card border-4 border-purple-900 bg-cyan-500/30 rounded-2xl p-3.5 cursor-pointer transition flex items-center justify-between shadow-md'
+          : 'hw-card border-2 border-purple-900 bg-white hover:bg-cyan-50 rounded-2xl p-3.5 cursor-pointer transition flex items-center justify-between shadow-sm';
+        if (radio) radio.checked = on;
+      });
+    }
+
+    function updateConsoleView() {
+      const c = leerEstado();
+      const v = calcVram();
+      const ctx = parseInt(c.num_ctx, 10) || 4096;
+      const temp = parseFloat(c.temperatura);
+      const topP = parseFloat(c.top_p);
+      const hwLimit = v.hw;
+      const cli = document.getElementById('cli-output');
+      const jsonOut = document.getElementById('json-output');
+      if (!cli || !jsonOut) return;
+      const vramMetric = document.getElementById('metric-vram');
+      const statusMetric = document.getElementById('metric-status');
+      const speedMetric = document.getElementById('metric-speed');
+      const btnStep3 = document.getElementById('btn-to-step-3');
+      const meterBar = document.getElementById('vram-meter-bar');
+      const meterPctLabel = document.getElementById('vram-percentage-label');
+      const meterTextDetail = document.getElementById('vram-text-detail');
+      const meterMaxLabel = document.getElementById('vram-max-label');
+      const crashBanner = document.getElementById('visual-crash-banner');
+      const percentage = Math.min(Math.round((v.total / hwLimit) * 100), 200);
+
+      if (meterBar && meterPctLabel && meterTextDetail && meterMaxLabel) {
+        meterTextDetail.textContent = 'Consumo: ' + v.total.toFixed(1) + ' GB de ' + hwLimit.toFixed(1) + ' GB Físicos';
+        meterMaxLabel.textContent = 'Límite Hardware: ' + hwLimit.toFixed(1) + ' GB';
+        if (v.oom) {
+          meterPctLabel.className = 'font-extrabold text-orange-400';
+          meterPctLabel.textContent = percentage + '% - SOBRECARGA (CRASH)';
+          meterBar.className = 'h-full rounded-full transition-all duration-500 bg-orange-500';
+          meterBar.style.width = '100%';
+          if (crashBanner) crashBanner.classList.remove('hidden');
+        } else {
+          meterPctLabel.className = percentage > 80 ? 'font-extrabold text-yellow-400' : 'font-extrabold text-lime-400';
+          meterPctLabel.textContent = percentage + '% OPERATIVO';
+          meterBar.className = 'h-full rounded-full transition-all duration-500 ' + (percentage > 80 ? 'bg-yellow-400' : 'bg-lime-400');
+          meterBar.style.width = percentage + '%';
+          if (crashBanner) crashBanner.classList.add('hidden');
+        }
+      }
+
+      if (v.oom) {
+        vramMetric.className = 'text-orange-400 font-extrabold text-xs';
+        vramMetric.textContent = v.total.toFixed(1) + ' GB / ' + hwLimit.toFixed(1) + ' GB';
+        statusMetric.className = 'text-orange-400 font-extrabold text-xs';
+        statusMetric.textContent = 'COLAPSO / OOM';
+        speedMetric.className = 'text-slate-400 font-extrabold text-xs';
+        speedMetric.textContent = '0.0 tok/s';
+        cli.innerHTML = `
+          <p class="text-slate-400">[INFO] Inicializando servidor en 127.0.0.1:11434...</p>
+          <p class="text-slate-400">[INFO] Cargando modelo: ${v.model.file}</p>
+          <p class="text-yellow-400">[WARN] Ventana de contexto (${ctx} tokens) requiere +${v.over} GB VRAM.</p>
+          <p class="text-orange-400 font-extrabold">[FATAL ERROR] OutOfMemoryError: VRAM requerida (${v.total} GB) supera la capacidad física (${hwLimit} GB).</p>
+          <p class="text-orange-300 font-mono">[CRASH] Proceso GPU terminado con código 137.</p>
+          <p class="text-cyan-300">[SOLUCIÓN] Selecciona Mistral-7B-Q4 o Phi-3-Mini para operar dentro de la capacidad de tu servidor.</p>`;
+        jsonOut.className = 'bg-slate-950 border-2 border-orange-500 rounded-2xl p-3 font-mono text-xs text-orange-400 h-52 overflow-y-auto whitespace-pre-wrap';
+        jsonOut.textContent = '{\n  "status": "SERVER_CRASH",\n  "error_code": "OUT_OF_MEMORY",\n  "required_vram": "' + v.total + ' GB",\n  "available_vram": "' + hwLimit + '.0 GB",\n  "mensaje": "¡El computador de la oficina colapsó! El modelo seleccionado es demasiado pesado."\n}';
+        if (btnStep3) { btnStep3.disabled = true; btnStep3.className = BTN_NEXT_OFF; }
+      } else {
+        vramMetric.className = 'text-lime-400 font-extrabold text-xs';
+        vramMetric.textContent = v.total.toFixed(1) + ' GB / ' + hwLimit.toFixed(1) + ' GB';
+        statusMetric.className = 'text-lime-400 font-extrabold text-xs';
+        statusMetric.textContent = 'ONLINE (127.0.0.1)';
+        speedMetric.className = 'text-yellow-400 font-extrabold text-xs';
+        speedMetric.textContent = v.model.speed;
+        cli.innerHTML = `
+          <p class="text-slate-400">[INFO] Inicializando contexto local en GPU...</p>
+          <p class="text-slate-400">[INFO] Cargando modelo: ${v.model.file}</p>
+          <p class="text-cyan-300">[INFO] Asignado: ${v.total.toFixed(1)} GB / ${hwLimit.toFixed(1)} GB VRAM | num_ctx: ${ctx} tok | temp: ${temp.toFixed(1)} | top_p: ${topP.toFixed(2)}</p>
+          <p class="text-slate-300">[INFO] Escuchando en 127.0.0.1:11434 (Cero salida a internet)</p>
+          <p class="text-lime-400 font-extrabold">[SUCCESS] Inferencia completada exitosamente en 0.74s.</p>`;
+        if (temp > 0.6) {
+          jsonOut.className = 'bg-slate-950 border-2 border-yellow-400 rounded-2xl p-3 font-mono text-xs text-yellow-300 h-52 overflow-y-auto whitespace-pre-wrap';
+          jsonOut.textContent = '{\n  "ticket_id": "9482 / #9510",\n  "nota_poetica": "La insulina se calienta suavemente bajo la tarde gris...",\n  "empresa": "Droguería San Pedro & Distribuidora del Norte",\n  "advertencia": "¡Temperatura alta (' + temp + ') provocó texto libre y rompió la estructura estricta!"\n}';
+        } else {
+          jsonOut.className = 'bg-slate-950 border-2 border-lime-400 rounded-2xl p-3 font-mono text-xs text-lime-400 h-52 overflow-y-auto whitespace-pre-wrap';
+          jsonOut.textContent = '[\n  {\n    "ticket_id": "9482",\n    "empresa": "Droguería San Pedro",\n    "sujeto_cedula": "Carlos Mendoza (79.845.123)",\n    "monto_riesgo_cop": 45000000,\n    "privacidad_status": "PROCESADO_LOCALMENTE_LEY_1581"\n  },\n  {\n    "ticket_id": "9510",\n    "empresa": "Distribuidora del Norte",\n    "sujeto_cedula": "120 Empleados (Nomina/Salud)",\n    "monto_riesgo_cop": 120000000,\n    "privacidad_status": "PROCESADO_LOCALMENTE_LEY_1581"\n  }\n]';
+        }
+        if (btnStep3) { btnStep3.disabled = false; btnStep3.className = BTN_NEXT_ON; }
+      }
+    }
+
+    // ---------- Paso 4: paquete, envío y PDF ----------
+    function fechaLarga() { return new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    function generatePackageText() {
+      const c = leerEstado();
+      const hash = 'HASH-' + c.modelo.toUpperCase() + '-HW' + c.vram_capacidad + 'GB-CTX' + c.num_ctx + '-TEMP' + c.temperatura + '-TOPP' + c.top_p + '-I32026';
+      const lines = [
+        '====================================================',
+        'AUDITORÍA DE DESPLIEGUE LOCAL Y SOBERANÍA DE DATOS',
+        'Institución: Instituto i3',
+        'ID Actividad: ' + ACTIVIDAD_ID,
+        'Materia: ' + MATERIA,
+        'Grupo / Ficha: ' + (c.grupo || '[Grupo / Ficha]'),
+        'Participante(s): ' + (c.participantes || '[Nombre del Estudiante]'),
+        'Docente: ' + DOCENTE,
+        'Fecha: ' + fechaLarga(),
+        'Servidor Hardware: ' + c.vram_capacidad + ' GB VRAM | Contexto (num_ctx): ' + c.num_ctx + ' tok',
+        'Motor Instalado: ' + c.modelo + ' | Temp: ' + c.temperatura + ' | Top-P: ' + c.top_p,
+        'Hash de Validación Técnica: ' + hash,
+        '====================================================',
+        '',
+        'RESPUESTAS DE AUDITORÍA (5 ÍTEMS):'
+      ];
+      ITEM_NAMES.forEach((n, i) => { lines.push('', n + ':', c['item' + (i + 1)].trim() || '(Sin respuesta registrada)'); });
+      lines.push('====================================================');
+      return lines.join('\n');
+    }
+    function updateDeliveryPackage() {
+      const box = document.getElementById('paquete-texto');
+      if (box) box.textContent = generatePackageText();
+      const hashBox = document.getElementById('hash-code');
+      if (hashBox) {
+        const c = leerEstado();
+        hashBox.textContent = 'HASH-' + c.modelo.toUpperCase() + '-HW' + c.vram_capacidad + 'GB-CTX' + c.num_ctx + '-TEMP' + c.temperatura + '-TOPP' + c.top_p + '-I32026';
+      }
+    }
+    function copiarPaquete() {
+      const text = generatePackageText();
+      const ok = () => showToast('¡Paquete de entrega copiado al portapapeles!', 'success');
+      const fail = () => showToast('No se pudo copiar automáticamente. Selecciona el texto del recuadro y cópialo manualmente.', 'error');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok, fail));
+      } else { fallbackCopy(text, ok, fail); }
+    }
+    function fallbackCopy(text, ok, fail) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.select();
+      let r = false;
+      try { r = document.execCommand('copy'); } catch (e) { r = false; }
+      ta.remove();
+      if (r) ok(); else fail();
+    }
+
+    async function enviarTrabajoSheets() {
+      if (isSubmitting) return;
+      const faltan = validar();
+      if (faltan.length) { showStatus('Aún falta: ' + faltan.join('; ') + '.', C_WARN); return; }
+
+      isSubmitting = true;
+      const payload = getFormData();
+      const huellaEnvio = huella();
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
+      syncLocks();
+      setBtn(document.getElementById('btn-enviar-trabajo'), '⏳', 'Enviando a Google Sheets...');
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST', mode: 'no-cors', signal: ctl.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (huella() !== huellaEnvio) {
+          isSubmitted = false; submittedAt = null; submittedSnapshot = null;
+          saveToLocalStorage();
+          showStatus('Modificaste tu trabajo mientras se enviaba. Presiona de nuevo «Enviar Trabajo» para registrar la versión final.', C_WARN);
+        } else {
+          isSubmitted = true;
+          submittedAt = new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'medium' });
+          submittedSnapshot = huellaEnvio;
+          saveToLocalStorage();
+          showStatus('✅ Envío realizado (' + submittedAt + ') para ' + payload.actividad_id + '. Ahora haz clic en «Exportar a PDF / Imprimir» para guardar tu evidencia. Si tu docente no ve tu registro, descarga tu respaldo JSON y repórtalo.', C_OK);
+          showToast('¡Transmisión enviada al sistema docente!', 'success');
+        }
+      } catch (error) {
+        isSubmitted = false; submittedAt = null; submittedSnapshot = null;
+        saveToLocalStorage();
+        showStatus((error && error.name === 'AbortError')
+          ? 'El envío tardó demasiado (más de 20 s) y no se pudo confirmar. Revisa tu conexión, descarga tu respaldo JSON e intenta de nuevo.'
+          : 'No se pudo conectar con el servidor, por eso no hay PDF todavía. Descarga tu respaldo JSON e intenta nuevamente.', C_ERR);
+      } finally {
+        clearTimeout(timer);
+        isSubmitting = false;
+        syncLocks();
+      }
+    }
+
+    function openPreview() {
+      if (!canPrintPDF()) {
+        showStatus('Primero completa tu trabajo y presiona «Enviar Trabajo». Si modificas algo después, debes reenviar.', C_ERR);
+        return;
+      }
+      const data = getFormData();
+      const c = leerEstado();
+      const win = window.open('', '_blank');
+      if (!win) {
+        showStatus('Por favor habilita las ventanas emergentes (pop-ups) de tu navegador para abrir la vista previa.', C_ERR);
+        return;
+      }
+      const cajas = ITEM_NAMES.map((n, i) => `
+        <div class="answer-box">
+          <h3>${esc(n)}</h3>
+          <p>${escMulti(data['item' + (i + 1)])}</p>
+        </div>`).join('');
+      const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia de Taller - ${esc(ACTIVIDAD_ID)} - ${esc(data.participantes)}</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #111827; margin: 0; padding: 24px; overflow-wrap: anywhere; word-break: break-word; }
+    .container { max-width: 850px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e40af; padding-bottom: 12px; margin-bottom: 20px; }
+    h1 { color: #1e40af; font-size: 20px; margin: 0 0 4px 0; }
+    .subtitle { font-size: 12px; color: #4b5563; margin: 0; }
+    .btn-print { background: #1e40af; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+    table.meta { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; font-size: 12px; }
+    table.meta td { border: 1px solid #94a3b8; padding: 8px 10px; background: #f8fafc; width: 50%; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+    .answer-box { border: 1.5px solid #94a3b8; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .answer-box h3 { color: #1e40af; font-size: 13px; margin: 0 0 8px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    .answer-box p { font-size: 12px; line-height: 1.55; margin: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .footer-note { text-align: center; font-size: 11px; color: #6b7280; margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 10px; }
+    @media (max-width: 600px) { table.meta, table.meta tbody, table.meta tr, table.meta td { display: block; width: 100%; } table.meta td { border-bottom-width: 0; } }
+    @media print { .no-print { display: none !important; } body { padding: 0; } table.meta, table.meta tbody { display: table; } table.meta tr { display: table-row; } table.meta td { display: table-cell; width: 50%; border-bottom-width: 1px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>INSTITUTO i3 — REPORTE DE EVIDENCIA ACADÉMICA</h1>
+        <p class="subtitle">Simulador de Despliegue Local, Soberanía de Datos y Evaluación</p>
+      </div>
+      <button class="btn-print no-print" onclick="window.print()">Imprimir o Guardar como PDF</button>
+    </div>
+    <table class="meta">
+      <tr><td><strong>ID Actividad:</strong> ${esc(ACTIVIDAD_ID)}</td><td><strong>Fecha:</strong> ${esc(fechaLarga())}</td></tr>
+      <tr><td><strong>Materia:</strong> ${esc(MATERIA)}</td><td><strong>Grupo / Ficha:</strong> ${esc(data.grupo)}</td></tr>
+      <tr><td><strong>Participante(s):</strong> ${esc(data.participantes)}</td><td><strong>Docente:</strong> ${esc(DOCENTE)}</td></tr>
+      <tr><td><strong>Hardware / Contexto:</strong> ${esc(c.vram_capacidad)} GB VRAM | ${esc(c.num_ctx)} tok</td><td><strong>Motor / Temp / Top-P:</strong> ${esc(c.modelo)} (Temp ${esc(c.temperatura)}, Top-P ${esc(c.top_p)})</td></tr>
+      <tr><td colspan="2"><strong>Estado del envío:</strong> ${esc(data.estado)} (${esc(submittedAt)})</td></tr>
+    </table>
+    ${cajas}
+    <div class="footer-note">Evidencia generada en la plataforma interactiva del Instituto i3 — Actividad ${esc(ACTIVIDAD_ID)}</div>
+  </div>
+</body>
+</html>`;
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+
+    // ---------- inicialización ----------
+    function updateUI() {
+      syncDisplays();
+      applyClasificacionUI();
+      syncModelCardHighlight();
+      syncHardwareCardHighlight();
+      updateConsoleView();
+      updateDeliveryPackage();
+      updateCounters();
+      syncLocks();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      try { loadFromLocalStorage(); } catch (e) { console.error(e); }
+      updateUI();
+      saveToLocalStorage();
+      if (isSubmitted) showStatus('Sesión recuperada: trabajo enviado el ' + submittedAt + '. Ya puedes exportar tu PDF.', C_OK);
+      // Teclado: las pestañas de pasos se activan con Enter o Espacio; las tarjetas con sus botones de opción
+      document.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('step-tab')) { e.preventDefault(); e.target.click(); }
+      });
+      document.addEventListener('change', e => {
+        const t = e.target;
+        if (!t || !t.name) return;
+        if (t.name === 'model_choice') selectModel(t.value);
+        if (t.name === 'vram_choice') selectHardware(t.value);
+      });
+    });
+  </script>
+</body>
+</html>
