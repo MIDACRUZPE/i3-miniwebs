@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El lienzo de la entrevista · Instituto i3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* Estructura común: usa solo variables. La marca va en marca_*.css */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .6rem}
+ul,ol{margin:.2rem 0 .7rem;padding-left:1.4rem}li{margin-bottom:.3rem}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+
+/* encabezado */
+.mw-header{background:var(--head-bg);color:var(--head-ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mw-header>.wrap{padding-top:1rem;padding-bottom:.6rem}
+.h-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:center}
+.h-brand{display:flex;gap:.8rem;align-items:center}
+.h-sello{flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.2rem;background:var(--sello-bg);color:var(--sello-ink);border-radius:var(--radius-sm);border:var(--sticker-border)}
+.h-entidad{margin:0;font-size:.85rem;font-weight:700;color:var(--head-accent)}
+.mw-header h1{font-size:1.6rem;margin:0;color:var(--head-ink)}
+.h-sub{margin:0;font-size:.95rem;opacity:.9}
+.h-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.h-ident{display:grid;gap:.8rem;margin-top:.9rem}
+@media(min-width:640px){.h-ident{grid-template-columns:1fr 1fr}}
+.h-label{display:block;font-weight:800}
+.h-label-sm{display:block;font-weight:700;font-size:.85rem;opacity:.85}
+.h-help{font-size:.85rem;margin:0 0 .3rem;opacity:.9}
+.h-ro{margin-top:.6rem}
+.h-progress{font-size:.8rem;font-weight:700;margin:.3rem 0 0}
+.progress{margin-top:.8rem;height:.7rem;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--c-ok);transition:width .4s}
+
+/* pestañas */
+.mw-nav{background:var(--nav-bg);border-top:var(--nav-border)}
+.nav-row{display:flex;gap:.4rem;overflow-x:auto;padding-top:.5rem;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.tab-btn{flex-shrink:0;position:relative;font:inherit;font-weight:800;font-size:.9rem;padding:.55rem .9rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--nav-ink);cursor:pointer;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.12)}
+.tab-btn.active{background:var(--tab-active-bg);color:var(--tab-active-ink)}
+.tab-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-left:.35rem;vertical-align:middle;background:transparent}
+.tab-dot.done{background:var(--c-ok);box-shadow:0 0 0 2px #fff}
+.tab-locked{opacity:.6}.tab-locked::after{content:" 🔒"}
+.tab-badge::before{content:"🏅 "}
+
+/* contenido */
+.mw-main{padding-top:1.5rem;padding-bottom:7rem}
+.tab-panel>*+*{margin-top:1.2rem}
+.tab-body>*+*{margin-top:1.2rem}
+.tab-body.locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.tab-h2{font-size:1.5rem;color:var(--title)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);border:var(--sticker-border);box-shadow:var(--shadow);padding:1.2rem}
+.hero h2{font-size:1.5rem;color:var(--hero-ink);margin:0}
+.hero-pre{color:var(--hero-accent);font-weight:800;margin:0 0 .2rem}
+.card{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.card h3{color:var(--title);font-size:1.2rem}
+.docs{display:grid;gap:1rem}
+@media(min-width:768px){.docs{grid-template-columns:1fr 1fr}.docs-title{grid-column:1/-1}}
+.docs-title{color:var(--title)}
+.doc{background:var(--doc-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.1rem}
+.doc h3{color:var(--title);font-size:1.1rem}
+.doc-tag{display:inline-block;font-weight:900;font-size:.8rem;background:var(--c-info);color:#fff;border-radius:999px;padding:.1rem .7rem;margin-bottom:.4rem}
+.doc-tag:empty{display:none}
+
+/* guía de la regla 7 */
+.guide{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.guide>div+div,.guide>button{margin-top:1rem}
+.guide h4{color:var(--title);font-size:1.05rem}
+.g-ex,.g-help{border-radius:var(--radius-sm);padding:1rem}
+.g-ex{background:var(--ex-bg);color:var(--ex-ink)}.g-ex h4{color:var(--ex-ink)}
+.g-help{background:var(--help-bg);color:var(--help-ink)}.g-help h4{color:var(--help-ink)}
+
+/* avisos */
+.aviso{border-radius:var(--radius-sm);padding:1rem;font-weight:600}
+.aviso h4{margin-bottom:.3rem}
+.aviso-info{background:var(--info-soft);color:var(--ink);border-left:6px solid var(--c-info)}
+.aviso-alerta{background:var(--warn-soft);color:var(--ink);border-left:6px solid var(--c-warn)}
+.aviso-ok{background:var(--ok-soft);color:var(--ink);border-left:6px solid var(--c-ok)}
+.aviso-clave{background:var(--key-soft);color:var(--ink);border-left:6px solid var(--c-accent)}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;margin:.5rem 0}
+.tbl-title{font-weight:800;margin-bottom:.3rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:28rem}
+.tbl th{background:var(--th-bg);color:var(--th-ink);text-align:left;padding:.5rem}
+.tbl td{padding:.5rem;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--zebra)}
+.td-key{font-weight:700}.td-c{text-align:center}
+.tbl.comp td{min-width:12rem}
+
+/* campos */
+.fields>*+*{margin-top:1.1rem}
+.fields.lienzo{display:grid;gap:1rem}
+.fields.lienzo>*+*{margin-top:0}
+@media(min-width:768px){.fields.lienzo{grid-template-columns:1fr 1fr}}
+.fields.lienzo .field{background:var(--zebra);border-radius:var(--radius-sm);padding:.8rem;border:2px dashed var(--line)}
+.flabel{display:block;font-weight:800;color:var(--title);margin-bottom:.3rem}
+.fhelp{font-size:.9rem;background:var(--help-soft);border-radius:.5rem;padding:.35rem .6rem;margin:0 0 .4rem}
+.fstart{font-size:.9rem;margin:0 0 .4rem;color:var(--muted)}
+.fcount{font-size:.75rem;color:var(--muted);margin:.25rem 0 0}
+.fcount-ok{color:#15803d;font-weight:700}.fcount-ok::after{content:" ✓"}
+.inp{width:100%;font:inherit;color:#111;background:#fff;border:2px solid var(--inp-border);border-radius:var(--radius-sm);padding:.55rem .7rem}
+.inp:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--title)}
+textarea.inp{resize:vertical;min-height:5.5rem}
+.inp-num{max-width:12rem}
+.inp-ro{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.35);cursor:not-allowed}
+.inp.is-invalid{border-color:var(--c-err)}
+.ferr{color:var(--c-err);font-weight:700;font-size:.85rem;margin:.3rem 0 0}
+.ferr-light{background:#fff;border-radius:.4rem;padding:0 .4rem}
+.badge{display:inline-block;font-weight:800;background:var(--c-info);color:#fff;border-radius:var(--radius-sm);padding:.2rem .8rem;margin:0}
+.howto{font-size:.9rem;margin:0 0 .5rem;background:var(--info-soft);border-radius:.5rem;padding:.4rem .7rem}
+.howto summary{cursor:pointer;font-weight:800}
+
+/* rúbrica */
+.rub-c{border-top:1px solid var(--line);padding:.6rem 0}
+.rub-c summary{cursor:pointer;font-weight:800;color:var(--title)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;border:var(--btn-border);border-radius:var(--radius-sm);padding:.7rem 1.2rem;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .1s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.4rem .8rem;font-size:.85rem}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-ok{background:var(--c-ok);color:var(--ok-ink)}
+.btn-info{background:var(--c-info);color:#fff}
+.btn-accent{background:var(--c-accent);color:#fff}
+.btn-off{background:#9ca3af;color:#fff;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.next{text-align:right}
+.pill{display:inline-block;font-weight:700;font-size:.8rem;border-radius:var(--radius-sm);padding:.3rem .7rem}
+.pill-ok{background:var(--c-ok);color:var(--ok-ink)}
+
+/* chequeo y mensajes */
+.checklist{display:grid;gap:.5rem}
+.chk{display:block;width:100%;text-align:left;font:inherit;background:var(--warn-soft);border:0;border-left:6px solid var(--c-warn);border-radius:.5rem;padding:.6rem .8rem;cursor:pointer}
+.chk span{display:block;font-size:.85rem}
+.chk-ok{background:var(--ok-soft);border-left-color:var(--c-ok);cursor:default;font-weight:800}
+.msg{margin-top:1rem;border-radius:var(--radius-sm);padding:1rem;font-weight:700}
+.msg-ok{background:var(--c-ok);color:var(--ok-ink)}
+.msg-wait{background:var(--c-info);color:#fff}
+.msg-err{background:var(--c-err);color:#fff}
+
+/* panel lateral */
+.fab{position:fixed;left:1rem;bottom:1rem;z-index:30;font:inherit;font-weight:800;background:var(--c-info);color:#fff;border:var(--btn-border);border-radius:var(--radius-sm);padding:.8rem 1rem;box-shadow:var(--shadow);cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(44rem,100%);background:var(--bg);overflow-y:auto;box-shadow:-8px 0 24px rgba(0,0,0,.3)}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--head-bg);color:var(--head-ink)}
+.drawer-head h2{margin:0;font-size:1.2rem;color:var(--head-ink)}
+.drawer-content{padding:1rem;display:grid;gap:1rem}
+
+/* Marca Instituto i3 · Sticker 3D (paleta de las miniwebs publicadas) */
+:root{
+  --font-body:'Nunito',Arial,sans-serif;--font-head:'Nunito',Arial,sans-serif;
+  --ink:#1f1235;--muted:#5b4a6e;--title:#581c87;--bg:#f3e8ff;
+  --head-bg:#581c87;--head-ink:#fff;--head-accent:#fde047;
+  --sello-bg:#facc15;--sello-ink:#581c87;
+  --nav-bg:#6b21a8;--nav-ink:#fff;--nav-border:4px solid #facc15;
+  --tab-active-bg:#facc15;--tab-active-ink:#581c87;
+  --hero-bg:#6b21a8;--hero-ink:#fff;--hero-accent:#fde047;
+  --card-bg:#fff;--doc-bg:#fff;--card-border:4px solid #fff;
+  --sticker-border:4px solid #fff;--btn-border:3px solid #fff;
+  --shadow:0 10px 0 rgba(88,28,135,.18),0 14px 28px rgba(88,28,135,.18);
+  --radius:1.5rem;--radius-sm:.9rem;
+  --c-primary:#7e22ce;--c-ok:#a3e635;--ok-ink:#3b0764;--c-info:#06b6d4;--c-accent:#ec4899;--c-warn:#f97316;--c-err:#dc2626;
+  --ex-bg:#ec4899;--ex-ink:#fff;--help-bg:#f97316;--help-ink:#fff;
+  --info-soft:#ecfeff;--warn-soft:#fff7ed;--ok-soft:#f7fee7;--key-soft:#fdf2f8;--help-soft:#faf5ff;
+  --th-bg:#6b21a8;--th-ink:#fff;--zebra:#faf5ff;--line:#e9d5ff;--inp-border:#d8b4fe;--focus:#facc15;
+}
+.h-sello{transform:rotate(-6deg)}
+.hero,.card,.guide,.doc{position:relative}
+.tab-btn.active{box-shadow:0 4px 0 rgba(0,0,0,.2)}
+
+</style>
+</head>
+<body>
+<header class="mw-header">
+  <div class="wrap">
+    <div class="h-top">
+      <div class="h-brand">
+        <div class="h-sello" id="h-sello"></div>
+        <div>
+          <p class="h-entidad" id="h-entidad"></p>
+          <h1 id="h-titulo"></h1>
+          <p class="h-sub" id="h-sub"></p>
+        </div>
+      </div>
+      <div class="h-tools">
+        <span id="save-indicator" class="pill pill-ok">Guardado automático ✓</span>
+        <button type="button" class="btn btn-sm btn-info" onclick="downloadBackup()">Descargar respaldo</button>
+        <label class="btn btn-sm btn-accent">Cargar respaldo
+          <input type="file" id="file-backup" accept="application/json,.json" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="h-ident">
+      <div>
+        <label for="input-grupo" id="lbl-grupo" class="h-label">¿Cómo se llama tu grupo o pareja?</label>
+        <p class="h-help" id="hlp-grupo">Escribe un nombre corto, por ejemplo: Pareja 3 o Equipo Norte.</p>
+        <input id="input-grupo" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-grupo" class="ferr ferr-light hidden"></p>
+      </div>
+      <div id="box-participantes">
+        <label for="input-participantes" class="h-label">¿Quiénes trabajan en esta entrega? Escribe nombre y apellido de cada persona, separados por coma</label>
+        <p class="h-help">Ejemplo: Laura Gómez, Andrés Ruiz.</p>
+        <input id="input-participantes" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-participantes" class="ferr ferr-light hidden"></p>
+      </div>
+    </div>
+    <div class="h-ident h-ro">
+      <div><label for="input-materia" class="h-label-sm">Materia</label><input id="input-materia" type="text" readonly class="inp inp-ro" /></div>
+      <div><label for="input-actividad-id" class="h-label-sm">Actividad</label><input id="input-actividad-id" type="text" readonly class="inp inp-ro" /></div>
+    </div>
+    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="progress-txt" class="h-progress">Avance: 0%</p>
+  </div>
+  <nav class="mw-nav"><div class="wrap nav-row" id="nav-tabs"></div></nav>
+</header>
+
+<main id="main" class="wrap mw-main"></main>
+
+<button type="button" id="fab" class="fab hidden" onclick="openDrawer()"></button>
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-bg" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2 id="drawer-title"></h2><button type="button" class="btn btn-sm btn-primary" onclick="closeDrawer()">Cerrar ✕</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </div>
+</div>
+
+<script type="application/json" id="marca">{"nombre": "Instituto i3", "sello": "i3", "pdf_color": "#6b21a8", "webhook": "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec"}</script>
+<script type="application/json" id="contenido">{"actividad_id": "i3SELECCION1_ACT05", "materia": "PLANEACIÓN Y SELECCIÓN DE CANDIDATOS 1", "titulo": "El lienzo de la entrevista", "subtitulo": "Sesión 5 · La entrevista de selección I: tipos y preparación", "formato": "Lienzo o mapa visual", "modo": "grupo", "panel_lateral": {"titulo": "Carpeta de la entrevista", "boton": "📂 Ver la carpeta", "pestana": "caso"}, "pestanas": [{"id": "inicio", "titulo": "Inicio", "icono": "🏁", "encabezado": {"antetitulo": "Bienvenida · 2 minutos", "titulo": "¿Qué vas a lograr hoy?", "texto": "En la sesión 4 preseleccionaste las hojas de vida del **Auxiliar de despachos**. Ya hay **5 citados** y Don Hernando los entrevista el miércoles 20 y el jueves 21 de mayo. Él quiere «conversar a ver qué tal» y trae su propia lista de preguntas. Hoy armas el **lienzo de la guía de entrevista**, para que los cinco respondan lo mismo y se califiquen igual."}, "bloques": [{"tipo": "texto", "titulo": "Cómo funciona esta actividad", "texto": "Trabaja en grupo de 2 o 3 personas (o solo, si así lo indica tu docente). Tiempo total sugerido: **39 minutos** y **22 campos**.\n1. Escribe arriba, en la franja morada, el nombre de tu grupo o pareja y el nombre y apellido de cada integrante.\n2. Lee la pestaña «La carpeta»: tiene el perfil, los 5 citados, lo que dicen Doña Marta y Don Hernando, la lista de preguntas de Don Hernando y la agenda. Puedes abrirla en cualquier momento con el botón «📂 Ver la carpeta».\n3. Llena las 5 zonas del lienzo en orden: Zona 1 (6 min), Zona 2 (7 min), Zona 3 (10 min), Zona 4 (7 min) y Zona 5 (9 min).\n4. Cada zona trae su paso a paso. Lee la guía antes de escribir.\n5. Al final, en la pestaña «Enviar», toca «Enviar al docente ▶», espera el mensaje de confirmación y luego toca «Descargar PDF ▶»."}, {"tipo": "aviso", "estilo": "info", "titulo": "Tu trabajo se guarda solo", "texto": "Si cierras la página, al volver encontrarás tus respuestas en este mismo navegador y en este mismo equipo. Si cambias de equipo, usa el respaldo que ofrece la página."}, {"tipo": "aviso", "estilo": "clave", "titulo": "Tu papel hoy", "texto": "Eres la persona técnica en talento humano de La Despensa de Bosa. Actúas como **evaluador(a)**, no como candidato. Todavía no vas a entrevistar a nadie: hoy **preparas** la entrevista. Todo lo que escribas debe salir de la carpeta."}, {"tipo": "texto", "titulo": "Palabras que vas a usar", "texto": "- **Entrevista de selección:** conversación con propósito para conseguir evidencia de cómo trabajará la persona.\n- **Entrevista estructurada o semiestructurada:** todos responden las mismas preguntas y se califican con los mismos criterios; en la semiestructurada se puede profundizar.\n- **Panel:** varios entrevistadores con un solo candidato. **Grupal:** un entrevistador con varios candidatos a la vez. No son lo mismo.\n- **Competencia:** comportamiento que el cargo necesita y que se puede observar (por ejemplo, revisar cada pedido contra la guía).\n- **Pregunta conductual:** pide una situación real del pasado («Cuénteme de una vez en que…»).\n- **Pregunta situacional:** plantea una situación del cargo y pregunta «¿qué haría?».\n- **Pregunta de sondeo:** completa o aclara una respuesta («¿Qué hizo usted exactamente?»).\n- **STAR:** Situación, Tarea, Acción y Resultado: las 4 partes de una respuesta completa.\n- **Escala con descriptores:** puntaje de 1 a 4 con lo que se espera en cada nivel.\n- **Ajuste razonable:** cambio que permite a una persona con discapacidad participar en igualdad de condiciones."}, {"tipo": "rubrica"}]}, {"id": "caso", "titulo": "La carpeta", "icono": "📂", "encabezado": {"antetitulo": "Lectura · antes del lienzo", "titulo": "Martes 19 de mayo: hay que preparar las entrevistas", "texto": "Doña Marta te escribe: **«Quiero que los cinco respondan lo mismo y que se califiquen igual. Usted acompaña a Don Hernando en cada entrevista.»**"}, "bloques": [{"tipo": "aviso", "estilo": "alerta", "titulo": "Cómo leer esta carpeta", "texto": "Lee los 5 documentos en orden. Ten el Documento 1 (perfil) a la mano en todas las zonas: las competencias y las preguntas salen de ahí. Los Documentos 4 y 5 los usas sobre todo en la Zona 3 y en la Zona 5."}, {"tipo": "documentos", "titulo": "Carpeta de la entrevista", "documentos": [{"etiqueta": "1", "titulo": "Perfil y condiciones del Auxiliar de despachos (resumen)", "texto": "**Propósito:** controlar la salida de los pedidos de la bodega hacia las rutas de reparto, para que los camiones salgan a tiempo con los pedidos completos y facturación reciba la información correcta.\n**Funciones esenciales:**\n- Recibir a los conductores y verificar las guías de despacho.\n- Confrontar el pedido alistado contra la guía antes del cargue.\n- Registrar la hora de salida de cada vehículo.\n- Actualizar en la aplicación de inventario las salidas de cada despacho.\n- Entregar a facturación el reporte de despachos del día antes de las 4:00 p. m.\n- Reportar novedades (faltantes y devoluciones).\n**Función marginal:** apoyar el descargue semanal del camión del proveedor de arroz (viernes, cerca de 1 hora).\n**Requisito obligatorio:** bachiller. **Deseables:** 6 meses de experiencia en bodega, despachos o inventarios; manejo básico de la aplicación de inventario del celular (se aprende en unos dos días).\n**Competencias:** atención al detalle (nivel medio) y responsabilidad (nivel medio).\n**Condiciones:** 1 vacante · contrato a término indefinido · un salario mínimo legal mensual vigente más auxilio de transporte · jornada de 5:00 a. m. a 12:00 m., de lunes a sábado (42 horas semanales); la hora de 5:00 a 6:00 a. m. es nocturna y se paga con recargo del 35 % · presencial en la bodega de Bosa · jefe inmediato: Don Hernando Pulido · ingreso antes del 1 de junio."}, {"etiqueta": "2", "titulo": "Los 5 citados y lo que quedó del filtro telefónico", "texto": "Todos confirmaron interés, el horario y el salario en la llamada del lunes 18 de mayo.\n- **C01 · Yeimy Castañeda Ruiz.** Bachiller. Auxiliar de bodega en Mercafácil (marzo de 2019 a junio de 2023): recibía mercancía, alistaba pedidos para las tiendas de la cadena y hacía conteos con una aplicación en el celular. De julio de 2023 a diciembre de 2024 no registra empleo; desde enero de 2025 trabaja por días en una panadería. *Nota del filtro:* «Muy clara al hablar de los conteos. No se le preguntó por el periodo sin empleo».\n- **C03 · Diana Marcela Ospina.** Bachiller y profesional en Administración de Empresas. Coordinadora de despachos en una empresa de transporte de carga (2021 a febrero de 2026): programaba las salidas de 12 camiones, revisaba que la carga coincidiera con las guías y manejaba el programa de inventario en el computador. *Nota del filtro:* «Dice que busca algo estable cerca de su casa. Aceptó el salario y el horario. Nunca ha usado una aplicación en el celular».\n- **C05 · Karen Lizeth Moreno.** Bachiller. Cuatro empleos en dos años: cajera (3 meses); auxiliar de inventarios por empresa temporal (3 meses, temporada de fin de año); operaria de alistamiento con contrato por obra (6 meses), con lector y aplicación de inventario; impulsadora (4 meses). *Nota del filtro:* «Explicó que tres de los cuatro eran contratos que terminaron solos. Falta saber cómo hacía el alistamiento».\n- **C08 · Nicolás Herrera Gil.** Bachiller. Auxiliar logístico en Distribuciones El Sol (enero de 2021 a hoy): «labores propias del cargo y apoyo en diferentes áreas». Operario de bodega en Bodegas JR (marzo de 2022 a diciembre de 2023): «labores de bodega en general». *Nota del filtro:* «Dijo que estuvo en los dos trabajos al mismo tiempo, pero la llamada se cortó antes de explicar los horarios. No dio ejemplos de lo que hacía».\n- **C09 · Paola Andrea Gutiérrez.** Bachiller y técnica laboral en auxiliar contable. Auxiliar de facturación en una distribuidora de lácteos (2020 a 2025): elaboraba las facturas a partir de las guías de despacho, cruzaba cada guía con las salidas de inventario en el programa del computador y reportaba a bodega los faltantes. *Nota del filtro:* «Quiere pasar de la oficina a la bodega. Pidió un ajuste para la entrevista (ver Documento 5)».\n\nEn espera: C04, C07, C06 y C10. No continúa: C02."}, {"etiqueta": "3", "titulo": "Lo que dicen Doña Marta y Don Hernando", "texto": "**Doña Marta:** «Quiero que los cinco respondan lo mismo y que se califiquen igual. Usted acompaña a Don Hernando en cada entrevista. Cada entrevista puede durar unos 45 minutos.»\n**Don Hernando:** «Yo no necesito guía. Me siento con cada uno, conversamos un rato y yo ya sé si sirve o no; a mí no me engañan. Y para no perder la tarde, mejor los cito a los cinco el miércoles a la 1:00 y les hago las preguntas a todos juntos.»\n**Lo que pasó en febrero:** Don Hernando entrevistó a tres finalistas sin guía, con preguntas distintas para cada uno, y escogió por simpatía. Kevin renunció al mes."}, {"etiqueta": "4", "titulo": "Las preguntas que anotó Don Hernando", "texto": "1. «¿Cuántos años tiene?»\n2. «¿Es casada o vive con alguien? ¿Qué dice su pareja de que madrugue tanto?»\n3. «¿Piensa tener más hijos?»\n4. «Usted es una persona responsable, ¿cierto?»\n5. «¿Qué hacía en su último trabajo, con quién trabajaba y por qué se salió?»\n6. «¿Cuál es su mayor defecto?»\n7. «¿Sufre de alguna enfermedad? Porque aquí toca cargar.»\n8. «¿Puede trabajar de lunes a sábado desde las 5:00 de la mañana?»"}, {"etiqueta": "5", "titulo": "Agenda, espacio y un mensaje", "texto": "**Agenda de Don Hernando:** miércoles 20 y jueves 21 de mayo, de 1:00 a 4:00 p. m. (3 horas cada día).\n**Espacios:** la mesa de la bodega, junto al mostrador, tiene ruido de carga y descargue toda la tarde y pasa gente todo el tiempo. La oficina de Doña Marta, en el segundo piso, es tranquila y tiene puerta; Doña Marta la presta esos dos días por la tarde.\n**Mensaje de Paola (C09) a Lina, lunes 18 de mayo:** «Gracias por la llamada. Les cuento que tengo una discapacidad auditiva leve y uso audífono. Para la entrevista les pido, si se puede, un lugar sin ruido y que me hablen de frente, sin tapabocas, para poder leerles los labios.»\n**Lo que Lina ya sabe:** las citas se confirman por WhatsApp a cada candidato por separado, desde el celular de la empresa."}]}]}, {"id": "z1", "titulo": "Zona 1", "icono": "🧭", "encabezado": {"antetitulo": "Zona 1 · 6 minutos", "titulo": "¿Qué tipo de entrevista vas a hacer?"}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "Tu lienzo", "texto": "Este lienzo es la guía de entrevista que usarán tú y Don Hernando el miércoles y el jueves. Cada zona es una parte de la guía. Al final, el PDF te la muestra armada."}, {"tipo": "guia", "que_vas_a_hacer": "Elegir el tipo de entrevista para los 5 citados y responderle a Don Hernando. Tiempo sugerido: 6 minutos. Son 3 campos.", "que_necesitas": "El Documento 3 (lo que dicen Doña Marta y Don Hernando) y el Documento 5 (agenda y espacios). Ábrelos con el botón «📂 Ver la carpeta». Repasa en la teoría la sección 2 «Tipos de entrevista».", "pasos": ["Lee lo que pide Doña Marta en el Documento 3 y subraya las palabras «lo mismo» y «se califiquen igual».", "Decide la estructura: estructurada o semiestructurada. Escribe 2 razones de la teoría (por ejemplo, comparar con las mismas preguntas, predecir mejor o dejar evidencia).", "Decide quiénes entrevistan: ¿solo Don Hernando, o un panel con Don Hernando y tú? Si eliges panel, escribe cómo califica cada uno.", "Decide el medio (presencial o videollamada) y en qué momento del proceso está esta entrevista. Da una razón del caso para cada decisión.", "Escribe lo que le responderías a Don Hernando sobre sus dos ideas: la charla sin guía y entrevistar a los cinco juntos. Usa lo que pasó en febrero."], "ejemplo": "Sobre otro cargo, el de cajero en una droguería: «Elegimos una entrevista semiestructurada porque todos los cajeros responden las mismas preguntas y además podemos profundizar…». Escribe la tuya con los datos de La Despensa.", "revisa": ["¿Tus razones salen de la teoría y no solo de tu gusto?", "¿Diferenciaste panel (varios entrevistadores) de grupal (varios candidatos)?", "¿Respondiste a las dos ideas de Don Hernando?"], "si_te_atascas": "Mira la tabla de la sección 2.1 (ventajas y desventajas de cada estructura) y la tabla 2.2 (individual, panel, grupal y secuencial)."}, {"tipo": "campos", "item": 1, "disposicion": "lienzo", "titulo": "Zona 1 · El tipo de entrevista", "seccion_pdf": "Zona 1 · Tipo de entrevista", "campos": [{"id": "z1_estructura", "tipo": "texto_largo", "etiqueta": "¿Qué estructura tendrá la entrevista de los 5 citados (estructurada o semiestructurada) y por qué, según la teoría y lo que pide Doña Marta en el Documento 3?", "ayuda": "2 o 3 frases: la estructura que eliges y al menos 2 razones de la teoría conectadas con el pedido de Doña Marta.", "empieza_asi": "Vamos a usar una entrevista… porque…", "min": 160, "etiqueta_corta": "Estructura"}, {"id": "z1_participantes", "tipo": "texto_largo", "etiqueta": "¿Quiénes entrevistan, por qué medio y en qué momento del proceso? Explica cómo califica cada entrevistador.", "ayuda": "3 frases: participantes (individual o panel) y cómo califica cada uno; medio (presencial o videollamada) con una razón del caso; momento del proceso (por ejemplo, entrevista de talento humano con el jefe del área).", "empieza_asi": "La entrevista será … con … Cada uno califica … Será presencial/por videollamada porque…", "min": 180, "etiqueta_corta": "Participantes, medio y momento"}, {"id": "z1_respuesta", "tipo": "texto_largo", "etiqueta": "¿Qué le respondes a Don Hernando sobre su idea de conversar sin guía y de entrevistar a los cinco juntos el miércoles a la 1:00?", "ayuda": "2 a 4 frases, con respeto: por qué no se usa la charla libre como base de la decisión y por qué no se entrevista a los cinco a la vez. Usa lo que pasó en febrero (Documento 3).", "empieza_asi": "Don Hernando, entiendo que quiere ahorrar tiempo, pero…", "min": 170, "etiqueta_corta": "Respuesta a Don Hernando"}]}]}, {"id": "z2", "titulo": "Zona 2", "icono": "🎯", "encabezado": {"antetitulo": "Zona 2 · 7 minutos", "titulo": "¿Qué vas a evaluar en la entrevista?"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Escoger 3 competencias o aspectos del perfil y decir cómo se ven en el trabajo, y separar lo que va a una prueba práctica. Tiempo sugerido: 7 minutos. Son 4 campos.", "que_necesitas": "El Documento 1 (perfil): las funciones esenciales y las 2 competencias. Repasa en la teoría la sección 1.1 (lo que la entrevista evalúa bien y mal) y el Paso 1 de la sección 5.", "pasos": ["Abre el Documento 1 y copia las 2 competencias del perfil: atención al detalle y responsabilidad.", "Escoge un tercer aspecto que salga de una función esencial o de las condiciones (por ejemplo, reportar novedades o comprender el horario).", "Para cada uno, escribe de qué función del perfil sale.", "Para cada uno, escribe cómo se ve en el trabajo del Auxiliar de despachos: empieza con un verbo y di una acción concreta (no un adjetivo).", "Revisa la tabla 1.1: escribe qué habilidad del perfil mide mal la entrevista y la vas a comprobar con una prueba práctica, y por qué."], "ejemplo": "Sobre otro cargo, mesero: «Orientación al servicio. Sale de la función atender a las mesas. Se ve cuando el mesero confirma el pedido con el cliente antes de llevarlo a cocina…». Escribe los tuyos con el Auxiliar de despachos.", "revisa": ["¿Tus 3 competencias o aspectos son distintos y salen del Documento 1?", "¿Cada comportamiento empieza con un verbo y es algo que se puede ver?", "¿Dijiste qué va a la prueba práctica y por qué?"], "si_te_atascas": "Lee el Paso 1 de la sección 5: entre 3 y 5 competencias en una entrevista de 45 a 60 minutos; lo técnico que se mide con pruebas se deja para la prueba práctica."}, {"tipo": "campos", "item": 2, "disposicion": "lienzo", "titulo": "Zona 2 · Qué vas a evaluar", "seccion_pdf": "Zona 2 · Competencias y aspectos", "campos": [{"id": "z2_comp1", "tipo": "texto_largo", "etiqueta": "Competencia 1: atención al detalle. ¿De qué función del Documento 1 sale y cómo se ve en el trabajo del Auxiliar de despachos?", "ayuda": "Escribe en 2 líneas: «Función de donde sale: …» y «Cómo se ve: …» (verbo + acción concreta del cargo).", "empieza_asi": "Función de donde sale: … / Cómo se ve: el auxiliar…", "min": 110, "etiqueta_corta": "Competencia 1"}, {"id": "z2_comp2", "tipo": "texto_largo", "etiqueta": "Competencia 2: responsabilidad. ¿De qué función del Documento 1 sale y cómo se ve en el trabajo del Auxiliar de despachos?", "ayuda": "Escribe en 2 líneas: «Función de donde sale: …» y «Cómo se ve: …» (verbo + acción concreta del cargo).", "empieza_asi": "Función de donde sale: … / Cómo se ve: el auxiliar…", "min": 110, "etiqueta_corta": "Competencia 2"}, {"id": "z2_comp3", "tipo": "texto_largo", "etiqueta": "Tercer aspecto: ¿qué otro aspecto del perfil o de las condiciones vas a evaluar, de dónde sale y cómo se ve en el trabajo?", "ayuda": "Escribe en 3 líneas: «Aspecto: …», «Función o condición de donde sale: …» y «Cómo se ve: …».", "empieza_asi": "Aspecto: … / Sale de: … / Cómo se ve: …", "min": 120, "etiqueta_corta": "Aspecto 3"}, {"id": "z2_prueba", "tipo": "texto_largo", "etiqueta": "¿Qué habilidad del perfil no vas a evaluar en la entrevista sino con una prueba práctica, y por qué la entrevista no la mide bien?", "ayuda": "1 o 2 frases: la habilidad, cómo sería la prueba en pocas palabras y por qué la entrevista la mide mal (tabla 1.1).", "empieza_asi": "La dejamos para una prueba práctica porque…", "min": 110, "etiqueta_corta": "Prueba práctica"}]}]}, {"id": "z3", "titulo": "Zona 3", "icono": "❓", "encabezado": {"antetitulo": "Zona 3 · 10 minutos", "titulo": "Las preguntas que piden evidencia"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Escribir las preguntas principales de la guía: 2 conductuales, 2 situacionales, las de sondeo y 1 pregunta de Don Hernando corregida. Tiempo sugerido: 10 minutos. Son 6 campos.", "que_necesitas": "Tus competencias de la Zona 2, el Documento 1 (funciones) y el Documento 4 (preguntas de Don Hernando). Repasa en la teoría la sección 3 (STAR) y la sección 4 (tipos de preguntas).", "pasos": ["Toma la competencia 1 de la Zona 2 y escribe una pregunta conductual que empiece con «Cuénteme de una vez en que…».", "Haz lo mismo con otra competencia o aspecto distinto.", "Escoge una situación real del cargo en el Documento 1 (por ejemplo, un faltante o una devolución) y escribe una pregunta situacional que termine con «¿qué haría?».", "Escribe otra situacional con una situación distinta del cargo.", "Escribe una pregunta de sondeo para cada letra del STAR (Situación, Tarea, Acción, Resultado) y una para cuando la persona responde en plural o en general.", "Escoge del Documento 4 una pregunta sugestiva, múltiple o cliché (no una prohibida: esas van en la Zona 5). Di qué error tiene y reescríbela."], "ejemplo": "Sobre otro cargo, cajero: «Cuénteme de una vez en que el dinero de la caja no cuadró al final del día. ¿Qué hizo usted?». Fíjate que pide un hecho pasado y no una opinión. Escribe las tuyas para el Auxiliar de despachos.", "revisa": ["¿Tus conductuales piden un hecho del pasado y no una opinión sobre la persona?", "¿Tus situacionales usan una situación del Documento 1?", "¿Tu sondeo cubre las 4 letras del STAR?", "¿La pregunta corregida ya no insinúa la respuesta ni junta varias preguntas?"], "si_te_atascas": "Mira la tabla de la sección 3.1 (pregunta tradicional frente a pregunta por competencias), la tabla STAR de la 3.2 y la sección 4.1 (preguntas que conviene evitar)."}, {"tipo": "campos", "item": 3, "disposicion": "lienzo", "titulo": "Zona 3 · Las preguntas", "seccion_pdf": "Zona 3 · Preguntas de la guía", "campos": [{"id": "z3_cond1", "tipo": "texto_largo", "etiqueta": "Pregunta conductual 1: escribe una pregunta que pida una situación real del pasado sobre una competencia de tu Zona 2 y di cuál competencia evalúa.", "ayuda": "Escribe en 2 líneas: «Competencia: …» y «Pregunta: …». La pregunta empieza con «Cuénteme de una vez en que…».", "empieza_asi": "Competencia: … / Pregunta: Cuénteme de una vez en que…", "min": 110, "etiqueta_corta": "Conductual 1"}, {"id": "z3_cond2", "tipo": "texto_largo", "etiqueta": "Pregunta conductual 2: escribe otra pregunta sobre un hecho pasado, de una competencia o aspecto distinto al de la pregunta 1.", "ayuda": "Escribe en 2 líneas: «Competencia: …» y «Pregunta: …». Debe ser distinta de la conductual 1.", "empieza_asi": "Competencia: … / Pregunta: Hábleme de una situación en la que…", "min": 110, "etiqueta_corta": "Conductual 2"}, {"id": "z3_sit1", "tipo": "texto_largo", "etiqueta": "Pregunta situacional 1: plantea una situación real del cargo tomada del Documento 1 y pregunta qué haría la persona.", "ayuda": "Escribe en 2 líneas: «Situación del cargo: …» y «Pregunta: …». Usa un dato del cargo (guía, faltante, devolución, hora de salida, reporte de las 4:00 p. m.).", "empieza_asi": "Situación del cargo: … / Pregunta: Si usted… ¿qué haría?", "min": 110, "etiqueta_corta": "Situacional 1"}, {"id": "z3_sit2", "tipo": "texto_largo", "etiqueta": "Pregunta situacional 2: plantea otra situación distinta del cargo y pregunta qué haría la persona.", "ayuda": "Escribe en 2 líneas: «Situación del cargo: …» y «Pregunta: …». Usa una situación distinta de la situacional 1.", "empieza_asi": "Situación del cargo: … / Pregunta: Imagine que… ¿qué haría?", "min": 110, "etiqueta_corta": "Situacional 2"}, {"id": "z3_sondeo", "tipo": "texto_largo", "etiqueta": "¿Qué preguntas de sondeo harás para completar el STAR y qué preguntarás si la persona responde en general o en plural («nosotros hicimos»)?", "ayuda": "Escribe 5 líneas: «S: …», «T: …», «A: …», «R: …» y «Si responde en plural o en general: …».", "empieza_asi": "S: ¿Dónde estaba…? / T: … / A: … / R: … / Si responde en plural: …", "min": 160, "etiqueta_corta": "Sondeo STAR"}, {"id": "z3_reescrita", "tipo": "texto_largo", "etiqueta": "Escoge del Documento 4 una pregunta sugestiva, múltiple o cliché de Don Hernando: ¿qué error tiene y cómo la reescribes?", "ayuda": "Escribe en 3 líneas: «Pregunta de Don Hernando (número): …», «Error: …» y «Así la reescribo: …».", "empieza_asi": "Pregunta de Don Hernando (número …): … / Error: … / Así la reescribo: …", "min": 120, "etiqueta_corta": "Pregunta reescrita"}]}]}, {"id": "z4", "titulo": "Zona 4", "icono": "📏", "encabezado": {"antetitulo": "Zona 4 · 7 minutos", "titulo": "La escala para calificar igual a todos"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Escribir una escala de 1 a 4 para 2 competencias y la regla para usarla. Tiempo sugerido: 7 minutos. Son 3 campos.", "que_necesitas": "Tus competencias de la Zona 2 y el ejemplo de escala de «orientación al servicio» de la teoría (Paso 3 de la sección 5).", "pasos": ["Lee la escala de ejemplo de la teoría: fíjate que cada nivel dice cuántas situaciones relata la persona, si las acciones son suyas y si hay resultado.", "Escoge la primera competencia de tu Zona 2 y escribe los 4 niveles: 4 supera lo esperado, 3 cumple, 2 cumple parcialmente, 1 no cumple.", "En cada nivel escribe lo que la persona cuenta (evidencia), no cómo te cae: nada de «bueno», «excelente» o «se veía seguro».", "Repite con otra competencia distinta.", "Escribe la regla para usar la escala: cuándo se escribe, cuándo se califica y cómo califican tú y Don Hernando."], "ejemplo": "Sobre otro cargo, mesero, nivel 3: «Relata al menos una vez concreta en que confirmó el pedido con el cliente antes de llevarlo a cocina, con lo que hizo él mismo». Escribe la tuya para el Auxiliar de despachos.", "revisa": ["¿Cada nivel es distinto del otro y van de más a menos?", "¿Tus descriptores hablan de situaciones, acciones y resultados, sin adjetivos?", "¿Tu regla dice que cada entrevistador califica por separado?"], "si_te_atascas": "Copia la estructura de la tabla de «orientación al servicio» (Paso 3 de la sección 5) y cambia solo lo que es propio de la competencia del cargo."}, {"tipo": "campos", "item": 4, "disposicion": "lienzo", "titulo": "Zona 4 · La escala", "seccion_pdf": "Zona 4 · Escala de calificación", "campos": [{"id": "z4_escala1", "tipo": "texto_largo", "etiqueta": "Escala de la primera competencia: escribe qué se espera en cada nivel, de 4 a 1, y di qué competencia es.", "ayuda": "Escribe 5 líneas: «Competencia: …», «4 – Supera lo esperado: …», «3 – Cumple: …», «2 – Cumple parcialmente: …», «1 – No cumple: …».", "empieza_asi": "Competencia: … / 4 – Supera lo esperado: relata varias situaciones… / 3 – Cumple: … / 2 – … / 1 – …", "min": 260, "etiqueta_corta": "Escala 1"}, {"id": "z4_escala2", "tipo": "texto_largo", "etiqueta": "Escala de la segunda competencia: escribe qué se espera en cada nivel, de 4 a 1, para una competencia distinta de la escala 1.", "ayuda": "Escribe 5 líneas: «Competencia: …», «4 – Supera lo esperado: …», «3 – Cumple: …», «2 – Cumple parcialmente: …», «1 – No cumple: …».", "empieza_asi": "Competencia: … / 4 – Supera lo esperado: … / 3 – Cumple: … / 2 – … / 1 – …", "min": 260, "etiqueta_corta": "Escala 2"}, {"id": "z4_regla", "tipo": "texto_largo", "etiqueta": "¿Cómo van a usar la escala tú y Don Hernando para que la calificación no dependa del ánimo ni del orden en que pasan los candidatos?", "ayuda": "2 o 3 frases: cuándo se escribe la escala, en qué momento se califica y cómo califica cada entrevistador antes de comparar.", "empieza_asi": "La escala queda escrita antes de… Calificamos… Cada uno…", "min": 130, "etiqueta_corta": "Regla de uso"}]}]}, {"id": "z5", "titulo": "Zona 5", "icono": "🗓️", "encabezado": {"antetitulo": "Zona 5 · 9 minutos", "titulo": "Lo que no se pregunta y la logística"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Corregir 2 preguntas prohibidas de Don Hernando y dejar lista la logística: agenda, confirmación, ajuste para Paola y puntos por aclarar. Tiempo sugerido: 9 minutos. Son 6 campos.", "que_necesitas": "El Documento 4 (preguntas de Don Hernando), el Documento 5 (agenda, espacios y mensaje de Paola) y el Documento 2 (notas del filtro). Repasa en la teoría la sección 4.2 y el Paso 5 de la sección 5.", "pasos": ["Busca en el Documento 4 las preguntas que tocan temas prohibidos (tabla 4.2) y escoge 2 de temas distintos.", "Para cada una escribe el tema prohibido, por qué no se pregunta y qué haces: eliminarla o cambiarla por una pregunta sobre lo que el cargo exige.", "Con el Documento 5, arma la agenda de las 5 entrevistas: día, hora de inicio y lugar de cada una, con tiempo entre una y otra.", "Escribe el mensaje de WhatsApp para confirmar la cita a un candidato: fecha, hora, lugar, duración y quién lo recibe.", "Lee el mensaje de Paola y escribe qué ajuste harás para su entrevista, sin preguntarle por su salud.", "En el Documento 2, busca 2 citados distintos con algo por aclarar y escribe la pregunta que les harás."], "ejemplo": "Sobre otro cargo, mesero con turnos nocturnos: «Pregunta 2: ¿Tiene novia? Tema prohibido: vida de pareja. No se pregunta porque no dice si puede hacer el trabajo. Qué hago: la elimino y pregunto a todos si pueden cumplir el turno de 6:00 p. m. a 12:00 a. m.». Escribe las tuyas con el Documento 4.", "revisa": ["¿Tus 2 preguntas prohibidas son de temas distintos?", "¿Ninguna alternativa vuelve a preguntar lo mismo con otras palabras?", "¿Tu agenda cabe en los horarios del Documento 5 y deja tiempo entre entrevistas?", "¿El ajuste para Paola responde a lo que ella pidió?"], "si_te_atascas": "Usa la tabla 4.2: cada tema prohibido tiene una columna «alternativa válida». Para la logística, sigue la lista del Paso 5 de la sección 5."}, {"tipo": "campos", "item": 5, "disposicion": "lienzo", "titulo": "Zona 5 · Lo que no se pregunta y la logística", "seccion_pdf": "Zona 5 · Preguntas prohibidas y logística", "campos": [{"id": "z5_prohibida1", "tipo": "texto_largo", "etiqueta": "Pregunta prohibida 1 del Documento 4: ¿qué tema prohibido toca, por qué no se hace y qué haces con ella?", "ayuda": "Escribe en 4 líneas: «Pregunta (número): …», «Tema prohibido: …», «Por qué no: …» (con la norma si aplica) y «Qué hago: la elimino / la cambio por: …».", "empieza_asi": "Pregunta (número …): … / Tema prohibido: … / Por qué no: … / Qué hago: …", "min": 150, "etiqueta_corta": "Prohibida 1"}, {"id": "z5_prohibida2", "tipo": "texto_largo", "etiqueta": "Pregunta prohibida 2 del Documento 4, de un tema distinto a la 1: ¿qué tema toca, por qué no se hace y qué haces con ella?", "ayuda": "Escribe en 4 líneas: «Pregunta (número): …», «Tema prohibido: …», «Por qué no: …» y «Qué hago: …».", "empieza_asi": "Pregunta (número …): … / Tema prohibido: … / Por qué no: … / Qué hago: …", "min": 150, "etiqueta_corta": "Prohibida 2"}, {"id": "z5_agenda", "tipo": "texto_largo", "etiqueta": "Agenda de las 5 entrevistas: ¿qué día, a qué hora y dónde entrevistas a cada citado, y cuánto tiempo dejas entre una y otra?", "ayuda": "Escribe una línea por citado: «C01: día, hora, lugar» y una línea final con el tiempo entre entrevistas y para qué sirve.", "empieza_asi": "C01: miércoles 20 de mayo, … / C03: … / C05: … / C08: … / C09: … / Entre una y otra dejamos…", "min": 170, "etiqueta_corta": "Agenda"}, {"id": "z5_confirmacion", "tipo": "texto_largo", "etiqueta": "Escribe el mensaje de WhatsApp con el que Lina confirmará la cita a uno de los citados.", "ayuda": "Un mensaje de 3 a 5 frases con fecha, hora, lugar, duración aproximada y quién lo recibe. Se envía a cada persona por separado.", "empieza_asi": "Hola, …, te escribimos de la Distribuidora La Despensa de Bosa para confirmar tu entrevista…", "min": 150, "etiqueta_corta": "Mensaje de confirmación"}, {"id": "z5_ajuste", "tipo": "texto_largo", "etiqueta": "¿Qué ajuste razonable vas a preparar para la entrevista de Paola (C09), según lo que ella pidió en el Documento 5?", "ayuda": "2 o 3 frases: qué harás con el lugar y con la forma de hablarle, y qué no vas a hacer en la entrevista.", "empieza_asi": "Para la entrevista de Paola vamos a…", "min": 120, "etiqueta_corta": "Ajuste para Paola"}, {"id": "z5_aclarar", "tipo": "texto_largo", "etiqueta": "Puntos por aclarar: escoge 2 citados distintos del Documento 2 y escribe, para cada uno, qué hay que aclarar y la pregunta que le harás.", "ayuda": "Escribe 2 líneas: «C0_: qué aclarar – pregunta: …». Usa las notas del filtro.", "empieza_asi": "C0_: … – Pregunta: … / C0_: … – Pregunta: …", "min": 150, "etiqueta_corta": "Puntos por aclarar"}]}]}], "rubrica": [{"criterio": "Criterio 1 · Tipo de entrevista elegido y justificado (Zona 1)", "descripcion": "Elige el tipo de entrevista por estructura, participantes, medio y momento, lo justifica con la teoría y con los datos del caso, y responde a la propuesta de Don Hernando.", "niveles": ["Elige una estructura estructurada o semiestructurada y da al menos 2 razones de la teoría (mismas preguntas y criterios para comparar, mejor predicción del desempeño, deja evidencia) conectadas con el pedido de Doña Marta. Define los participantes (individual o panel) y dice cómo califica cada entrevistador (por separado, antes de comparar), y define el medio y el momento del proceso (entrevista con talento humano y el jefe del área) con una razón del caso (Documentos 3 y 5). Responde a Don Hernando por qué no se usa la charla libre como base de la decisión y por qué no se entrevista a los cinco juntos, citando lo que pasó en febrero o los riesgos de la entrevista grupal.", "Las cuatro decisiones están justificadas, pero una tiene una razón general sin dato del caso, o la respuesta a Don Hernando cubre solo una de sus dos propuestas.", "Elige el tipo sin razones de la teoría («porque es mejor»), o falta una de las cuatro decisiones (estructura, participantes, medio o momento).", "Elige la entrevista libre o la grupal como base de la decisión, o acepta la propuesta de Don Hernando sin cambios.", "Sin decisión válida, o no responde."]}, {"criterio": "Criterio 2 · Competencias y aspectos que se evaluarán (Zona 2)", "descripcion": "Escoge de 3 a 5 competencias o aspectos tomados del perfil, describe el comportamiento observable de cada uno y separa lo que se mide mejor con una prueba práctica.", "niveles": ["3 competencias o aspectos distintos tomados del Documento 1: las 2 competencias del perfil (atención al detalle y responsabilidad) y al menos 1 aspecto ligado a una función esencial o a las condiciones (por ejemplo, control de pedidos contra guías, comunicación para reportar novedades o comprensión del horario y las condiciones). Cada uno con la función del perfil de donde sale y un comportamiento observable en el trabajo del cargo (verbo + acción concreta), no un adjetivo. Dice qué deja para una prueba práctica (por ejemplo, el manejo de la aplicación de inventario) y por qué la entrevista no lo mide bien.", "3 competencias o aspectos del perfil, pero uno sin comportamiento observable o sin la función de donde sale. La prueba práctica está, sin el porqué.", "Solo 2 competencias o aspectos, o los comportamientos son adjetivos («ser detallista», «ser responsable»). Sin lo que va a prueba práctica.", "Incluye algo que no está en el perfil ni en las funciones (por ejemplo, simpatía, presentación personal, «que sea de confianza como Wilson») o un rasgo de personalidad profundo.", "Sin competencias válidas, o no responde."]}, {"criterio": "Criterio 3 · Preguntas conductuales, situacionales y de sondeo (Zona 3)", "descripcion": "Formula preguntas que piden evidencia, completa el STAR con preguntas de sondeo y corrige una pregunta mal formulada.", "niveles": ["2 preguntas conductuales de competencias distintas de la Zona 2 que piden una situación real del pasado («Cuénteme de una vez en que…»), sin insinuar la respuesta. 2 preguntas situacionales con una situación concreta del cargo tomada del Documento 1 (guías, faltantes, devoluciones, hora de salida, reporte antes de las 4:00 p. m.) y la pregunta «¿qué haría?». Preguntas de sondeo para las 4 letras del STAR (Situación, Tarea, Acción y Resultado), más una para respuestas vagas o en plural. Reescribe 1 pregunta sugestiva, múltiple o cliché del Documento 4, dice qué error tenía y la convierte en conductual o la separa en preguntas sencillas.", "Las 4 preguntas principales bien formuladas, con 1 detalle: una situacional sin situación del cargo, o el sondeo cubre 3 de las 4 letras. La pregunta reescrita está, sin decir qué error tenía.", "Las conductuales preguntan por opiniones o rasgos («¿Usted es organizado?») o en futuro, o faltan las situacionales. Sondeo general («¿algo más?»).", "Las preguntas son sugestivas o múltiples, o se copia una pregunta del Documento 4 sin corregir.", "Sin preguntas válidas, o no responde."]}, {"criterio": "Criterio 4 · Escala de calificación con descriptores (Zona 4)", "descripcion": "Construye una escala de 1 a 4 con lo que se espera en cada nivel para 2 competencias y fija cómo se usa.", "niveles": ["Escala de 1 a 4 (supera lo esperado, cumple, cumple parcialmente, no cumple) para 2 competencias distintas de la Zona 2. Cada nivel tiene un descriptor observable que habla de la evidencia de la respuesta (cuántas situaciones concretas relata, si las acciones son propias, si hay resultado claro) y de la competencia del cargo, sin adjetivos como «bueno» o «excelente». Los 4 niveles de cada escala son distintos entre sí y van de más a menos. Fija la regla de uso: se escribe antes de entrevistar, se califica al terminar cada entrevista con las notas STAR, y cada entrevistador califica por separado antes de comparar.", "Las 2 escalas completas, pero un nivel repite a otro o usa un adjetivo. La regla de uso está, sin uno de sus elementos.", "Solo 1 escala completa, o los descriptores son adjetivos («muy bueno», «regular»). Sin regla de uso.", "La escala califica impresiones o datos personales («le cayó bien», «se veía nervioso», «presentación personal»).", "Sin escala válida, o no responde."]}, {"criterio": "Criterio 5 · Preguntas prohibidas, logística y ajustes razonables (Zona 5)", "descripcion": "Corrige las preguntas que no se hacen, organiza la agenda y la confirmación de las citas, planea el ajuste razonable de Paola y anota los puntos por aclarar.", "niveles": ["2 preguntas prohibidas distintas del Documento 4, cada una con el tema prohibido, por qué no se hace (con la norma cuando aplica: artículo 241A del CST para hijos y embarazo, Ley 1581 de 2012 para datos sensibles) y qué hacer: eliminarla o cambiarla por la alternativa válida centrada en la exigencia del cargo (por ejemplo, el horario de 5:00 a. m. o la tarea concreta de cargue). Agenda de las 5 entrevistas en los días y horas del Documento 5, de unos 45 minutos, con tiempo entre una y otra para completar notas, en la oficina de Doña Marta. Mensaje de confirmación con fecha, hora, lugar, duración y quién recibe, enviado a cada candidato por separado. Ajuste para Paola que responde a lo que pidió (lugar sin ruido, hablarle de frente sin tapabocas) sin preguntar por su salud ni usar la discapacidad en la decisión. 2 puntos por aclarar de 2 citados distintos del Documento 2, cada uno con la pregunta que se hará.", "Todo está, con 1 detalle: una pregunta prohibida sin el porqué, la agenda sin tiempo entre entrevistas o el mensaje sin uno de sus datos.", "1 sola pregunta prohibida corregida, o la agenda no cabe en los horarios del Documento 5, o el ajuste para Paola no responde a lo que pidió. Un solo punto por aclarar.", "Conserva una pregunta prohibida con otras palabras (por ejemplo, «¿quién le cuida los niños?»), pregunta por la salud o la discapacidad de Paola, o propone la mesa de la bodega para su entrevista.", "Sin correcciones ni logística válidas, o no responde."]}], "reglas_cruzadas": [{"tipo": "distintos", "campos": ["z3_cond1", "z3_cond2"], "mensaje": "Escribe dos preguntas conductuales distintas."}, {"tipo": "distintos", "campos": ["z3_sit1", "z3_sit2"], "mensaje": "Escribe dos preguntas situacionales distintas."}, {"tipo": "distintos", "campos": ["z4_escala1", "z4_escala2"], "mensaje": "Las dos escalas deben ser de competencias distintas."}, {"tipo": "distintos", "campos": ["z5_prohibida1", "z5_prohibida2"], "mensaje": "Corrige dos preguntas prohibidas distintas."}]}</script>
+<script>
+/* =====================================================================
+   Motor de miniwebs · plantilla común (i3 y POLI)
+   Pinta la actividad desde CONTENIDO (JSON) y MARCA (datos de entidad).
+   No editar por sesión: cada sesión solo cambia contenido.json.
+   ===================================================================== */
+"use strict";
+const C = JSON.parse(document.getElementById("contenido").textContent);
+const M = JSON.parse(document.getElementById("marca").textContent);
+const WEBHOOK_URL = M.webhook;
+const STORAGE_KEY = C.actividad_id + "_v1";
+
+/* ---------- utilidades ---------- */
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>"); }
+function md(txt){
+  if (!txt) return "";
+  const out = []; let list = null;
+  const close = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  String(txt).split(/\n/).forEach(raw => {
+    const l = raw.trim();
+    if (!l){ close(); return; }
+    let m;
+    if ((m = l.match(/^[-•]\s+(.*)/))){ if (list !== "ul"){ close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    if ((m = l.match(/^\d+[.)]\s+(.*)/))){ if (list !== "ol"){ close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    close(); out.push(`<p>${inl(l)}</p>`);
+  });
+  close(); return out.join("");
+}
+const $ = id => document.getElementById(id);
+function val(id){ const el = $(id); return el ? String(el.value || "").trim() : ""; }
+
+/* ---------- registro de campos ---------- */
+const FIELDS = []; const BLOCKS_BY_ITEM = {1:[],2:[],3:[],4:[],5:[]};
+function regField(f, tab, block){
+  f.tab = tab.id; f.item = block.item; f.tipo = f.tipo || "texto_largo";
+  if (f.min == null) f.min = f.tipo === "texto_largo" ? 120 : (f.tipo === "texto" ? 15 : 0);
+  FIELDS.push(f); return f;
+}
+C.pestanas.forEach(tab => (tab.bloques || []).forEach(b => {
+  if (b.tipo === "campos"){ b.campos.forEach(f => regField(f, tab, b)); BLOCKS_BY_ITEM[b.item].push(b); }
+  if (b.tipo === "comparativo"){
+    b._campos = [];
+    b.variables.forEach(v => b.opciones.forEach((o, i) => {
+      const f = regField({ id: `${v.id}__${i+1}`, tipo: "texto_largo", etiqueta: `${v.nombre} · ${o}`, ayuda: v.ayuda, min: v.min ?? 60, _comp: true }, tab, b);
+      b._campos.push(f);
+    }));
+    if (b.cierre){ b._campos.push(regField(b.cierre, tab, b)); }
+    BLOCKS_BY_ITEM[b.item].push(b);
+  }
+}));
+const FIELD_BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
+const TAB_HAS_FIELDS = id => FIELDS.some(f => f.tab === id);
+
+/* ---------- render de bloques ---------- */
+function tablaHTML(t){
+  return `<div class="tbl-wrap">${t.titulo ? `<p class="tbl-title">${inl(t.titulo)}</p>` : ""}<table class="tbl"><thead><tr>${t.columnas.map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="td-key"' : ""}>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const AYUDA_ENLACE = `<details class="howto"><summary>¿Cómo copio el enlace de mi trabajo?</summary><ol>
+<li><strong>Google Drive:</strong> abre Drive, toca los tres puntos (⋮) del archivo, elige «Compartir», cambia «Acceso general» a «Cualquier persona con el enlace», toca «Copiar vínculo» y pégalo aquí.</li>
+<li><strong>Canva:</strong> abre tu diseño, toca «Compartir», cambia el acceso a «Cualquier persona con el enlace», toca «Copiar enlace» y pégalo aquí.</li>
+<li><strong>YouTube:</strong> sube el video como «No listado», toca «Compartir», luego «Copiar enlace» y pégalo aquí.</li>
+<li>Antes de enviar, abre tu enlace en otra pestaña para comprobar que se ve.</li></ol></details>`;
+function fieldHTML(f){
+  let input;
+  if (f.tipo === "opcion"){
+    input = `<select id="${f.id}" data-save class="inp"><option value="">${esc(f.placeholder || "Elige una opción…")}</option>${f.opciones.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
+  } else if (f.tipo === "texto_largo"){
+    input = `<textarea id="${f.id}" data-save rows="${f.filas || 4}" class="inp" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+  } else if (f.tipo === "numero"){
+    input = `<input id="${f.id}" data-save type="number" inputmode="decimal" step="any" class="inp inp-num" />`;
+  } else if (f.tipo === "enlace"){
+    input = `<input id="${f.id}" data-save type="url" inputmode="url" class="inp" placeholder="https://…" />`;
+  } else {
+    input = `<input id="${f.id}" data-save type="text" class="inp" placeholder="${esc(f.placeholder || "")}" />`;
+  }
+  const help = f.ayuda ? `<p class="fhelp">✏️ ${inl(f.ayuda)}</p>` : "";
+  const start = f.empieza_asi ? `<p class="fstart">Puedes empezar así: <em>${inl(f.empieza_asi)}</em></p>` : "";
+  const cnt = f.min ? `<p class="fcount"><span id="cnt-${f.id}">0</span> de ${f.min} caracteres como mínimo</p>` : "";
+  const grp = f.grupo ? `<p class="badge">${esc(f.grupo)}</p>` : "";
+  return `${grp}<div class="field" data-field="${f.id}"><label for="${f.id}" class="flabel">${inl(f.etiqueta)}</label>${help}${start}${f.tipo === "enlace" ? AYUDA_ENLACE : ""}${input}${cnt}<p id="err-${f.id}" class="ferr hidden"></p></div>`;
+}
+function guiaHTML(g){
+  return `<div class="guide">
+    <div><h4>🎯 Qué vas a hacer</h4>${md(g.que_vas_a_hacer)}</div>
+    <div><h4>🧰 Qué necesitas</h4>${md(g.que_necesitas)}${g.tabla ? tablaHTML(g.tabla) : ""}</div>
+    <div><h4>👣 Paso a paso</h4><ol>${g.pasos.map(p => `<li>${inl(p)}</li>`).join("")}</ol></div>
+    <div class="g-ex"><h4>💡 Ejemplo</h4>${md(g.ejemplo)}</div>
+    <div><h4>✔️ Antes de seguir, revisa</h4><ul>${g.revisa.map(p => `<li>${inl(p)}</li>`).join("")}</ul></div>
+    <div class="g-help"><h4>🆘 Si te atascas</h4>${md(g.si_te_atascas)}</div>
+    ${C.panel_lateral ? `<button type="button" class="btn btn-info" onclick="openDrawer()">${esc(C.panel_lateral.boton)}</button>` : ""}
+  </div>`;
+}
+function rubricaHTML(){
+  return `<div class="card rub">
+    <h3>📋 Rúbrica de evaluación</h3>
+    <p class="aviso aviso-clave">Esta rúbrica es solo informativa: <strong>aquí no diligencias nada</strong>. Léela y tenla en cuenta mientras trabajas, para que tu entrega quede completa.</p>
+    ${C.rubrica.map((c, ci) => `<details class="rub-c"${ci === 0 ? " open" : ""}><summary>${inl(c.criterio)}</summary><p>${inl(c.descripcion)}</p>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nivel</th><th>Qué se ve en tu trabajo</th></tr></thead><tbody>${c.niveles.map((t, i) => `<tr><td class="td-key td-c">${5 - i}</td><td>${inl(t)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}
+  </div>`;
+}
+function bloqueHTML(b){
+  switch (b.tipo){
+    case "texto": return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${md(b.texto)}</div>`;
+    case "aviso": return `<div class="aviso aviso-${b.estilo || "info"}">${b.titulo ? `<h4>${inl(b.titulo)}</h4>` : ""}${md(b.texto)}</div>`;
+    case "tabla": return `<div class="card">${tablaHTML(b)}</div>`;
+    case "documentos": return `<div class="docs">${b.titulo ? `<h3 class="docs-title">${inl(b.titulo)}</h3>` : ""}${b.documentos.map(d => `<article class="doc"><p class="doc-tag">${esc(d.etiqueta || "")}</p><h3>${inl(d.titulo)}</h3>${md(d.texto)}${d.tabla ? tablaHTML(d.tabla) : ""}</article>`).join("")}</div>`;
+    case "guia": return guiaHTML(b);
+    case "rubrica": return rubricaHTML();
+    case "campos": {
+      const box = b.disposicion === "lienzo" ? "fields lienzo" : "fields";
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="${box}">${b.campos.map(fieldHTML).join("")}</div></div>`;
+    }
+    case "comparativo": {
+      const head = `<tr><th>Lo que comparas</th>${b.opciones.map(o => `<th>${inl(o)}</th>`).join("")}</tr>`;
+      const rows = b.variables.map(v => `<tr><td class="td-key"><strong>${inl(v.nombre)}</strong>${v.ayuda ? `<p class="fhelp">✏️ ${inl(v.ayuda)}</p>` : ""}</td>${b.opciones.map((o, i) => { const id = `${v.id}__${i+1}`; return `<td data-field="${id}"><label class="sr-only" for="${id}">${esc(v.nombre + " · " + o)}</label><textarea id="${id}" data-save rows="3" class="inp"></textarea><p class="fcount"><span id="cnt-${id}">0</span> de ${FIELD_BY_ID[id].min}</p><p id="err-${id}" class="ferr hidden"></p></td>`; }).join("")}</tr>`).join("");
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="tbl-wrap"><table class="tbl comp">${head}${rows}</table></div>${b.cierre ? `<div class="fields">${fieldHTML(b.cierre)}</div>` : ""}</div>`;
+    }
+    default: return "";
+  }
+}
+function tabHTML(tab, idx){
+  const hero = tab.encabezado ? `<div class="hero"><p class="hero-pre">${inl(tab.encabezado.antetitulo || "")}</p><h2>${inl(tab.encabezado.titulo)}</h2>${tab.encabezado.texto ? md(tab.encabezado.texto) : ""}</div>` : `<h2 class="tab-h2">${inl(tab.titulo)}</h2>`;
+  const next = C.pestanas[idx + 1];
+  const nav = `<div class="next"><button type="button" class="btn btn-primary" onclick="goTab('${next ? next.id : "enviar"}')">Siguiente: ${esc(next ? next.titulo : "Enviar")} ▶</button></div>`;
+  return `<section id="panel-${tab.id}" class="tab-panel hidden">${hero}<div id="lock-${tab.id}" class="aviso aviso-alerta hidden"></div><div class="tab-body">${(tab.bloques || []).map(bloqueHTML).join("")}</div>${nav}</section>`;
+}
+function enviarHTML(){
+  return `<section id="panel-enviar" class="tab-panel hidden">
+    <h2 class="tab-h2">✅ Revisa y envía</h2>
+    <div class="card"><h3>Lista de chequeo</h3><p>Toca cualquier punto pendiente para ir directo a ese campo.</p><div id="checklist" class="checklist"></div></div>
+    <div class="card"><h3>Envía tu trabajo</h3>
+      <ol><li>Revisa que la lista de chequeo esté toda en verde.</li><li>Pulsa «Enviar al docente» y espera el mensaje verde.</li><li>Después pulsa «Descargar PDF» y guárdalo como evidencia.</li></ol>
+      <div class="btns"><button id="btn-enviar" type="button" class="btn btn-ok" onclick="sendWork()">Enviar al docente ▶</button>
+      <button id="btn-pdf" type="button" class="btn btn-off" disabled onclick="openPreview()">🔒 Descargar PDF</button></div>
+      <div id="send-msg" class="msg hidden" role="status" aria-live="polite"></div>
+    </div></section>`;
+}
+
+/* ---------- armado de la página ---------- */
+function build(){
+  document.title = `${C.titulo} · ${M.nombre}`;
+  $("h-entidad").textContent = M.nombre;
+  $("h-sello").textContent = M.sello;
+  $("h-titulo").textContent = C.titulo;
+  $("h-sub").textContent = C.subtitulo || "";
+  $("input-materia").value = C.materia;
+  $("input-actividad-id").value = C.actividad_id;
+  if (C.modo === "individual"){
+    $("lbl-grupo").textContent = "Escribe tu nombre completo";
+    $("hlp-grupo").textContent = "Nombre y apellido, como aparece en la lista de clase.";
+    $("box-participantes").classList.add("hidden");
+  }
+  const tabs = [...C.pestanas, {id: "enviar", titulo: "Enviar", icono: "✅"}];
+  $("nav-tabs").innerHTML = tabs.map(t => `<button type="button" class="tab-btn" data-tab="${t.id}" id="tabbtn-${t.id}">${esc(t.icono || "")} ${esc(t.titulo)}<span class="tab-dot" id="dot-${t.id}"></span></button>`).join("");
+  $("main").innerHTML = C.pestanas.map(tabHTML).join("") + enviarHTML();
+  if (C.panel_lateral){
+    const src = C.pestanas.find(t => t.id === C.panel_lateral.pestana);
+    $("drawer-title").textContent = C.panel_lateral.titulo;
+    $("drawer-content").innerHTML = src ? (src.bloques || []).map(bloqueHTML).join("") : "";
+    $("fab").textContent = C.panel_lateral.boton;
+  }
+  const hid = document.createElement("div"); hid.className = "hidden";
+  hid.innerHTML = [1,2,3,4,5].map(i => `<textarea id="item-${i}" aria-hidden="true" tabindex="-1"></textarea>`).join("");
+  document.body.appendChild(hid);
+}
+
+/* ---------- navegación ---------- */
+let currentTab = C.pestanas[0].id;
+function goTab(name){
+  if (C.gamificado && isLocked(name)){ showLock(name); }
+  currentTab = name;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  const fab = $("fab"); if (fab) fab.classList.toggle("hidden", !(C.panel_lateral && TAB_HAS_FIELDS(name)));
+  if (name === "enviar") renderChecklist();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function openDrawer(){ $("drawer").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ $("drawer").classList.add("hidden"); document.body.style.overflow = ""; }
+function goField(id){
+  const f = FIELD_BY_ID[id]; goTab(f ? f.tab : "inicio");
+  setTimeout(() => { const el = $(id); if (el){ el.scrollIntoView({behavior: "smooth", block: "center"}); el.focus({preventScroll: true}); } }, 250);
+}
+
+/* ---------- niveles (reto gamificado) ---------- */
+const NIVELES = C.pestanas.filter(t => t.nivel).sort((a, b) => a.nivel - b.nivel);
+function tabComplete(id){ return FIELDS.filter(f => f.tab === id).every(f => !fieldError(f)); }
+function isLocked(id){
+  const t = C.pestanas.find(x => x.id === id); if (!t || !t.nivel) return false;
+  return NIVELES.filter(n => n.nivel < t.nivel).some(n => !tabComplete(n.id));
+}
+function showLock(id){
+  const box = $("lock-" + id), body = document.querySelector(`#panel-${id} .tab-body`);
+  const locked = isLocked(id);
+  if (box){ box.classList.toggle("hidden", !locked); box.innerHTML = locked ? "<h4>🔒 Nivel bloqueado</h4><p>Completa todos los campos del nivel anterior (sin avisos rojos) para desbloquear este nivel.</p>" : ""; }
+  if (body) body.classList.toggle("locked", locked);
+}
+function updateLevels(){
+  if (!C.gamificado) return;
+  NIVELES.forEach(n => {
+    showLock(n.id);
+    const b = $("tabbtn-" + n.id); if (!b) return;
+    b.classList.toggle("tab-locked", isLocked(n.id));
+    b.classList.toggle("tab-badge", tabComplete(n.id));
+  });
+}
+
+/* ---------- validación ---------- */
+function checkText(v, min, minWords){
+  if (!v) return "Este campo está vacío.";
+  if (v.length < min) return `Escribe un poco más: llevas ${v.length} de ${min} caracteres como mínimo.`;
+  if (/([a-záéíóúüñ])\1{3,}/i.test(v)) return "Hay una letra repetida muchas veces seguidas. Escribe palabras completas.";
+  const words = v.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [];
+  if (new Set(words).size < minWords) return `Explica con más palabras distintas: necesitas al menos ${minWords} palabras diferentes.`;
+  if (words.length >= 4){
+    const cnt = {}; words.forEach(w => cnt[w] = (cnt[w] || 0) + 1);
+    if (Math.max(...Object.values(cnt)) > words.length / 2) return "Una misma palabra se repite demasiado. Explícalo con tus palabras.";
+  }
+  return "";
+}
+function fieldError(f){
+  const v = val(f.id);
+  if (f.tipo === "opcion") return v ? "" : "Elige una opción de la lista.";
+  if (f.tipo === "numero"){
+    if (v === "") return "Escribe un número.";
+    const n = Number(v.replace(",", "."));
+    if (isNaN(n)) return "Escribe solo el número.";
+    if (f.rango && (n < f.rango[0] || n > f.rango[1])) return `Escribe un número entre ${f.rango[0]} y ${f.rango[1]}.`;
+    return "";
+  }
+  if (f.tipo === "enlace"){
+    if (!v) return "Pega aquí el enlace de tu trabajo.";
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(v)) return "El enlace debe empezar por https:// y no tener espacios. Cópialo de nuevo con el botón «Copiar enlace».";
+    return "";
+  }
+  return checkText(v, f.min, f.tipo === "texto_largo" ? 6 : 3);
+}
+function crossErrors(){
+  const errs = {};
+  (C.reglas_cruzadas || []).forEach(r => {
+    if (r.tipo === "distintos"){
+      const seen = {};
+      r.campos.forEach(id => { const v = val(id).toLowerCase().replace(/\s+/g, " "); if (!v) return; if (seen[v]) errs[id] = r.mensaje || "Este valor ya lo usaste en otro campo. Elige uno distinto."; seen[v] = true; });
+    }
+  });
+  return errs;
+}
+function setErr(id, msg){
+  const p = $("err-" + id), el = $(id);
+  if (!p || !el) return;
+  p.textContent = msg ? "⚠️ " + msg : ""; p.classList.toggle("hidden", !msg);
+  el.classList.toggle("is-invalid", !!msg);
+}
+function identErrors(){
+  const e = [];
+  const g = val("input-grupo");
+  if (C.modo === "individual"){
+    if (!(g.length >= 8 && g.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-grupo", "Tu nombre completo", "Escribe tu nombre y apellido."]);
+  } else {
+    if (g.length < 3) e.push(["input-grupo", "Nombre del grupo", "Escribe el nombre de tu grupo o pareja (mínimo 3 caracteres)."]);
+    const p = val("input-participantes");
+    if (!(p.length >= 8 && p.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-participantes", "Integrantes", "Escribe nombre y apellido de cada integrante."]);
+  }
+  return e;
+}
+function validateAll(showInline){
+  const cross = crossErrors(); const errors = [];
+  const ie = identErrors();
+  ["input-grupo", "input-participantes"].forEach(id => { const x = ie.find(e => e[0] === id); setErr(id, x && (showInline || val(id)) ? x[2] : ""); });
+  ie.forEach(([id, label, msg]) => errors.push({id, tab: "ident", label, msg}));
+  FIELDS.forEach(f => {
+    const e = fieldError(f) || cross[f.id] || "";
+    setErr(f.id, (showInline || val(f.id) !== "") ? e : "");
+    if (e) errors.push({id: f.id, tab: f.tab, label: f.etiqueta, msg: e});
+  });
+  return errors;
+}
+
+/* ---------- progreso y chequeo ---------- */
+function updateProgress(){
+  let ok = 0;
+  FIELDS.forEach(f => {
+    const v = val(f.id); const c = $("cnt-" + f.id); if (c){ c.textContent = v.length; c.parentElement.classList.toggle("fcount-ok", v.length >= f.min); }
+    if (!fieldError(f)) ok++;
+  });
+  const pct = FIELDS.length ? Math.round(ok * 100 / FIELDS.length) : 0;
+  $("progress-bar").style.width = pct + "%"; $("progress-txt").textContent = `Avance: ${pct}%`;
+  C.pestanas.forEach(t => { const d = $("dot-" + t.id); if (d && TAB_HAS_FIELDS(t.id)) d.classList.toggle("done", tabComplete(t.id)); });
+  updateLevels();
+  validateAll(false);
+}
+function renderChecklist(){
+  const errors = validateAll(true);
+  const box = $("checklist");
+  if (!errors.length){ box.innerHTML = `<p class="chk chk-ok">🎉 Todo está completo. Ya puedes enviar tu trabajo.</p>`; return; }
+  const tabName = id => id === "ident" ? "Datos del grupo" : (C.pestanas.find(t => t.id === id) || {}).titulo;
+  box.innerHTML = errors.map(e => `<button type="button" class="chk" onclick="${e.tab === "ident" ? `document.getElementById('${e.id}').focus();window.scrollTo({top:0,behavior:'smooth'})` : `goField('${e.id}')`}"><strong>${esc(tabName(e.tab))} · ${esc(e.label)}</strong><span>${esc(e.msg)}</span></button>`).join("");
+}
+
+/* ---------- ítems del payload ---------- */
+function blockFields(b){ return b.tipo === "comparativo" ? b._campos : b.campos; }
+function buildItems(){
+  [1,2,3,4,5].forEach(i => {
+    const lines = [];
+    BLOCKS_BY_ITEM[i].forEach(b => {
+      if (lines.length) lines.push("");
+      lines.push(String(b.seccion_pdf || b.titulo || ("Parte del criterio " + i)).toUpperCase());
+      blockFields(b).forEach(f => lines.push(`${f.etiqueta_corta || f.etiqueta}: ${val(f.id)}`));
+    });
+    $("item-" + i).value = lines.join("\n");
+  });
+}
+function getFormData(){
+  buildItems();
+  const individual = C.modo === "individual";
+  return {
+    materia: C.materia,
+    actividad_id: C.actividad_id,
+    grupo: individual ? "Individual" : val("input-grupo"),
+    participantes: individual ? val("input-grupo") : val("input-participantes"),
+    item1: $("item-1").value, item2: $("item-2").value, item3: $("item-3").value, item4: $("item-4").value, item5: $("item-5").value,
+    estado: "Entregado"
+  };
+}
+
+/* ---------- envío ---------- */
+function showMsg(kind, html){ const m = $("send-msg"); m.className = "msg msg-" + kind; m.innerHTML = html; }
+function setPdf(on){ const b = $("btn-pdf"); b.disabled = !on; b.textContent = on ? "Descargar PDF ▶" : "🔒 Descargar PDF"; b.className = "btn " + (on ? "btn-primary" : "btn-off"); }
+let sending = false;
+async function sendWork(){
+  if (sending) return;
+  const errors = validateAll(true); renderChecklist();
+  if (errors.length){ showMsg("err", `Aún faltan ${errors.length} campo(s). Mira la lista de chequeo de arriba: toca cada punto para ir a completarlo.`); return; }
+  sending = true; const btn = $("btn-enviar"); btn.disabled = true; btn.textContent = "Enviando…";
+  showMsg("wait", "Enviando tu trabajo… no cierres esta página.");
+  try {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
+    const res = await fetch(WEBHOOK_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(getFormData()), signal: ctrl.signal});
+    clearTimeout(timer);
+    const txt = await res.text(); let data = {}; try { data = JSON.parse(txt); } catch(e) {}
+    if (data.status === "success"){
+      state.sent = true; state.sentAt = new Date().toLocaleString("es-CO"); saveState(); setPdf(true);
+      showMsg("ok", "¡Listo! Tu trabajo llegó al docente. Ahora pulsa «Descargar PDF» y guárdalo como evidencia.");
+    } else { throw new Error(data.message || "Respuesta inesperada"); }
+  } catch(err){
+    showMsg("err", "No se pudo enviar tu trabajo. Revisa tu conexión a internet y vuelve a pulsar «Enviar al docente». Si sigue fallando, no cierres la página: pulsa «Descargar respaldo» y avísale a tu docente.");
+  } finally { sending = false; btn.disabled = false; btn.textContent = "Enviar al docente ▶"; }
+}
+
+/* ---------- PDF (vista previa imprimible) ---------- */
+function openPreview(){
+  if (!state.sent){ showMsg("err", "Primero envía tu trabajo con «Enviar al docente». El PDF se activa después de un envío exitoso."); return; }
+  const w = window.open("", "_blank");
+  if (!w){ showMsg("err", "Tu navegador bloqueó la ventana del PDF. Permite las ventanas emergentes para esta página y vuelve a pulsar «Descargar PDF»."); return; }
+  const d = getFormData();
+  const secs = [1,2,3,4,5].map(i => BLOCKS_BY_ITEM[i].map(b => `<h2>${esc(b.seccion_pdf || b.titulo || "Criterio " + i)}</h2>` + blockFields(b).map(f => `<div class="q"><p class="lbl">${esc(f.etiqueta)}</p><div class="ans">${esc(val(f.id)) || "—"}</div></div>`).join("")).join("")).join("");
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(C.actividad_id)} · ${esc(d.grupo)}</title><style>
+  @page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;margin:24px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+  @media (max-width:600px){body{margin:12px}}
+  h1{color:${M.pdf_color};font-size:22px;margin:0 0 4px}h2{color:${M.pdf_color};font-size:16px;margin:22px 0 8px;border-bottom:2px solid ${M.pdf_color};padding-bottom:4px}
+  .meta{border:1px solid #94a3b8;border-radius:8px;padding:10px;margin:12px 0;font-size:13px}
+  .q{margin:0 0 10px;page-break-inside:avoid;break-inside:avoid}.lbl{font-weight:bold;font-size:13px;margin:0 0 4px}
+  .ans{border:1px solid #94a3b8;border-radius:6px;padding:8px;font-size:13px;white-space:pre-wrap}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.bar button{background:${M.pdf_color};color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+  @media print{.no-print{display:none!important}body{margin:0}}</style></head><body>
+  <div class="bar no-print"><button onclick="window.print()">Imprimir o Guardar como PDF</button></div>
+  <p class="no-print" style="font-size:13px">Pulsa el botón y, en «Destino», elige «Guardar como PDF».</p>
+  <p style="font-weight:bold;color:${M.pdf_color};margin:0">${esc(M.nombre)}</p><h1>${esc(C.titulo)}</h1>
+  <div class="meta"><b>Materia:</b> ${esc(C.materia)}<br><b>Actividad:</b> ${esc(C.actividad_id)}<br><b>${C.modo === "individual" ? "Estudiante" : "Grupo"}:</b> ${esc(C.modo === "individual" ? d.participantes : d.grupo)}${C.modo === "individual" ? "" : `<br><b>Integrantes:</b> ${esc(d.participantes)}`}<br><b>Fecha y hora del envío:</b> ${esc(state.sentAt)}</div>
+  ${secs}</body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ---------- guardado local y respaldo ---------- */
+let state = {sent: false, sentAt: ""};
+function collect(){ const d = {}; document.querySelectorAll("[data-save]").forEach(el => d[el.id] = el.value); return d; }
+function saveState(){
+  const s = $("save-indicator");
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()}));
+    s.textContent = "Guardado automático ✓ " + new Date().toLocaleTimeString("es-CO", {hour: "2-digit", minute: "2-digit"});
+  } catch(e){ s.textContent = "⚠️ Este navegador no guarda solo: descarga el respaldo"; }
+}
+function applyData(obj){
+  const values = obj.values || {};
+  Object.entries(values).forEach(([id, v]) => { const el = $(id); if (el && el.hasAttribute("data-save")) el.value = v; });
+  state.sent = !!obj.sent; state.sentAt = obj.sentAt || ""; setPdf(state.sent);
+}
+function loadState(){ try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) applyData(JSON.parse(raw)); } catch(e) {} }
+function downloadBackup(){
+  const data = {actividad_id: C.actividad_id, values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  const g = (val("input-grupo") || "respaldo").replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ_-]+/g, "_");
+  a.href = URL.createObjectURL(blob); a.download = `${C.actividad_id}_${g}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function handleFileUpload(ev){
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj.actividad_id && obj.actividad_id !== C.actividad_id){ alert("Este respaldo es de otra actividad (" + obj.actividad_id + "). No se cargó."); return; }
+      applyData({values: obj.values || {}, sent: false, sentAt: ""}); saveState(); updateProgress();
+      alert("¡Listo! Se cargó tu respaldo. Cuando termines, vuelve a pulsar «Enviar al docente» para activar el PDF.");
+    } catch(e){ alert("No se pudo leer el archivo. Elige el respaldo .json que descargaste de esta actividad."); }
+    ev.target.value = "";
+  };
+  r.readAsText(file);
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  build(); loadState();
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  let t;
+  document.addEventListener("input", e => {
+    if (!e.target.hasAttribute || !e.target.hasAttribute("data-save")) return;
+    if (state.sent){ state.sent = false; setPdf(false); showMsg("err", "Cambiaste respuestas después de enviar. Vuelve a pulsar «Enviar al docente» para que tu docente reciba la versión nueva y se active el PDF."); }
+    clearTimeout(t); t = setTimeout(() => { saveState(); updateProgress(); }, 400);
+  });
+  document.addEventListener("change", e => { if (e.target.hasAttribute && e.target.hasAttribute("data-save")){ saveState(); updateProgress(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  goTab(C.pestanas[0].id); updateProgress();
+});
+
+</script>
+</body>
+</html>

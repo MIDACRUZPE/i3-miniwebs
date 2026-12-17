@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El expediente bajo la lupa · Instituto i3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* Estructura común: usa solo variables. La marca va en marca_*.css */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .6rem}
+ul,ol{margin:.2rem 0 .7rem;padding-left:1.4rem}li{margin-bottom:.3rem}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+
+/* encabezado */
+.mw-header{background:var(--head-bg);color:var(--head-ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mw-header>.wrap{padding-top:1rem;padding-bottom:.6rem}
+.h-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:center}
+.h-brand{display:flex;gap:.8rem;align-items:center}
+.h-sello{flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.2rem;background:var(--sello-bg);color:var(--sello-ink);border-radius:var(--radius-sm);border:var(--sticker-border)}
+.h-entidad{margin:0;font-size:.85rem;font-weight:700;color:var(--head-accent)}
+.mw-header h1{font-size:1.6rem;margin:0;color:var(--head-ink)}
+.h-sub{margin:0;font-size:.95rem;opacity:.9}
+.h-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.h-ident{display:grid;gap:.8rem;margin-top:.9rem}
+@media(min-width:640px){.h-ident{grid-template-columns:1fr 1fr}}
+.h-label{display:block;font-weight:800}
+.h-label-sm{display:block;font-weight:700;font-size:.85rem;opacity:.85}
+.h-help{font-size:.85rem;margin:0 0 .3rem;opacity:.9}
+.h-ro{margin-top:.6rem}
+.h-progress{font-size:.8rem;font-weight:700;margin:.3rem 0 0}
+.progress{margin-top:.8rem;height:.7rem;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--c-ok);transition:width .4s}
+
+/* pestañas */
+.mw-nav{background:var(--nav-bg);border-top:var(--nav-border)}
+.nav-row{display:flex;gap:.4rem;overflow-x:auto;padding-top:.5rem;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.tab-btn{flex-shrink:0;position:relative;font:inherit;font-weight:800;font-size:.9rem;padding:.55rem .9rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--nav-ink);cursor:pointer;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.12)}
+.tab-btn.active{background:var(--tab-active-bg);color:var(--tab-active-ink)}
+.tab-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-left:.35rem;vertical-align:middle;background:transparent}
+.tab-dot.done{background:var(--c-ok);box-shadow:0 0 0 2px #fff}
+.tab-locked{opacity:.6}.tab-locked::after{content:" 🔒"}
+.tab-badge::before{content:"🏅 "}
+
+/* contenido */
+.mw-main{padding-top:1.5rem;padding-bottom:7rem}
+.tab-panel>*+*{margin-top:1.2rem}
+.tab-body>*+*{margin-top:1.2rem}
+.tab-body.locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.tab-h2{font-size:1.5rem;color:var(--title)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);border:var(--sticker-border);box-shadow:var(--shadow);padding:1.2rem}
+.hero h2{font-size:1.5rem;color:var(--hero-ink);margin:0}
+.hero-pre{color:var(--hero-accent);font-weight:800;margin:0 0 .2rem}
+.card{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.card h3{color:var(--title);font-size:1.2rem}
+.docs{display:grid;gap:1rem}
+@media(min-width:768px){.docs{grid-template-columns:1fr 1fr}.docs-title{grid-column:1/-1}}
+.docs-title{color:var(--title)}
+.doc{background:var(--doc-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.1rem}
+.doc h3{color:var(--title);font-size:1.1rem}
+.doc-tag{display:inline-block;font-weight:900;font-size:.8rem;background:var(--c-info);color:#fff;border-radius:999px;padding:.1rem .7rem;margin-bottom:.4rem}
+.doc-tag:empty{display:none}
+
+/* guía de la regla 7 */
+.guide{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.guide>div+div,.guide>button{margin-top:1rem}
+.guide h4{color:var(--title);font-size:1.05rem}
+.g-ex,.g-help{border-radius:var(--radius-sm);padding:1rem}
+.g-ex{background:var(--ex-bg);color:var(--ex-ink)}.g-ex h4{color:var(--ex-ink)}
+.g-help{background:var(--help-bg);color:var(--help-ink)}.g-help h4{color:var(--help-ink)}
+
+/* avisos */
+.aviso{border-radius:var(--radius-sm);padding:1rem;font-weight:600}
+.aviso h4{margin-bottom:.3rem}
+.aviso-info{background:var(--info-soft);color:var(--ink);border-left:6px solid var(--c-info)}
+.aviso-alerta{background:var(--warn-soft);color:var(--ink);border-left:6px solid var(--c-warn)}
+.aviso-ok{background:var(--ok-soft);color:var(--ink);border-left:6px solid var(--c-ok)}
+.aviso-clave{background:var(--key-soft);color:var(--ink);border-left:6px solid var(--c-accent)}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;margin:.5rem 0}
+.tbl-title{font-weight:800;margin-bottom:.3rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:28rem}
+.tbl th{background:var(--th-bg);color:var(--th-ink);text-align:left;padding:.5rem}
+.tbl td{padding:.5rem;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--zebra)}
+.td-key{font-weight:700}.td-c{text-align:center}
+.tbl.comp td{min-width:12rem}
+
+/* campos */
+.fields>*+*{margin-top:1.1rem}
+.fields.lienzo{display:grid;gap:1rem}
+.fields.lienzo>*+*{margin-top:0}
+@media(min-width:768px){.fields.lienzo{grid-template-columns:1fr 1fr}}
+.fields.lienzo .field{background:var(--zebra);border-radius:var(--radius-sm);padding:.8rem;border:2px dashed var(--line)}
+.flabel{display:block;font-weight:800;color:var(--title);margin-bottom:.3rem}
+.fhelp{font-size:.9rem;background:var(--help-soft);border-radius:.5rem;padding:.35rem .6rem;margin:0 0 .4rem}
+.fstart{font-size:.9rem;margin:0 0 .4rem;color:var(--muted)}
+.fcount{font-size:.75rem;color:var(--muted);margin:.25rem 0 0}
+.fcount-ok{color:#15803d;font-weight:700}.fcount-ok::after{content:" ✓"}
+.inp{width:100%;font:inherit;color:#111;background:#fff;border:2px solid var(--inp-border);border-radius:var(--radius-sm);padding:.55rem .7rem}
+.inp:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--title)}
+textarea.inp{resize:vertical;min-height:5.5rem}
+.inp-num{max-width:12rem}
+.inp-ro{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.35);cursor:not-allowed}
+.inp.is-invalid{border-color:var(--c-err)}
+.ferr{color:var(--c-err);font-weight:700;font-size:.85rem;margin:.3rem 0 0}
+.ferr-light{background:#fff;border-radius:.4rem;padding:0 .4rem}
+.badge{display:inline-block;font-weight:800;background:var(--c-info);color:#fff;border-radius:var(--radius-sm);padding:.2rem .8rem;margin:0}
+.howto{font-size:.9rem;margin:0 0 .5rem;background:var(--info-soft);border-radius:.5rem;padding:.4rem .7rem}
+.howto summary{cursor:pointer;font-weight:800}
+
+/* rúbrica */
+.rub-c{border-top:1px solid var(--line);padding:.6rem 0}
+.rub-c summary{cursor:pointer;font-weight:800;color:var(--title)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;border:var(--btn-border);border-radius:var(--radius-sm);padding:.7rem 1.2rem;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .1s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.4rem .8rem;font-size:.85rem}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-ok{background:var(--c-ok);color:var(--ok-ink)}
+.btn-info{background:var(--c-info);color:#fff}
+.btn-accent{background:var(--c-accent);color:#fff}
+.btn-off{background:#9ca3af;color:#fff;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.next{text-align:right}
+.pill{display:inline-block;font-weight:700;font-size:.8rem;border-radius:var(--radius-sm);padding:.3rem .7rem}
+.pill-ok{background:var(--c-ok);color:var(--ok-ink)}
+
+/* chequeo y mensajes */
+.checklist{display:grid;gap:.5rem}
+.chk{display:block;width:100%;text-align:left;font:inherit;background:var(--warn-soft);border:0;border-left:6px solid var(--c-warn);border-radius:.5rem;padding:.6rem .8rem;cursor:pointer}
+.chk span{display:block;font-size:.85rem}
+.chk-ok{background:var(--ok-soft);border-left-color:var(--c-ok);cursor:default;font-weight:800}
+.msg{margin-top:1rem;border-radius:var(--radius-sm);padding:1rem;font-weight:700}
+.msg-ok{background:var(--c-ok);color:var(--ok-ink)}
+.msg-wait{background:var(--c-info);color:#fff}
+.msg-err{background:var(--c-err);color:#fff}
+
+/* panel lateral */
+.fab{position:fixed;left:1rem;bottom:1rem;z-index:30;font:inherit;font-weight:800;background:var(--c-info);color:#fff;border:var(--btn-border);border-radius:var(--radius-sm);padding:.8rem 1rem;box-shadow:var(--shadow);cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(44rem,100%);background:var(--bg);overflow-y:auto;box-shadow:-8px 0 24px rgba(0,0,0,.3)}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--head-bg);color:var(--head-ink)}
+.drawer-head h2{margin:0;font-size:1.2rem;color:var(--head-ink)}
+.drawer-content{padding:1rem;display:grid;gap:1rem}
+
+/* Marca Instituto i3 · Sticker 3D (paleta de las miniwebs publicadas) */
+:root{
+  --font-body:'Nunito',Arial,sans-serif;--font-head:'Nunito',Arial,sans-serif;
+  --ink:#1f1235;--muted:#5b4a6e;--title:#581c87;--bg:#f3e8ff;
+  --head-bg:#581c87;--head-ink:#fff;--head-accent:#fde047;
+  --sello-bg:#facc15;--sello-ink:#581c87;
+  --nav-bg:#6b21a8;--nav-ink:#fff;--nav-border:4px solid #facc15;
+  --tab-active-bg:#facc15;--tab-active-ink:#581c87;
+  --hero-bg:#6b21a8;--hero-ink:#fff;--hero-accent:#fde047;
+  --card-bg:#fff;--doc-bg:#fff;--card-border:4px solid #fff;
+  --sticker-border:4px solid #fff;--btn-border:3px solid #fff;
+  --shadow:0 10px 0 rgba(88,28,135,.18),0 14px 28px rgba(88,28,135,.18);
+  --radius:1.5rem;--radius-sm:.9rem;
+  --c-primary:#7e22ce;--c-ok:#a3e635;--ok-ink:#3b0764;--c-info:#06b6d4;--c-accent:#ec4899;--c-warn:#f97316;--c-err:#dc2626;
+  --ex-bg:#ec4899;--ex-ink:#fff;--help-bg:#f97316;--help-ink:#fff;
+  --info-soft:#ecfeff;--warn-soft:#fff7ed;--ok-soft:#f7fee7;--key-soft:#fdf2f8;--help-soft:#faf5ff;
+  --th-bg:#6b21a8;--th-ink:#fff;--zebra:#faf5ff;--line:#e9d5ff;--inp-border:#d8b4fe;--focus:#facc15;
+}
+.h-sello{transform:rotate(-6deg)}
+.hero,.card,.guide,.doc{position:relative}
+.tab-btn.active{box-shadow:0 4px 0 rgba(0,0,0,.2)}
+
+</style>
+</head>
+<body>
+<header class="mw-header">
+  <div class="wrap">
+    <div class="h-top">
+      <div class="h-brand">
+        <div class="h-sello" id="h-sello"></div>
+        <div>
+          <p class="h-entidad" id="h-entidad"></p>
+          <h1 id="h-titulo"></h1>
+          <p class="h-sub" id="h-sub"></p>
+        </div>
+      </div>
+      <div class="h-tools">
+        <span id="save-indicator" class="pill pill-ok">Guardado automático ✓</span>
+        <button type="button" class="btn btn-sm btn-info" onclick="downloadBackup()">Descargar respaldo</button>
+        <label class="btn btn-sm btn-accent">Cargar respaldo
+          <input type="file" id="file-backup" accept="application/json,.json" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="h-ident">
+      <div>
+        <label for="input-grupo" id="lbl-grupo" class="h-label">¿Cómo se llama tu grupo o pareja?</label>
+        <p class="h-help" id="hlp-grupo">Escribe un nombre corto, por ejemplo: Pareja 3 o Equipo Norte.</p>
+        <input id="input-grupo" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-grupo" class="ferr ferr-light hidden"></p>
+      </div>
+      <div id="box-participantes">
+        <label for="input-participantes" class="h-label">¿Quiénes trabajan en esta entrega? Escribe nombre y apellido de cada persona, separados por coma</label>
+        <p class="h-help">Ejemplo: Laura Gómez, Andrés Ruiz.</p>
+        <input id="input-participantes" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-participantes" class="ferr ferr-light hidden"></p>
+      </div>
+    </div>
+    <div class="h-ident h-ro">
+      <div><label for="input-materia" class="h-label-sm">Materia</label><input id="input-materia" type="text" readonly class="inp inp-ro" /></div>
+      <div><label for="input-actividad-id" class="h-label-sm">Actividad</label><input id="input-actividad-id" type="text" readonly class="inp inp-ro" /></div>
+    </div>
+    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="progress-txt" class="h-progress">Avance: 0%</p>
+  </div>
+  <nav class="mw-nav"><div class="wrap nav-row" id="nav-tabs"></div></nav>
+</header>
+
+<main id="main" class="wrap mw-main"></main>
+
+<button type="button" id="fab" class="fab hidden" onclick="openDrawer()"></button>
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-bg" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2 id="drawer-title"></h2><button type="button" class="btn btn-sm btn-primary" onclick="closeDrawer()">Cerrar ✕</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </div>
+</div>
+
+<script type="application/json" id="marca">{"nombre": "Instituto i3", "sello": "i3", "pdf_color": "#6b21a8", "webhook": "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec"}</script>
+<script type="application/json" id="contenido">{"actividad_id": "i3SELECCION1_ACT07", "materia": "PLANEACIÓN Y SELECCIÓN DE CANDIDATOS 1", "titulo": "El expediente bajo la lupa", "subtitulo": "Sesión 7 · Verificación: referencias, documentos, estudios de seguridad y evaluación médica", "formato": "Miniweb de caso", "modo": "grupo", "panel_lateral": {"titulo": "Carpeta de verificación", "boton": "📁 Ver la carpeta", "pestana": "caso"}, "pestanas": [{"id": "inicio", "titulo": "Inicio", "icono": "🏁", "encabezado": {"antetitulo": "Bienvenida · 2 minutos", "titulo": "¿Qué vas a lograr hoy?", "texto": "Pasaron las entrevistas y quedan tres finalistas para el cargo de **Auxiliar de despachos**: Yeimy, Nicolás y Paola. Antes de decidir hay que **verificar** lo que dijeron, con fuentes externas. Don Hernando y Lina ya armaron una carpeta de verificación, pero no todo lo que hay ahí se puede usar. Hoy la revisas y la dejas dentro de la ley y con criterio."}, "bloques": [{"tipo": "texto", "titulo": "Cómo funciona esta actividad", "texto": "Trabaja en grupo de 2 o 3 personas (o solo, si así lo indica tu docente). Tiempo total sugerido: **38 minutos** y **17 campos**.\n1. Escribe arriba, en la franja morada, el nombre de tu grupo o pareja y el nombre y apellido de cada integrante.\n2. Lee la pestaña «La carpeta»: tiene 5 documentos. Puedes abrirla en cualquier momento con el botón «📁 Ver la carpeta».\n3. Haz los pasos en orden: Paso 1 Autorización (6 min), Paso 2 Referencias (9 min), Paso 3 Documentos (6 min), Paso 4 Antecedentes (7 min) y Paso 5 Médico y conclusión (10 min).\n4. Cada paso trae su guía. Léela antes de escribir.\n5. Al final, en la pestaña «Enviar», toca «Enviar al docente ▶», espera el mensaje de confirmación y luego toca «Descargar PDF ▶»."}, {"tipo": "aviso", "estilo": "info", "titulo": "Tu trabajo se guarda solo", "texto": "Si cierras la página, al volver encontrarás tus respuestas en este mismo navegador y en este mismo equipo. Si cambias de equipo, usa el respaldo que ofrece la página."}, {"tipo": "aviso", "estilo": "clave", "titulo": "Tu papel hoy", "texto": "Eres la persona técnica en talento humano de La Despensa de Bosa. Siempre actúas como **evaluador(a)**. Doña Marta te pidió decir por escrito **qué sirve de la carpeta, qué no y qué falta**. Todavía no decides a quién contratar: eso será en la próxima sesión."}, {"tipo": "texto", "titulo": "Palabras que vas a usar", "texto": "- **Verificación:** confirmar con fuentes externas la información que dio el candidato.\n- **Autorización de tratamiento de datos:** permiso previo, expreso e informado del candidato para consultar y usar su información.\n- **Principio de finalidad:** la información solo se usa para el propósito que se le informó al candidato.\n- **Referencia laboral:** lo que cuentan jefes o compañeros de trabajos anteriores sobre el desempeño.\n- **Conmutador:** número fijo general de una empresa, que no depende del candidato.\n- **Antecedentes:** registros disciplinarios, fiscales, judiciales o de medidas correctivas en entidades oficiales.\n- **Historia crediticia:** reportes de deudas en las centrales de riesgo.\n- **Estudio de seguridad:** revisión amplia de la información del candidato, para cargos de confianza o de riesgo.\n- **Visita domiciliaria:** visita a la casa del candidato, autorizada por él, para confirmar datos.\n- **Concepto de aptitud:** resultado del examen médico de ingreso que recibe la empresa, sin diagnósticos."}, {"tipo": "rubrica"}]}, {"id": "caso", "titulo": "La carpeta", "icono": "📁", "encabezado": {"antetitulo": "Lectura · antes de empezar", "titulo": "Lunes 25 de mayo, 7:30 a. m.: la carpeta de verificación de los tres finalistas", "texto": "El viernes 22 de mayo Doña Marta consolidó las entrevistas. Pasan a verificación **Yeimy Castañeda Ruiz (C01)**, **Nicolás Herrera Gil (C08)** y **Paola Andrea Gutiérrez (C09)**. Diana (C03) no continúa y Karen (C05) queda en espera. El ingreso debe ser antes del 1 de junio.\nDoña Marta te entrega la carpeta que armaron Don Hernando y Lina el fin de semana: **«Antes de decidir quiero estar segura de que todo esto se puede usar. Revíselo y déjeme por escrito qué sirve, qué no y qué falta. El miércoles decidimos.»** Don Hernando, en la bodega: **«Ya está todo averiguado. Con lo del estudio de seguridad ya sabemos quién no va.»**"}, "bloques": [{"tipo": "aviso", "estilo": "alerta", "titulo": "Cómo leer esta carpeta", "texto": "Lee los 5 documentos en orden. Cada paso de la miniweb trabaja con uno de ellos: Paso 1 con el Documento 1, Paso 2 con el 2, Paso 3 con el 3, Paso 4 con el 4 y Paso 5 con el 5. Recuerda que en la sesión 6 Nicolás contó, sin que se le preguntara, información de su salud: **esa información no se registra ni se usa**."}, {"tipo": "documentos", "titulo": "Carpeta de verificación · Documentos 1 a 3", "documentos": [{"etiqueta": "1", "titulo": "La autorización que firmaron los tres (redactada por Lina, viernes 22 de mayo)", "texto": "«Yo, ______, con cédula ______, autorizo a Distribuidora La Despensa de Bosa S.A.S. a consultar **toda mi información personal, laboral, financiera y familiar** en **cualquier entidad pública o privada**, y a usarla **para lo que la empresa considere necesario**. Firma: ______»\nAdemás, Lina le escribió a Don Hernando: **«Para que todos estemos enterados, ¿le parece que suba los resultados de la verificación al grupo de WhatsApp de la bodega?»**"}, {"etiqueta": "2", "titulo": "Las referencias laborales (llamadas de Lina, sábado 23 de mayo)", "texto": "**Yeimy (C01) · Mercafácil.** Lina llamó al **conmutador** y la pasaron con Óscar Gil, jefe de bodega. Confirma que Yeimy fue auxiliar de bodega de 2019 a 2023 y que fue su jefe directo. Funciones: alistamiento de pedidos y conteos semanales con la aplicación. Desempeño: «Muy cuidadosa con los pedidos grandes; por eso le pedí que revisara todos los de más de 50 cajas.» Motivo de retiro: renuncia voluntaria. «¿La volvería a contratar?» «Sí, sin dudarlo.»\n**Nicolás (C08) · Bodegas JR.** Lina llamó al **conmutador** y la pasaron a talento humano: «Le confirmo que trabajó aquí como operario de bodega de marzo de 2022 a diciembre de 2023, de lunes a viernes, de 3:00 a 11:00 p. m. Por política de la empresa no puedo darle más información.»\n**Nicolás (C08) · Distribuciones El Sol.** Lina llamó al **celular que aparece en la hoja de vida**. Contestó Fabián Murcia, que dijo ser el jefe de bodega. Confirma que Nicolás es auxiliar logístico desde enero de 2021, turno de 6:00 a. m. a 2:00 p. m. Desempeño: «Es cumplido y revisa las guías de la tarde. Eso sí, en temporada alta se le acumulan las guías y toca recordarle el reporte.» «¿Lo volvería a contratar?» *(Silencio de varios segundos)* «Mmm… sí, creo que sí.»\n**Paola (C09) · Comercializadora La Cosecha.** Lina llamó al **conmutador** y la pasaron con Sandra Pineda, jefa administrativa y jefe directa de Paola. Confirma que fue auxiliar de facturación de 2020 a 2025, con cruce de guías contra inventario. Desempeño: «Muy precisa; detectaba diferencias entre las guías y lo facturado.» Motivo de retiro: terminación del contrato por cierre de la sede. «¿La volvería a contratar?» «Sí.»\n**Preguntas que Don Hernando le pidió a Lina para las próximas llamadas:** «¿Es casado(a) o vive con alguien?», «¿Ha tenido problemas de salud o incapacidades?», «¿Usted sabe si tiene deudas?», «¿Cumplía con los horarios?», «¿Cómo trabajaba en equipo?»."}, {"etiqueta": "3", "titulo": "Títulos y certificados", "texto": "**Paola (C09) · Título de Técnica laboral en auxiliar contable** (Instituto Técnico Comercial de Kennedy). Lina escribió a la oficina de registro del instituto y respondieron por correo el sábado: «Confirmamos que Paola Andrea Gutiérrez obtuvo el título de Técnica laboral en auxiliar contable en 2019.»\n**Nicolás (C08) · Certificado del curso «Manejo de inventarios con aplicación móvil» (40 horas).** Expedido por «Academia Logística Express», fecha 15 de agosto de 2024. Lo que notó Lina: el logo se ve pixelado, la firma es una imagen pegada, el certificado no trae dirección ni NIT y el teléfono que aparece no existe («el número marcado no existe»). En internet no encontró una página ni otro teléfono de la academia. En la entrevista, Nicolás no habló del curso. El manejo de la aplicación de inventario es un requisito **deseable** del perfil, no obligatorio.\n**Los tres · Diploma de bachiller y cédula.** Lina vio los originales y los comparó con las copias: coinciden."}]}, {"tipo": "tabla", "titulo": "Documento 4 · Informe de «Verifica Total S.A.S.» (estudio de seguridad con visita domiciliaria, contratado por Don Hernando para los tres)", "columnas": ["Consulta", "Yeimy (C01)", "Nicolás (C08)", "Paola (C09)"], "filas": [["Identidad", "Confirmada", "Confirmada", "Confirmada"], ["Antecedentes disciplinarios (Procuraduría)", "Sin registro", "Sin registro", "Sin registro"], ["Antecedentes fiscales (Contraloría)", "Sin registro", "Sin registro", "Sin registro"], ["Antecedentes judiciales (Policía Nacional)", "Sin registro", "Sin registro", "Sin registro"], ["Registro de medidas correctivas (Policía Nacional)", "Sin registro", "1 medida correctiva de 2023 por un comportamiento contrario a la convivencia a la salida de un partido de fútbol; multa pagada en 2023", "Sin registro"], ["Centrales de riesgo", "Reporte negativo por mora en una tarjeta de crédito (2024)", "Sin reporte", "Sin reporte"], ["Visita domiciliaria", "Vivienda en arriendo, estrato 1, vive con sus 3 hijos; «barrio con problemas de inseguridad, vivienda modesta»", "Vive con sus padres en Soacha", "Vive con su mamá en Bosa"], ["Concepto del proveedor", "«Riesgo medio»", "«Riesgo bajo»", "«Riesgo bajo»"]]}, {"tipo": "aviso", "estilo": "alerta", "titulo": "Nota al margen del Documento 4", "texto": "Don Hernando escribió al margen: **«Con esa deuda y ese barrio, Yeimy no va. Y el de la multa, menos.»**"}, {"tipo": "documentos", "titulo": "Carpeta de verificación · Documento 5", "documentos": [{"etiqueta": "5", "titulo": "La evaluación médica de ingreso", "texto": "**La orden que dejó Don Hernando para la IPS Salud Ocupacional del Sur (martes 26 de mayo):**\n«Examen médico de ingreso con énfasis osteomuscular y audiometría para los tres finalistas. **Prueba de embarazo para las mujeres.** **Cada candidato paga su examen ($45.000)** y se le devuelve si queda. **No mando el perfil: que el médico mire.**»\n**Los conceptos de aptitud:**\n- Yeimy (C01): **Apto.**\n- Paola (C09): **Apto.**\n- Nicolás (C08): **Apto con recomendaciones:** «En las tareas de cargue y descargue, usar el carrito de carga y no levantar manualmente bultos de 50 kilos. Capacitación en manejo seguro de cargas.»\nDon Hernando: **«¿Con recomendaciones? Entonces no sirve, aquí toca cargar. Lina, llame a la IPS y pregunte qué es lo que tiene.»**\n**Recuerda del perfil:** el cargue de los camiones lo hacen el conductor y su ayudante con carrito de carga; el descargue del proveedor de arroz los viernes (cerca de 1 hora, todos ayudan) es una función **marginal** del Auxiliar de despachos."}]}, {"tipo": "tabla", "titulo": "Lo que ya sabes del cargo (no cambia)", "columnas": ["Dato", "Detalle"], "filas": [["Cargo", "Auxiliar de despachos · área de bodega · jefe inmediato Don Hernando · autoriza Doña Marta"], ["Requisitos", "Obligatorio: bachiller. Deseables: 6 meses de experiencia en bodega, despachos o inventarios y manejo básico de la aplicación de inventario"], ["Competencias", "Atención al detalle y responsabilidad (nivel medio)"], ["Qué maneja", "Guías de despacho, pedidos de abarrotes, salidas de inventario en la aplicación y el reporte para facturación. No maneja dinero"], ["Condiciones", "Contrato a término indefinido; un salario mínimo más auxilio de transporte; 5:00 a. m. a 12:00 m., lunes a sábado (42 horas), con recargo nocturno de 5:00 a 6:00 a. m.; presencial en la bodega de Bosa"]]}]}, {"id": "p1", "titulo": "Paso 1 Autorización", "icono": "✍️", "encabezado": {"antetitulo": "Paso 1 · 6 minutos · Documento 1", "titulo": "¿Con qué permiso se verifica y para qué?"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Corregir la autorización que firmaron los tres finalistas y decidir qué pasa con la idea de Lina de compartir los resultados. Tiempo sugerido: 6 minutos. Son 3 campos.", "que_necesitas": "El Documento 1 de «La carpeta». Repasa en la teoría la sección 1.2 «El principio que guía esta etapa» y la sección 2 «La autorización del candidato».", "pasos": ["Lee la autorización de Lina en el Documento 1 y subraya las frases que son demasiado amplias (por ejemplo, «toda mi información»).", "Busca en la sección 2 de la teoría los 5 contenidos que debe tener una autorización: qué, para qué, quién, cómo se protege y cuánto tiempo, y los derechos.", "Escribe qué se va a verificar y para qué. Nombra solo lo necesario para el cargo de Auxiliar de despachos.", "Escribe quién hará la verificación, cómo se protegerá la información, cuánto tiempo se guardará y qué derechos tiene el candidato.", "Lee la propuesta de Lina sobre el grupo de WhatsApp y decide qué responderle, con la razón."], "ejemplo": "Sobre otro cargo, cajero de una droguería: «Se verificarán las referencias laborales de los dos últimos empleos y el título de bachiller, solo para el proceso de selección del cargo de cajero…». Escribe la tuya para el Auxiliar de despachos.", "revisa": ["¿Tu autorización tiene los 5 contenidos de la sección 2?", "¿Dejaste fuera lo que no tiene relación con el cargo (por ejemplo, lo financiero o lo familiar)?", "¿Tu respuesta a Lina dice quién sí puede conocer los resultados y dónde se guardan?"], "si_te_atascas": "Piensa en el principio de la sección 1.2: «Solo se verifica lo necesario para el cargo, con autorización del candidato y respetando su intimidad.» Cada frase de tu autorización debe pasar esa prueba."}, {"tipo": "campos", "item": 1, "titulo": "Paso 1 · La autorización corregida", "seccion_pdf": "Paso 1 · Autorización y finalidad", "campos": [{"id": "a1_que_para", "tipo": "texto_largo", "etiqueta": "Autorización corregida, parte 1: ¿qué se va a verificar de cada finalista y para qué? Explica por qué cada verificación es necesaria para el cargo.", "ayuda": "Escribe 3 o 4 líneas, una por verificación: «Se verificará …, porque el cargo …». Cierra con una línea que diga para qué proceso se usa la información.", "empieza_asi": "Se verificará … porque el cargo de Auxiliar de despachos … / Se verificará … / La información se usará solo para…", "min": 220, "etiqueta_corta": "Qué se verifica y para qué"}, {"id": "a1_quien_derechos", "tipo": "texto_largo", "etiqueta": "Autorización corregida, parte 2: ¿quién hará la verificación, cómo se protegerá la información, cuánto tiempo se guardará y qué derechos tiene el candidato?", "ayuda": "Escribe 4 líneas: «Quién: …», «Protección: …», «Tiempo: …» y «Derechos: …». En derechos nombra los 4 de la teoría.", "empieza_asi": "Quién: … / Protección: la información se guardará en … / Tiempo: … / Derechos: usted puede…", "min": 200, "etiqueta_corta": "Quién, protección y derechos"}, {"id": "a1_por_que", "tipo": "texto_largo", "etiqueta": "¿Por qué la autorización de Lina no sirve como está, y qué le respondes a su idea de subir los resultados al grupo de WhatsApp de la bodega?", "ayuda": "2 a 4 frases: nombra 2 frases de la autorización de Lina que fallan y explica por qué con el principio de finalidad. Luego responde a Lina: qué no se hace, por qué, quién sí conoce los resultados y dónde se guardan.", "empieza_asi": "La autorización de Lina dice «…», y eso falla porque… A Lina le respondo que…", "min": 200, "etiqueta_corta": "Por qué falla y respuesta a Lina"}]}]}, {"id": "p2", "titulo": "Paso 2 Referencias", "icono": "📞", "encabezado": {"antetitulo": "Paso 2 · 9 minutos · Documento 2", "titulo": "Llamar con método e interpretar con criterio"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Armar el guion para las próximas llamadas a referencias, quitar las preguntas que no se hacen e interpretar las dos referencias de Nicolás. Tiempo sugerido: 9 minutos. Son 4 campos.", "que_necesitas": "El Documento 2 de «La carpeta». Repasa en la teoría la sección 3.2 «Cómo hacer una verificación de referencias», la 3.3 «Cómo interpretar» y la 3.4 «Lo que no se pregunta».", "pasos": ["Lee en la sección 3.2 lo que se hace antes de llamar y los 8 pasos del guion.", "Escribe tu guion con esos pasos, en orden, adaptado a La Despensa de Bosa y a las competencias del perfil (atención al detalle y responsabilidad).", "Lee las 5 preguntas que Don Hernando quiere agregar y decide cuáles se quitan y cuáles se pueden conservar. Usa la sección 3.4.", "Lee la referencia de Nicolás en Bodegas JR y compárala con lo que Nicolás contó en la entrevista (sesión 6). Escribe qué significa.", "Lee la referencia de Nicolás en El Sol. Fíjate a qué número llamó Lina y cómo respondió Fabián la última pregunta. Escribe qué significa y qué harías."], "ejemplo": "Sobre otra referencia, una mesera: «La llamada fue al conmutador del restaurante. La administradora confirmó fechas y cargo y dijo que no puede dar más información por política. Eso no es una mala referencia porque…». Escribe las tuyas sobre Nicolás.", "revisa": ["¿Tu guion incluye antes de llamar verificar el número por otro medio?", "¿Tu guion termina con «¿Lo volvería a contratar?» y el agradecimiento?", "¿Quitaste las preguntas sobre la vida privada y dijiste por qué?", "¿Para El Sol propusiste una acción concreta, sin descartar a Nicolás por una sola referencia?"], "si_te_atascas": "Usa los 5 puntos de la sección 3.3: una referencia negativa sola no es concluyente; «solo fechas y cargo» es política; dudas largas merecen atención pero no son prueba; coincidencias refuerzan; contradicciones se aclaran."}, {"tipo": "campos", "item": 2, "titulo": "Paso 2 · Guion e interpretación de referencias", "seccion_pdf": "Paso 2 · Referencias laborales", "campos": [{"id": "r2_guion", "tipo": "texto_largo", "etiqueta": "Tu guion para llamar a una referencia laboral de un finalista: ¿qué haces antes de llamar y qué dices en cada paso de la llamada?", "ayuda": "Escribe una línea «Antes de llamar: …» y luego los pasos numerados de la llamada (son 8 en la teoría). En el paso de desempeño, escribe 1 o 2 preguntas sobre atención al detalle o responsabilidad.", "empieza_asi": "Antes de llamar: … / 1. Presentación: «Buenos días, habla …, de La Despensa de Bosa…» / 2. … / 3. …", "min": 320, "etiqueta_corta": "Guion de llamada"}, {"id": "r2_prohibidas", "tipo": "texto_largo", "etiqueta": "De las 5 preguntas que Don Hernando quiere agregar, ¿cuáles quitas, cuáles conservas y por qué?", "ayuda": "Escribe 2 líneas: «Quito: … porque …» y «Conservo: … porque …». Nombra las preguntas con sus palabras.", "empieza_asi": "Quito: «…», «…» y «…», porque… / Conservo: «…» y «…», porque…", "min": 170, "etiqueta_corta": "Preguntas que se quitan y se conservan"}, {"id": "r2_jr", "tipo": "texto_largo", "etiqueta": "Referencia de Nicolás en Bodegas JR («solo puedo confirmar…»): ¿es una mala referencia? ¿Qué confirma y con qué coincide de lo que Nicolás contó en la entrevista?", "ayuda": "2 o 3 frases: qué significa una respuesta así según la teoría, qué datos sí confirma y si coincide con lo que dijo Nicolás sobre sus horarios.", "empieza_asi": "La referencia de Bodegas JR solo confirma … Eso no es una mala referencia porque… Además coincide con…", "min": 160, "etiqueta_corta": "Interpretación Bodegas JR"}, {"id": "r2_sol", "tipo": "texto_largo", "etiqueta": "Referencia de Nicolás en El Sol: ¿qué te llama la atención de cómo se hizo la llamada y de las respuestas de Fabián, y qué harías antes de sacar una conclusión?", "ayuda": "3 o 4 frases: nombra el problema del número al que se llamó, qué señales hay en las respuestas (guías acumuladas, la duda larga) y una acción concreta para contrastar.", "empieza_asi": "Lina llamó al … y no al …, y eso … Fabián dijo «…» y dudó antes de…; eso merece atención pero… Antes de concluir yo…", "min": 220, "etiqueta_corta": "Interpretación El Sol"}]}]}, {"id": "p3", "titulo": "Paso 3 Documentos", "icono": "📄", "encabezado": {"antetitulo": "Paso 3 · 6 minutos · Documento 3", "titulo": "¿Es real lo que dice el papel?"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Registrar la validación del título de Paola y decidir cómo validar el certificado del curso de Nicolás y qué hacer si no se confirma o resulta falso. Tiempo sugerido: 6 minutos. Son 3 campos.", "que_necesitas": "El Documento 3 de «La carpeta». Repasa en la teoría la sección 4.2 «¿Cómo se valida?» y la sección 4.3 «¿Qué hacer si se encuentra información falsa?».", "pasos": ["Lee cómo validó Lina el título de Paola y anota la fuente, el medio y la fecha.", "Lee lo que notó Lina en el certificado de Nicolás y haz una lista de las señales que no cuadran.", "Busca en la sección 4.2 las formas de validar un documento y escoge 2 que puedas usar con este certificado.", "Piensa si con lo que hay ya se puede decir que el certificado es falso, o si todavía no se ha podido confirmar.", "Escribe el procedimiento de la sección 4.3 aplicado a este caso: qué registras, a quién informas, qué no haces y qué sigue."], "ejemplo": "Sobre otro cargo, auxiliar de cocina: «El certificado de manipulación de alimentos no trae fecha y el sello está borroso. Antes de concluir, llamaría a … y le pediría a la candidata…». Escribe el tuyo sobre el curso de Nicolás.", "revisa": ["¿Registraste el título de Paola con fuente, medio y fecha?", "¿Nombraste al menos 3 señales del certificado y 2 formas de validarlo?", "¿Tu procedimiento dice a quién informas y con quién NO lo comentas?"], "si_te_atascas": "La revisión de coherencia (logos, firmas, fechas, formato) da señales, pero la confirmación viene de quien expidió el documento o de un registro oficial."}, {"tipo": "campos", "item": 3, "titulo": "Paso 3 · Validación de documentos", "seccion_pdf": "Paso 3 · Títulos y certificados", "campos": [{"id": "d3_paola", "tipo": "texto_largo", "etiqueta": "Registro del título de Paola (C09): ¿cómo se validó, con qué fuente y medio, y cuál es el resultado?", "ayuda": "Escribe 1 o 2 líneas con: documento, fuente consultada, medio, fecha y resultado.", "empieza_asi": "Documento: título de… / Fuente: … / Medio: … / Fecha: … / Resultado: …", "min": 130, "etiqueta_corta": "Validación título de Paola"}, {"id": "d3_curso", "tipo": "texto_largo", "etiqueta": "Certificado del curso de Nicolás (C08): ¿qué señales no cuadran y cómo lo validarías antes de concluir?", "ayuda": "3 o 4 frases: nombra al menos 3 señales del Documento 3 y 2 formas de validarlo tomadas de la sección 4.2. Di si con lo que hay ya es falso o si todavía no se ha podido confirmar.", "empieza_asi": "Las señales que no cuadran son … Para validarlo yo… Con lo que hay hasta ahora, el certificado…", "min": 220, "etiqueta_corta": "Señales y validación del curso"}, {"id": "d3_procedimiento", "tipo": "texto_largo", "etiqueta": "Si el certificado no se confirma o resulta falso, ¿qué procedimiento sigues, a quién informas y qué no haces?", "ayuda": "3 o 4 frases con los pasos de la sección 4.3 aplicados al caso. Ten en cuenta que el curso respalda un requisito deseable, no obligatorio.", "empieza_asi": "Primero registro … Luego informo a … No … Después…", "min": 200, "etiqueta_corta": "Procedimiento ante información dudosa"}]}]}, {"id": "p4", "titulo": "Paso 4 Antecedentes", "icono": "🔎", "encabezado": {"antetitulo": "Paso 4 · 7 minutos · Documento 4", "titulo": "Lo que se puede consultar y lo que no se usa"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Interpretar la medida correctiva de Nicolás, decidir qué se hace con el reporte crediticio y la visita domiciliaria de Yeimy y responder a Don Hernando. Tiempo sugerido: 7 minutos. Son 3 campos.", "que_necesitas": "El Documento 4 de «La carpeta» y la tabla «Lo que ya sabes del cargo». Repasa en la teoría la sección 5.2 «Uso responsable», la 5.3 «La historia crediticia no es un criterio de selección» y la sección 6 «Estudio de seguridad y visita domiciliaria».", "pasos": ["Lee la fila de medidas correctivas de Nicolás y responde las 3 preguntas de la sección 5.2: ¿relación con el cargo?, ¿política de la empresa?, ¿vigente o resuelta?", "Lee la fila de centrales de riesgo de Yeimy y busca en la sección 5.3 qué dice la ley sobre la historia crediticia.", "Lee la fila de la visita domiciliaria y la sección 6.2. Separa los datos que no se pueden usar para decidir.", "Mira en la tabla de la sección 6.1 para qué cargos se justifican el estudio de seguridad y la visita, y compáralo con lo que maneja el Auxiliar de despachos.", "Escribe qué le respondes a Don Hernando sobre «Con esa deuda y ese barrio, Yeimy no va. Y el de la multa, menos»."], "ejemplo": "Sobre otro cargo, auxiliar de archivo: «La candidata tiene una medida correctiva de 2022 por ruido en una fiesta, ya pagada. No tiene relación con archivar documentos porque… La política de la empresa… Está…». Escribe el tuyo sobre Nicolás.", "revisa": ["¿Respondiste las 3 preguntas de la sección 5.2 sobre la medida correctiva?", "¿Dijiste qué se hace con el reporte crediticio y con qué norma?", "¿Explicaste si el cargo justifica el estudio de seguridad y la visita domiciliaria?"], "si_te_atascas": "Pregúntate con cada dato: ¿esto dice algo sobre cómo va a revisar guías y despachar pedidos? Si no, no es criterio de selección."}, {"tipo": "campos", "item": 4, "titulo": "Paso 4 · Uso responsable de la información", "seccion_pdf": "Paso 4 · Antecedentes, historia crediticia y visita", "campos": [{"id": "e4_medida", "tipo": "texto_largo", "etiqueta": "Medida correctiva de Nicolás (C08): ¿tiene relación con el cargo, qué dice la política de la empresa y está vigente o resuelta? ¿Qué concluyes?", "ayuda": "Escribe 4 líneas: «Relación con el cargo: …», «Política de la empresa: …», «Vigente o resuelta: …» y «Conclusión: …».", "empieza_asi": "Relación con el cargo: … / Política de la empresa: … / Vigente o resuelta: … / Conclusión: …", "min": 200, "etiqueta_corta": "Medida correctiva de Nicolás"}, {"id": "e4_credito", "tipo": "texto_largo", "etiqueta": "Reporte negativo en centrales de riesgo de Yeimy (C01): ¿se tiene en cuenta para la selección? ¿Por qué?", "ayuda": "2 o 3 frases: tu decisión, la norma o la idea de la teoría que la respalda y qué se hace con ese dato del informe.", "empieza_asi": "El reporte crediticio de Yeimy … porque la Ley … dice que… Ese dato del informe…", "min": 150, "etiqueta_corta": "Historia crediticia de Yeimy"}, {"id": "e4_visita", "tipo": "texto_largo", "etiqueta": "Visita domiciliaria y estudio de seguridad: ¿el cargo de Auxiliar de despachos los justifica? ¿Qué haces con lo que dice el informe de la vivienda, el barrio y los hijos de Yeimy, y qué le respondes a Don Hernando?", "ayuda": "3 o 4 frases: si el cargo los justifica (compáralo con la tabla 6.1), qué datos no se usan y por qué, y tu respuesta a la frase de Don Hernando.", "empieza_asi": "El cargo de Auxiliar de despachos … porque no maneja … Los datos de la vivienda, el barrio y los hijos … A Don Hernando le respondo que…", "min": 230, "etiqueta_corta": "Estudio, visita y respuesta a Don Hernando"}]}]}, {"id": "p5", "titulo": "Paso 5 Médico y conclusión", "icono": "🩺", "encabezado": {"antetitulo": "Paso 5 · 10 minutos · Documento 5", "titulo": "El examen de ingreso y la conclusión de la verificación"}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Corregir la orden médica de Don Hernando, interpretar el concepto de Nicolás y llenar su formato de verificación con una conclusión. Tiempo sugerido: 10 minutos. Son 4 campos.", "que_necesitas": "El Documento 5 y todo lo que escribiste en los Pasos 2, 3 y 4 sobre Nicolás. Repasa en la teoría la sección 7 «La evaluación médica ocupacional de ingreso» y la sección 8 «El registro de la verificación».", "pasos": ["Lee la orden de Don Hernando y encuentra los 3 problemas con la sección 7.2 (una prueba que no se hace, quién paga y qué hay que enviarle a la IPS).", "Lee el concepto de Nicolás. Busca en la sección 7.3 qué significa «apto con recomendaciones».", "Compara las recomendaciones con cómo se hace el cargue en La Despensa (conductor y ayudante con carrito) y con el descargue de los viernes, que es función marginal.", "Escribe qué le respondes a Don Hernando sobre «llame a la IPS y pregunte qué tiene». No menciones nada de lo que Nicolás contó de su salud en la entrevista.", "Llena el formato de verificación de Nicolás: una línea por elemento verificado, con fuente, resultado y observación. Usa lo que trabajaste en los Pasos 2, 3 y 4.", "Escoge la conclusión de la sección 8 que corresponde a tu formato y justifícala."], "ejemplo": "Sobre otra candidata, cajera: «Referencia 1 | conmutador de Droguería X | confirma cargo y fechas; la volvería a contratar | sin observaciones». Escribe las filas de Nicolás con ese mismo orden.", "revisa": ["¿Tu orden corregida quita la prueba de embarazo, dice quién paga y envía el perfil?", "¿Explicaste si los ajustes para Nicolás son posibles en La Despensa?", "¿Tu formato tiene al menos 5 filas con fuente, resultado y observación?", "¿Tu conclusión es una de las 3 de la sección 8 y coincide con tu formato?"], "si_te_atascas": "La sección 8 trae el formato con 5 filas de ejemplo. Las tres conclusiones posibles son: satisfactoria, con observaciones y no satisfactoria. Lee qué significa cada una antes de escoger."}, {"tipo": "campos", "item": 5, "titulo": "Paso 5 · Evaluación médica y formato de verificación", "seccion_pdf": "Paso 5 · Evaluación médica y conclusión", "campos": [{"id": "m5_orden", "tipo": "texto_largo", "etiqueta": "Orden médica corregida: ¿qué cambias de la orden de Don Hernando y por qué?", "ayuda": "Escribe 3 líneas, una por cada problema: «Quito/Cambio: … porque …». Usa la sección 7.2.", "empieza_asi": "1. Quito … porque… / 2. Cambio … porque… / 3. Agrego … porque…", "min": 200, "etiqueta_corta": "Orden médica corregida"}, {"id": "m5_concepto", "tipo": "texto_largo", "etiqueta": "Concepto «apto con recomendaciones» de Nicolás (C08): ¿qué significa, puede La Despensa hacer los ajustes y qué le respondes a Don Hernando sobre llamar a la IPS?", "ayuda": "3 o 4 frases: qué significa el concepto según la sección 7.3, si los ajustes son posibles en la bodega (piensa en el carrito y en la función marginal) y tu respuesta a Don Hernando sobre la información médica.", "empieza_asi": "«Apto con recomendaciones» significa … En La Despensa los ajustes … porque … A Don Hernando le explico que…", "min": 230, "etiqueta_corta": "Interpretación del concepto médico"}, {"id": "m5_formato", "tipo": "texto_largo", "etiqueta": "Formato de verificación de Nicolás (C08): escribe una línea por elemento verificado, con fuente, resultado y observación.", "ayuda": "Escribe al menos 5 líneas con el orden «Elemento | Fuente | Resultado | Observación». Incluye las 2 referencias, el certificado del curso, los antecedentes y el concepto médico.", "empieza_asi": "Referencia Bodegas JR | … | … | … / Referencia El Sol | … | … | … / Certificado del curso | … / Antecedentes | … / Concepto médico | …", "min": 320, "etiqueta_corta": "Formato de verificación de Nicolás"}, {"id": "m5_conclusion", "tipo": "texto_largo", "etiqueta": "Conclusión de la verificación de Nicolás: ¿satisfactoria, con observaciones o no satisfactoria? Justifícala con las filas de tu formato.", "ayuda": "2 o 3 frases: la conclusión (una de las 3 de la sección 8) y las filas del formato que la explican. Si queda algo pendiente, di qué falta.", "empieza_asi": "La verificación de Nicolás es … porque en el formato … Queda pendiente…", "min": 170, "etiqueta_corta": "Conclusión de la verificación"}]}]}], "rubrica": [{"criterio": "Criterio 1 · Autorización y principio de finalidad (Paso 1)", "descripcion": "Corrige la autorización del Documento 1 con los cinco contenidos que exige la guía, decide qué se verifica según el cargo y protege la información.", "niveles": ["La autorización corregida dice qué se va a verificar (con al menos 3 verificaciones concretas: referencias laborales, títulos y certificados, consulta de antecedentes o evaluación médica), para qué (el proceso de selección del cargo Auxiliar de despachos), quién la hace (la empresa o un proveedor externo con su nombre), cómo se protege la información y cuánto tiempo se conserva, y los derechos del candidato (conocer, actualizar, rectificar y solicitar la supresión). Explica por qué la autorización de Lina no sirve («toda mi información», «financiera y familiar», «para lo que la empresa considere necesario») con el principio de finalidad o la Ley 1581 de 2012. Rechaza subir los resultados al grupo de WhatsApp, con la razón (información confidencial, solo para el proceso) y dice quién sí la conoce y dónde se guarda.", "Todo está, con 1 detalle: falta uno de los cinco contenidos de la autorización, o la respuesta sobre WhatsApp no dice dónde se guarda la información.", "La autorización tiene 3 de los 5 contenidos, o no explica por qué la de Lina no sirve.", "Conserva frases de la autorización de Lina («toda mi información», «lo que la empresa considere necesario»), incluye la información financiera o familiar, o acepta compartir resultados en el grupo de WhatsApp.", "Sin autorización corregida ni decisión válida, o no responde."]}, {"criterio": "Criterio 2 · Guion e interpretación de referencias (Paso 2)", "descripcion": "Arma un guion de llamada a una referencia sin preguntas prohibidas e interpreta con criterio las dos referencias de Nicolás.", "niveles": ["Guion con los pasos de la guía en orden (presentación con mención de la autorización, disponibilidad, fechas y cargo y si fue jefe directo, funciones, una o más preguntas de desempeño ligadas a atención al detalle o responsabilidad, motivo de retiro, «¿Lo volvería a contratar?» y agradecimiento), e incluye antes de llamar verificar el número por un medio independiente. Quita del listado de Don Hernando las preguntas sobre pareja, salud o incapacidades y deudas, diciendo que son vida privada, y conserva o adapta las de horarios y trabajo en equipo. Interpreta Bodegas JR como una respuesta por política que no es mala referencia y que coincide con lo que dijo Nicolás (horario de 3:00 a 11:00 p. m.). Interpreta El Sol señalando que se llamó al celular de la hoja de vida y no al conmutador, que la duda larga y lo de las guías acumuladas merecen atención pero no son prueba, y propone una acción concreta (volver a llamar por el conmutador o buscar otra referencia, o pedirle a Nicolás que explique).", "Guion completo y las 2 interpretaciones, con 1 detalle: falta verificar el número antes de llamar, o la interpretación de El Sol no propone acción.", "Guion sin 2 de sus pasos (por ejemplo, sin motivo de retiro y sin «¿Lo volvería a contratar?»), o solo 1 referencia interpretada con criterio.", "El guion mantiene preguntas sobre vida privada (pareja, salud, deudas), o una referencia se califica como mala solo porque confirma fechas, o se descarta a Nicolás por la referencia de El Sol sin contrastarla.", "Sin guion ni interpretación válidos, o no responde."]}, {"criterio": "Criterio 3 · Validación de documentos y manejo de información dudosa o falsa (Paso 3)", "descripcion": "Explica cómo se validaron los documentos y qué hacer con el certificado del curso de Nicolás siguiendo el procedimiento de la guía.", "niveles": ["Registra el título de Paola como confirmado, con la fuente (oficina de registro del instituto), el medio (correo) y la fecha. Sobre el certificado del curso de Nicolás nombra al menos 3 señales de la revisión de coherencia (logo, firma pegada, sin dirección ni NIT, teléfono que no existe) y 2 formas de validarlo de la guía (contactar a quien lo expidió por otro medio, pedir soporte, revisar registros oficiales si existen). Distingue entre «no se pudo confirmar» y «es falso». Describe el procedimiento: registrar con las evidencias, informar a Doña Marta como responsable del proceso, no confrontar de forma agresiva ni comentarlo con otras personas (incluidos Don Hernando y el grupo de la bodega) y seguir el procedimiento de la empresa. Tiene en cuenta que el curso respalda un requisito deseable, no obligatorio.", "Todo está, con 1 detalle: solo 2 señales de coherencia, o no distingue entre no confirmado y falso.", "Nombra el problema del certificado pero no dice cómo validarlo, o el procedimiento no tiene 2 de sus pasos.", "Da por falso el certificado sin validarlo y descarta a Nicolás de una vez, propone confrontarlo o comentarlo con otras personas, o acepta el certificado sin revisarlo.", "Sin validación ni procedimiento válidos, o no responde."]}, {"criterio": "Criterio 4 · Uso responsable de antecedentes, historia crediticia y visita domiciliaria (Paso 4)", "descripcion": "Interpreta la medida correctiva con las 3 preguntas de la guía, descarta la historia crediticia y los datos de la visita, y decide si el cargo justifica el estudio de seguridad y la visita.", "niveles": ["Sobre la medida correctiva de Nicolás responde las 3 preguntas de la guía: relación con el cargo (comportamiento en un partido, sin relación con despachar pedidos), política de la empresa (no hay o hay que consultarla) y si está vigente o resuelta (multa pagada en 2023), y concluye que por sí sola no lo excluye. Sobre el reporte crediticio de Yeimy decide que no se tiene en cuenta, con la Ley 2157 de 2021 o la idea de que la historia crediticia es para el riesgo crediticio y no para decisiones laborales. Sobre la visita domiciliaria decide que el estrato, el barrio, la vivienda y los hijos no son criterio de selección (puede ser discriminatorio), que el «riesgo medio» del proveedor no se usa si se basa en eso, y explica si el cargo justifica el estudio y la visita (el Auxiliar de despachos no maneja dinero ni valores ni mercancía de alto valor; la consulta de antecedentes públicos sí puede hacerse con autorización). Responde a la frase de Don Hernando.", "Todo está, con 1 detalle: falta una de las 3 preguntas sobre la medida correctiva, o no dice si el cargo justifica la visita.", "Descarta la historia crediticia o los datos de la visita, pero no los dos, o la medida correctiva se analiza sin las preguntas de la guía.", "Usa la deuda, el barrio, la vivienda o los hijos de Yeimy para la decisión, o excluye a Nicolás por la medida correctiva sin analizarla.", "Sin análisis válido, o no responde."]}, {"criterio": "Criterio 5 · Evaluación médica y formato de verificación con conclusión (Paso 5)", "descripcion": "Corrige la orden médica, interpreta el concepto «apto con recomendaciones» y registra la verificación de Nicolás en el formato con una conclusión justificada.", "niveles": ["La orden corregida quita la prueba de embarazo (artículo 241A del Código Sustantivo del Trabajo), dice que el examen lo paga la empresa y no el candidato, y envía a la IPS el perfil del cargo y sus riesgos. El concepto de Nicolás se interpreta como apto con ajustes que la empresa evalúa: el cargue lo hacen el conductor y el ayudante con carrito y el descargue de los viernes es marginal, así que los ajustes son posibles; no es descarte automático. Responde a Don Hernando que la empresa no recibe la historia clínica ni pregunta el diagnóstico, y que el jefe solo conoce el concepto y las recomendaciones necesarias. El formato de Nicolás tiene al menos 5 filas (referencia de Bodegas JR, referencia de El Sol, certificado del curso, antecedentes o medida correctiva, concepto médico), cada una con fuente, resultado y observación. La conclusión es una de las tres de la guía (satisfactoria, con observaciones o no satisfactoria) y se justifica con las filas del formato.", "Todo está, con 1 detalle: el formato tiene 4 filas, o una fila sin fuente, o la conclusión sin justificar con el formato.", "La orden corrige solo 1 de sus 3 problemas, o el formato tiene 3 filas o menos.", "Mantiene la prueba de embarazo o el cobro al candidato, descarta a Nicolás por el concepto médico, propone preguntar a la IPS qué tiene o relaciona el concepto con la operación que Nicolás contó en la entrevista.", "Sin orden corregida, formato ni conclusión válidos, o no responde."]}], "reglas_cruzadas": [{"tipo": "distintos", "campos": ["a1_que_para", "a1_quien_derechos"], "mensaje": "Las dos partes de la autorización deben ser distintas."}, {"tipo": "distintos", "campos": ["r2_jr", "r2_sol"], "mensaje": "Escribe una interpretación distinta para cada referencia de Nicolás."}, {"tipo": "distintos", "campos": ["d3_curso", "d3_procedimiento"], "mensaje": "La validación y el procedimiento deben ser distintos."}, {"tipo": "distintos", "campos": ["e4_credito", "e4_visita"], "mensaje": "Escribe respuestas distintas para el reporte crediticio y la visita."}, {"tipo": "distintos", "campos": ["m5_formato", "m5_conclusion"], "mensaje": "El formato y la conclusión deben ser distintos."}]}</script>
+<script>
+/* =====================================================================
+   Motor de miniwebs · plantilla común (i3 y POLI)
+   Pinta la actividad desde CONTENIDO (JSON) y MARCA (datos de entidad).
+   No editar por sesión: cada sesión solo cambia contenido.json.
+   ===================================================================== */
+"use strict";
+const C = JSON.parse(document.getElementById("contenido").textContent);
+const M = JSON.parse(document.getElementById("marca").textContent);
+const WEBHOOK_URL = M.webhook;
+const STORAGE_KEY = C.actividad_id + "_v1";
+
+/* ---------- utilidades ---------- */
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>"); }
+function md(txt){
+  if (!txt) return "";
+  const out = []; let list = null;
+  const close = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  String(txt).split(/\n/).forEach(raw => {
+    const l = raw.trim();
+    if (!l){ close(); return; }
+    let m;
+    if ((m = l.match(/^[-•]\s+(.*)/))){ if (list !== "ul"){ close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    if ((m = l.match(/^\d+[.)]\s+(.*)/))){ if (list !== "ol"){ close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    close(); out.push(`<p>${inl(l)}</p>`);
+  });
+  close(); return out.join("");
+}
+const $ = id => document.getElementById(id);
+function val(id){ const el = $(id); return el ? String(el.value || "").trim() : ""; }
+
+/* ---------- registro de campos ---------- */
+const FIELDS = []; const BLOCKS_BY_ITEM = {1:[],2:[],3:[],4:[],5:[]};
+function regField(f, tab, block){
+  f.tab = tab.id; f.item = block.item; f.tipo = f.tipo || "texto_largo";
+  if (f.min == null) f.min = f.tipo === "texto_largo" ? 120 : (f.tipo === "texto" ? 15 : 0);
+  FIELDS.push(f); return f;
+}
+C.pestanas.forEach(tab => (tab.bloques || []).forEach(b => {
+  if (b.tipo === "campos"){ b.campos.forEach(f => regField(f, tab, b)); BLOCKS_BY_ITEM[b.item].push(b); }
+  if (b.tipo === "comparativo"){
+    b._campos = [];
+    b.variables.forEach(v => b.opciones.forEach((o, i) => {
+      const f = regField({ id: `${v.id}__${i+1}`, tipo: "texto_largo", etiqueta: `${v.nombre} · ${o}`, ayuda: v.ayuda, min: v.min ?? 60, _comp: true }, tab, b);
+      b._campos.push(f);
+    }));
+    if (b.cierre){ b._campos.push(regField(b.cierre, tab, b)); }
+    BLOCKS_BY_ITEM[b.item].push(b);
+  }
+}));
+const FIELD_BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
+const TAB_HAS_FIELDS = id => FIELDS.some(f => f.tab === id);
+
+/* ---------- render de bloques ---------- */
+function tablaHTML(t){
+  return `<div class="tbl-wrap">${t.titulo ? `<p class="tbl-title">${inl(t.titulo)}</p>` : ""}<table class="tbl"><thead><tr>${t.columnas.map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="td-key"' : ""}>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const AYUDA_ENLACE = `<details class="howto"><summary>¿Cómo copio el enlace de mi trabajo?</summary><ol>
+<li><strong>Google Drive:</strong> abre Drive, toca los tres puntos (⋮) del archivo, elige «Compartir», cambia «Acceso general» a «Cualquier persona con el enlace», toca «Copiar vínculo» y pégalo aquí.</li>
+<li><strong>Canva:</strong> abre tu diseño, toca «Compartir», cambia el acceso a «Cualquier persona con el enlace», toca «Copiar enlace» y pégalo aquí.</li>
+<li><strong>YouTube:</strong> sube el video como «No listado», toca «Compartir», luego «Copiar enlace» y pégalo aquí.</li>
+<li>Antes de enviar, abre tu enlace en otra pestaña para comprobar que se ve.</li></ol></details>`;
+function fieldHTML(f){
+  let input;
+  if (f.tipo === "opcion"){
+    input = `<select id="${f.id}" data-save class="inp"><option value="">${esc(f.placeholder || "Elige una opción…")}</option>${f.opciones.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
+  } else if (f.tipo === "texto_largo"){
+    input = `<textarea id="${f.id}" data-save rows="${f.filas || 4}" class="inp" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+  } else if (f.tipo === "numero"){
+    input = `<input id="${f.id}" data-save type="number" inputmode="decimal" step="any" class="inp inp-num" />`;
+  } else if (f.tipo === "enlace"){
+    input = `<input id="${f.id}" data-save type="url" inputmode="url" class="inp" placeholder="https://…" />`;
+  } else {
+    input = `<input id="${f.id}" data-save type="text" class="inp" placeholder="${esc(f.placeholder || "")}" />`;
+  }
+  const help = f.ayuda ? `<p class="fhelp">✏️ ${inl(f.ayuda)}</p>` : "";
+  const start = f.empieza_asi ? `<p class="fstart">Puedes empezar así: <em>${inl(f.empieza_asi)}</em></p>` : "";
+  const cnt = f.min ? `<p class="fcount"><span id="cnt-${f.id}">0</span> de ${f.min} caracteres como mínimo</p>` : "";
+  const grp = f.grupo ? `<p class="badge">${esc(f.grupo)}</p>` : "";
+  return `${grp}<div class="field" data-field="${f.id}"><label for="${f.id}" class="flabel">${inl(f.etiqueta)}</label>${help}${start}${f.tipo === "enlace" ? AYUDA_ENLACE : ""}${input}${cnt}<p id="err-${f.id}" class="ferr hidden"></p></div>`;
+}
+function guiaHTML(g){
+  return `<div class="guide">
+    <div><h4>🎯 Qué vas a hacer</h4>${md(g.que_vas_a_hacer)}</div>
+    <div><h4>🧰 Qué necesitas</h4>${md(g.que_necesitas)}${g.tabla ? tablaHTML(g.tabla) : ""}</div>
+    <div><h4>👣 Paso a paso</h4><ol>${g.pasos.map(p => `<li>${inl(p)}</li>`).join("")}</ol></div>
+    <div class="g-ex"><h4>💡 Ejemplo</h4>${md(g.ejemplo)}</div>
+    <div><h4>✔️ Antes de seguir, revisa</h4><ul>${g.revisa.map(p => `<li>${inl(p)}</li>`).join("")}</ul></div>
+    <div class="g-help"><h4>🆘 Si te atascas</h4>${md(g.si_te_atascas)}</div>
+    ${C.panel_lateral ? `<button type="button" class="btn btn-info" onclick="openDrawer()">${esc(C.panel_lateral.boton)}</button>` : ""}
+  </div>`;
+}
+function rubricaHTML(){
+  return `<div class="card rub">
+    <h3>📋 Rúbrica de evaluación</h3>
+    <p class="aviso aviso-clave">Esta rúbrica es solo informativa: <strong>aquí no diligencias nada</strong>. Léela y tenla en cuenta mientras trabajas, para que tu entrega quede completa.</p>
+    ${C.rubrica.map((c, ci) => `<details class="rub-c"${ci === 0 ? " open" : ""}><summary>${inl(c.criterio)}</summary><p>${inl(c.descripcion)}</p>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nivel</th><th>Qué se ve en tu trabajo</th></tr></thead><tbody>${c.niveles.map((t, i) => `<tr><td class="td-key td-c">${5 - i}</td><td>${inl(t)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}
+  </div>`;
+}
+function bloqueHTML(b){
+  switch (b.tipo){
+    case "texto": return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${md(b.texto)}</div>`;
+    case "aviso": return `<div class="aviso aviso-${b.estilo || "info"}">${b.titulo ? `<h4>${inl(b.titulo)}</h4>` : ""}${md(b.texto)}</div>`;
+    case "tabla": return `<div class="card">${tablaHTML(b)}</div>`;
+    case "documentos": return `<div class="docs">${b.titulo ? `<h3 class="docs-title">${inl(b.titulo)}</h3>` : ""}${b.documentos.map(d => `<article class="doc"><p class="doc-tag">${esc(d.etiqueta || "")}</p><h3>${inl(d.titulo)}</h3>${md(d.texto)}${d.tabla ? tablaHTML(d.tabla) : ""}</article>`).join("")}</div>`;
+    case "guia": return guiaHTML(b);
+    case "rubrica": return rubricaHTML();
+    case "campos": {
+      const box = b.disposicion === "lienzo" ? "fields lienzo" : "fields";
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="${box}">${b.campos.map(fieldHTML).join("")}</div></div>`;
+    }
+    case "comparativo": {
+      const head = `<tr><th>Lo que comparas</th>${b.opciones.map(o => `<th>${inl(o)}</th>`).join("")}</tr>`;
+      const rows = b.variables.map(v => `<tr><td class="td-key"><strong>${inl(v.nombre)}</strong>${v.ayuda ? `<p class="fhelp">✏️ ${inl(v.ayuda)}</p>` : ""}</td>${b.opciones.map((o, i) => { const id = `${v.id}__${i+1}`; return `<td data-field="${id}"><label class="sr-only" for="${id}">${esc(v.nombre + " · " + o)}</label><textarea id="${id}" data-save rows="3" class="inp"></textarea><p class="fcount"><span id="cnt-${id}">0</span> de ${FIELD_BY_ID[id].min}</p><p id="err-${id}" class="ferr hidden"></p></td>`; }).join("")}</tr>`).join("");
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="tbl-wrap"><table class="tbl comp">${head}${rows}</table></div>${b.cierre ? `<div class="fields">${fieldHTML(b.cierre)}</div>` : ""}</div>`;
+    }
+    default: return "";
+  }
+}
+function tabHTML(tab, idx){
+  const hero = tab.encabezado ? `<div class="hero"><p class="hero-pre">${inl(tab.encabezado.antetitulo || "")}</p><h2>${inl(tab.encabezado.titulo)}</h2>${tab.encabezado.texto ? md(tab.encabezado.texto) : ""}</div>` : `<h2 class="tab-h2">${inl(tab.titulo)}</h2>`;
+  const next = C.pestanas[idx + 1];
+  const nav = `<div class="next"><button type="button" class="btn btn-primary" onclick="goTab('${next ? next.id : "enviar"}')">Siguiente: ${esc(next ? next.titulo : "Enviar")} ▶</button></div>`;
+  return `<section id="panel-${tab.id}" class="tab-panel hidden">${hero}<div id="lock-${tab.id}" class="aviso aviso-alerta hidden"></div><div class="tab-body">${(tab.bloques || []).map(bloqueHTML).join("")}</div>${nav}</section>`;
+}
+function enviarHTML(){
+  return `<section id="panel-enviar" class="tab-panel hidden">
+    <h2 class="tab-h2">✅ Revisa y envía</h2>
+    <div class="card"><h3>Lista de chequeo</h3><p>Toca cualquier punto pendiente para ir directo a ese campo.</p><div id="checklist" class="checklist"></div></div>
+    <div class="card"><h3>Envía tu trabajo</h3>
+      <ol><li>Revisa que la lista de chequeo esté toda en verde.</li><li>Pulsa «Enviar al docente» y espera el mensaje verde.</li><li>Después pulsa «Descargar PDF» y guárdalo como evidencia.</li></ol>
+      <div class="btns"><button id="btn-enviar" type="button" class="btn btn-ok" onclick="sendWork()">Enviar al docente ▶</button>
+      <button id="btn-pdf" type="button" class="btn btn-off" disabled onclick="openPreview()">🔒 Descargar PDF</button></div>
+      <div id="send-msg" class="msg hidden" role="status" aria-live="polite"></div>
+    </div></section>`;
+}
+
+/* ---------- armado de la página ---------- */
+function build(){
+  document.title = `${C.titulo} · ${M.nombre}`;
+  $("h-entidad").textContent = M.nombre;
+  $("h-sello").textContent = M.sello;
+  $("h-titulo").textContent = C.titulo;
+  $("h-sub").textContent = C.subtitulo || "";
+  $("input-materia").value = C.materia;
+  $("input-actividad-id").value = C.actividad_id;
+  if (C.modo === "individual"){
+    $("lbl-grupo").textContent = "Escribe tu nombre completo";
+    $("hlp-grupo").textContent = "Nombre y apellido, como aparece en la lista de clase.";
+    $("box-participantes").classList.add("hidden");
+  }
+  const tabs = [...C.pestanas, {id: "enviar", titulo: "Enviar", icono: "✅"}];
+  $("nav-tabs").innerHTML = tabs.map(t => `<button type="button" class="tab-btn" data-tab="${t.id}" id="tabbtn-${t.id}">${esc(t.icono || "")} ${esc(t.titulo)}<span class="tab-dot" id="dot-${t.id}"></span></button>`).join("");
+  $("main").innerHTML = C.pestanas.map(tabHTML).join("") + enviarHTML();
+  if (C.panel_lateral){
+    const src = C.pestanas.find(t => t.id === C.panel_lateral.pestana);
+    $("drawer-title").textContent = C.panel_lateral.titulo;
+    $("drawer-content").innerHTML = src ? (src.bloques || []).map(bloqueHTML).join("") : "";
+    $("fab").textContent = C.panel_lateral.boton;
+  }
+  const hid = document.createElement("div"); hid.className = "hidden";
+  hid.innerHTML = [1,2,3,4,5].map(i => `<textarea id="item-${i}" aria-hidden="true" tabindex="-1"></textarea>`).join("");
+  document.body.appendChild(hid);
+}
+
+/* ---------- navegación ---------- */
+let currentTab = C.pestanas[0].id;
+function goTab(name){
+  if (C.gamificado && isLocked(name)){ showLock(name); }
+  currentTab = name;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  const fab = $("fab"); if (fab) fab.classList.toggle("hidden", !(C.panel_lateral && TAB_HAS_FIELDS(name)));
+  if (name === "enviar") renderChecklist();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function openDrawer(){ $("drawer").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ $("drawer").classList.add("hidden"); document.body.style.overflow = ""; }
+function goField(id){
+  const f = FIELD_BY_ID[id]; goTab(f ? f.tab : "inicio");
+  setTimeout(() => { const el = $(id); if (el){ el.scrollIntoView({behavior: "smooth", block: "center"}); el.focus({preventScroll: true}); } }, 250);
+}
+
+/* ---------- niveles (reto gamificado) ---------- */
+const NIVELES = C.pestanas.filter(t => t.nivel).sort((a, b) => a.nivel - b.nivel);
+function tabComplete(id){ return FIELDS.filter(f => f.tab === id).every(f => !fieldError(f)); }
+function isLocked(id){
+  const t = C.pestanas.find(x => x.id === id); if (!t || !t.nivel) return false;
+  return NIVELES.filter(n => n.nivel < t.nivel).some(n => !tabComplete(n.id));
+}
+function showLock(id){
+  const box = $("lock-" + id), body = document.querySelector(`#panel-${id} .tab-body`);
+  const locked = isLocked(id);
+  if (box){ box.classList.toggle("hidden", !locked); box.innerHTML = locked ? "<h4>🔒 Nivel bloqueado</h4><p>Completa todos los campos del nivel anterior (sin avisos rojos) para desbloquear este nivel.</p>" : ""; }
+  if (body) body.classList.toggle("locked", locked);
+}
+function updateLevels(){
+  if (!C.gamificado) return;
+  NIVELES.forEach(n => {
+    showLock(n.id);
+    const b = $("tabbtn-" + n.id); if (!b) return;
+    b.classList.toggle("tab-locked", isLocked(n.id));
+    b.classList.toggle("tab-badge", tabComplete(n.id));
+  });
+}
+
+/* ---------- validación ---------- */
+function checkText(v, min, minWords){
+  if (!v) return "Este campo está vacío.";
+  if (v.length < min) return `Escribe un poco más: llevas ${v.length} de ${min} caracteres como mínimo.`;
+  if (/([a-záéíóúüñ])\1{3,}/i.test(v)) return "Hay una letra repetida muchas veces seguidas. Escribe palabras completas.";
+  const words = v.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [];
+  if (new Set(words).size < minWords) return `Explica con más palabras distintas: necesitas al menos ${minWords} palabras diferentes.`;
+  if (words.length >= 4){
+    const cnt = {}; words.forEach(w => cnt[w] = (cnt[w] || 0) + 1);
+    if (Math.max(...Object.values(cnt)) > words.length / 2) return "Una misma palabra se repite demasiado. Explícalo con tus palabras.";
+  }
+  return "";
+}
+function fieldError(f){
+  const v = val(f.id);
+  if (f.tipo === "opcion") return v ? "" : "Elige una opción de la lista.";
+  if (f.tipo === "numero"){
+    if (v === "") return "Escribe un número.";
+    const n = Number(v.replace(",", "."));
+    if (isNaN(n)) return "Escribe solo el número.";
+    if (f.rango && (n < f.rango[0] || n > f.rango[1])) return `Escribe un número entre ${f.rango[0]} y ${f.rango[1]}.`;
+    return "";
+  }
+  if (f.tipo === "enlace"){
+    if (!v) return "Pega aquí el enlace de tu trabajo.";
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(v)) return "El enlace debe empezar por https:// y no tener espacios. Cópialo de nuevo con el botón «Copiar enlace».";
+    return "";
+  }
+  return checkText(v, f.min, f.tipo === "texto_largo" ? 6 : 3);
+}
+function crossErrors(){
+  const errs = {};
+  (C.reglas_cruzadas || []).forEach(r => {
+    if (r.tipo === "distintos"){
+      const seen = {};
+      r.campos.forEach(id => { const v = val(id).toLowerCase().replace(/\s+/g, " "); if (!v) return; if (seen[v]) errs[id] = r.mensaje || "Este valor ya lo usaste en otro campo. Elige uno distinto."; seen[v] = true; });
+    }
+  });
+  return errs;
+}
+function setErr(id, msg){
+  const p = $("err-" + id), el = $(id);
+  if (!p || !el) return;
+  p.textContent = msg ? "⚠️ " + msg : ""; p.classList.toggle("hidden", !msg);
+  el.classList.toggle("is-invalid", !!msg);
+}
+function identErrors(){
+  const e = [];
+  const g = val("input-grupo");
+  if (C.modo === "individual"){
+    if (!(g.length >= 8 && g.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-grupo", "Tu nombre completo", "Escribe tu nombre y apellido."]);
+  } else {
+    if (g.length < 3) e.push(["input-grupo", "Nombre del grupo", "Escribe el nombre de tu grupo o pareja (mínimo 3 caracteres)."]);
+    const p = val("input-participantes");
+    if (!(p.length >= 8 && p.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-participantes", "Integrantes", "Escribe nombre y apellido de cada integrante."]);
+  }
+  return e;
+}
+function validateAll(showInline){
+  const cross = crossErrors(); const errors = [];
+  const ie = identErrors();
+  ["input-grupo", "input-participantes"].forEach(id => { const x = ie.find(e => e[0] === id); setErr(id, x && (showInline || val(id)) ? x[2] : ""); });
+  ie.forEach(([id, label, msg]) => errors.push({id, tab: "ident", label, msg}));
+  FIELDS.forEach(f => {
+    const e = fieldError(f) || cross[f.id] || "";
+    setErr(f.id, (showInline || val(f.id) !== "") ? e : "");
+    if (e) errors.push({id: f.id, tab: f.tab, label: f.etiqueta, msg: e});
+  });
+  return errors;
+}
+
+/* ---------- progreso y chequeo ---------- */
+function updateProgress(){
+  let ok = 0;
+  FIELDS.forEach(f => {
+    const v = val(f.id); const c = $("cnt-" + f.id); if (c){ c.textContent = v.length; c.parentElement.classList.toggle("fcount-ok", v.length >= f.min); }
+    if (!fieldError(f)) ok++;
+  });
+  const pct = FIELDS.length ? Math.round(ok * 100 / FIELDS.length) : 0;
+  $("progress-bar").style.width = pct + "%"; $("progress-txt").textContent = `Avance: ${pct}%`;
+  C.pestanas.forEach(t => { const d = $("dot-" + t.id); if (d && TAB_HAS_FIELDS(t.id)) d.classList.toggle("done", tabComplete(t.id)); });
+  updateLevels();
+  validateAll(false);
+}
+function renderChecklist(){
+  const errors = validateAll(true);
+  const box = $("checklist");
+  if (!errors.length){ box.innerHTML = `<p class="chk chk-ok">🎉 Todo está completo. Ya puedes enviar tu trabajo.</p>`; return; }
+  const tabName = id => id === "ident" ? "Datos del grupo" : (C.pestanas.find(t => t.id === id) || {}).titulo;
+  box.innerHTML = errors.map(e => `<button type="button" class="chk" onclick="${e.tab === "ident" ? `document.getElementById('${e.id}').focus();window.scrollTo({top:0,behavior:'smooth'})` : `goField('${e.id}')`}"><strong>${esc(tabName(e.tab))} · ${esc(e.label)}</strong><span>${esc(e.msg)}</span></button>`).join("");
+}
+
+/* ---------- ítems del payload ---------- */
+function blockFields(b){ return b.tipo === "comparativo" ? b._campos : b.campos; }
+function buildItems(){
+  [1,2,3,4,5].forEach(i => {
+    const lines = [];
+    BLOCKS_BY_ITEM[i].forEach(b => {
+      if (lines.length) lines.push("");
+      lines.push(String(b.seccion_pdf || b.titulo || ("Parte del criterio " + i)).toUpperCase());
+      blockFields(b).forEach(f => lines.push(`${f.etiqueta_corta || f.etiqueta}: ${val(f.id)}`));
+    });
+    $("item-" + i).value = lines.join("\n");
+  });
+}
+function getFormData(){
+  buildItems();
+  const individual = C.modo === "individual";
+  return {
+    materia: C.materia,
+    actividad_id: C.actividad_id,
+    grupo: individual ? "Individual" : val("input-grupo"),
+    participantes: individual ? val("input-grupo") : val("input-participantes"),
+    item1: $("item-1").value, item2: $("item-2").value, item3: $("item-3").value, item4: $("item-4").value, item5: $("item-5").value,
+    estado: "Entregado"
+  };
+}
+
+/* ---------- envío ---------- */
+function showMsg(kind, html){ const m = $("send-msg"); m.className = "msg msg-" + kind; m.innerHTML = html; }
+function setPdf(on){ const b = $("btn-pdf"); b.disabled = !on; b.textContent = on ? "Descargar PDF ▶" : "🔒 Descargar PDF"; b.className = "btn " + (on ? "btn-primary" : "btn-off"); }
+let sending = false;
+async function sendWork(){
+  if (sending) return;
+  const errors = validateAll(true); renderChecklist();
+  if (errors.length){ showMsg("err", `Aún faltan ${errors.length} campo(s). Mira la lista de chequeo de arriba: toca cada punto para ir a completarlo.`); return; }
+  sending = true; const btn = $("btn-enviar"); btn.disabled = true; btn.textContent = "Enviando…";
+  showMsg("wait", "Enviando tu trabajo… no cierres esta página.");
+  try {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
+    const res = await fetch(WEBHOOK_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(getFormData()), signal: ctrl.signal});
+    clearTimeout(timer);
+    const txt = await res.text(); let data = {}; try { data = JSON.parse(txt); } catch(e) {}
+    if (data.status === "success"){
+      state.sent = true; state.sentAt = new Date().toLocaleString("es-CO"); saveState(); setPdf(true);
+      showMsg("ok", "¡Listo! Tu trabajo llegó al docente. Ahora pulsa «Descargar PDF» y guárdalo como evidencia.");
+    } else { throw new Error(data.message || "Respuesta inesperada"); }
+  } catch(err){
+    showMsg("err", "No se pudo enviar tu trabajo. Revisa tu conexión a internet y vuelve a pulsar «Enviar al docente». Si sigue fallando, no cierres la página: pulsa «Descargar respaldo» y avísale a tu docente.");
+  } finally { sending = false; btn.disabled = false; btn.textContent = "Enviar al docente ▶"; }
+}
+
+/* ---------- PDF (vista previa imprimible) ---------- */
+function openPreview(){
+  if (!state.sent){ showMsg("err", "Primero envía tu trabajo con «Enviar al docente». El PDF se activa después de un envío exitoso."); return; }
+  const w = window.open("", "_blank");
+  if (!w){ showMsg("err", "Tu navegador bloqueó la ventana del PDF. Permite las ventanas emergentes para esta página y vuelve a pulsar «Descargar PDF»."); return; }
+  const d = getFormData();
+  const secs = [1,2,3,4,5].map(i => BLOCKS_BY_ITEM[i].map(b => `<h2>${esc(b.seccion_pdf || b.titulo || "Criterio " + i)}</h2>` + blockFields(b).map(f => `<div class="q"><p class="lbl">${esc(f.etiqueta)}</p><div class="ans">${esc(val(f.id)) || "—"}</div></div>`).join("")).join("")).join("");
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(C.actividad_id)} · ${esc(d.grupo)}</title><style>
+  @page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;margin:24px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+  @media (max-width:600px){body{margin:12px}}
+  h1{color:${M.pdf_color};font-size:22px;margin:0 0 4px}h2{color:${M.pdf_color};font-size:16px;margin:22px 0 8px;border-bottom:2px solid ${M.pdf_color};padding-bottom:4px}
+  .meta{border:1px solid #94a3b8;border-radius:8px;padding:10px;margin:12px 0;font-size:13px}
+  .q{margin:0 0 10px;page-break-inside:avoid;break-inside:avoid}.lbl{font-weight:bold;font-size:13px;margin:0 0 4px}
+  .ans{border:1px solid #94a3b8;border-radius:6px;padding:8px;font-size:13px;white-space:pre-wrap}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.bar button{background:${M.pdf_color};color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+  @media print{.no-print{display:none!important}body{margin:0}}</style></head><body>
+  <div class="bar no-print"><button onclick="window.print()">Imprimir o Guardar como PDF</button></div>
+  <p class="no-print" style="font-size:13px">Pulsa el botón y, en «Destino», elige «Guardar como PDF».</p>
+  <p style="font-weight:bold;color:${M.pdf_color};margin:0">${esc(M.nombre)}</p><h1>${esc(C.titulo)}</h1>
+  <div class="meta"><b>Materia:</b> ${esc(C.materia)}<br><b>Actividad:</b> ${esc(C.actividad_id)}<br><b>${C.modo === "individual" ? "Estudiante" : "Grupo"}:</b> ${esc(C.modo === "individual" ? d.participantes : d.grupo)}${C.modo === "individual" ? "" : `<br><b>Integrantes:</b> ${esc(d.participantes)}`}<br><b>Fecha y hora del envío:</b> ${esc(state.sentAt)}</div>
+  ${secs}</body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ---------- guardado local y respaldo ---------- */
+let state = {sent: false, sentAt: ""};
+function collect(){ const d = {}; document.querySelectorAll("[data-save]").forEach(el => d[el.id] = el.value); return d; }
+function saveState(){
+  const s = $("save-indicator");
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()}));
+    s.textContent = "Guardado automático ✓ " + new Date().toLocaleTimeString("es-CO", {hour: "2-digit", minute: "2-digit"});
+  } catch(e){ s.textContent = "⚠️ Este navegador no guarda solo: descarga el respaldo"; }
+}
+function applyData(obj){
+  const values = obj.values || {};
+  Object.entries(values).forEach(([id, v]) => { const el = $(id); if (el && el.hasAttribute("data-save")) el.value = v; });
+  state.sent = !!obj.sent; state.sentAt = obj.sentAt || ""; setPdf(state.sent);
+}
+function loadState(){ try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) applyData(JSON.parse(raw)); } catch(e) {} }
+function downloadBackup(){
+  const data = {actividad_id: C.actividad_id, values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  const g = (val("input-grupo") || "respaldo").replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ_-]+/g, "_");
+  a.href = URL.createObjectURL(blob); a.download = `${C.actividad_id}_${g}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function handleFileUpload(ev){
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj.actividad_id && obj.actividad_id !== C.actividad_id){ alert("Este respaldo es de otra actividad (" + obj.actividad_id + "). No se cargó."); return; }
+      applyData({values: obj.values || {}, sent: false, sentAt: ""}); saveState(); updateProgress();
+      alert("¡Listo! Se cargó tu respaldo. Cuando termines, vuelve a pulsar «Enviar al docente» para activar el PDF.");
+    } catch(e){ alert("No se pudo leer el archivo. Elige el respaldo .json que descargaste de esta actividad."); }
+    ev.target.value = "";
+  };
+  r.readAsText(file);
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  build(); loadState();
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  let t;
+  document.addEventListener("input", e => {
+    if (!e.target.hasAttribute || !e.target.hasAttribute("data-save")) return;
+    if (state.sent){ state.sent = false; setPdf(false); showMsg("err", "Cambiaste respuestas después de enviar. Vuelve a pulsar «Enviar al docente» para que tu docente reciba la versión nueva y se active el PDF."); }
+    clearTimeout(t); t = setTimeout(() => { saveState(); updateProgress(); }, 400);
+  });
+  document.addEventListener("change", e => { if (e.target.hasAttribute && e.target.hasAttribute("data-save")){ saveState(); updateProgress(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  goTab(C.pestanas[0].id); updateProgress();
+});
+
+</script>
+</body>
+</html>
