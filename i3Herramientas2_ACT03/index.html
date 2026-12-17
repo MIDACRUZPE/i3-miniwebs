@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El cuarto de archivo · Instituto i3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* Estructura común: usa solo variables. La marca va en marca_*.css */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .6rem}
+ul,ol{margin:.2rem 0 .7rem;padding-left:1.4rem}li{margin-bottom:.3rem}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+
+/* encabezado */
+.mw-header{background:var(--head-bg);color:var(--head-ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mw-header>.wrap{padding-top:1rem;padding-bottom:.6rem}
+.h-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:center}
+.h-brand{display:flex;gap:.8rem;align-items:center}
+.h-sello{flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.2rem;background:var(--sello-bg);color:var(--sello-ink);border-radius:var(--radius-sm);border:var(--sticker-border)}
+.h-entidad{margin:0;font-size:.85rem;font-weight:700;color:var(--head-accent)}
+.mw-header h1{font-size:1.6rem;margin:0;color:var(--head-ink)}
+.h-sub{margin:0;font-size:.95rem;opacity:.9}
+.h-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.h-ident{display:grid;gap:.8rem;margin-top:.9rem}
+@media(min-width:640px){.h-ident{grid-template-columns:1fr 1fr}}
+.h-label{display:block;font-weight:800}
+.h-label-sm{display:block;font-weight:700;font-size:.85rem;opacity:.85}
+.h-help{font-size:.85rem;margin:0 0 .3rem;opacity:.9}
+.h-ro{margin-top:.6rem}
+.h-progress{font-size:.8rem;font-weight:700;margin:.3rem 0 0}
+.progress{margin-top:.8rem;height:.7rem;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--c-ok);transition:width .4s}
+
+/* pestañas */
+.mw-nav{background:var(--nav-bg);border-top:var(--nav-border)}
+.nav-row{display:flex;gap:.4rem;overflow-x:auto;padding-top:.5rem;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.tab-btn{flex-shrink:0;position:relative;font:inherit;font-weight:800;font-size:.9rem;padding:.55rem .9rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--nav-ink);cursor:pointer;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.12)}
+.tab-btn.active{background:var(--tab-active-bg);color:var(--tab-active-ink)}
+.tab-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-left:.35rem;vertical-align:middle;background:transparent}
+.tab-dot.done{background:var(--c-ok);box-shadow:0 0 0 2px #fff}
+.tab-locked{opacity:.6}.tab-locked::after{content:" 🔒"}
+.tab-badge::before{content:"🏅 "}
+
+/* contenido */
+.mw-main{padding-top:1.5rem;padding-bottom:7rem}
+.tab-panel>*+*{margin-top:1.2rem}
+.tab-body>*+*{margin-top:1.2rem}
+.tab-body.locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.tab-h2{font-size:1.5rem;color:var(--title)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);border:var(--sticker-border);box-shadow:var(--shadow);padding:1.2rem}
+.hero h2{font-size:1.5rem;color:var(--hero-ink);margin:0}
+.hero-pre{color:var(--hero-accent);font-weight:800;margin:0 0 .2rem}
+.card{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.card h3{color:var(--title);font-size:1.2rem}
+.docs{display:grid;gap:1rem}
+@media(min-width:768px){.docs{grid-template-columns:1fr 1fr}.docs-title{grid-column:1/-1}}
+.docs-title{color:var(--title)}
+.doc{background:var(--doc-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.1rem}
+.doc h3{color:var(--title);font-size:1.1rem}
+.doc-tag{display:inline-block;font-weight:900;font-size:.8rem;background:var(--c-info);color:#fff;border-radius:999px;padding:.1rem .7rem;margin-bottom:.4rem}
+.doc-tag:empty{display:none}
+
+/* guía de la regla 7 */
+.guide{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.guide>div+div,.guide>button{margin-top:1rem}
+.guide h4{color:var(--title);font-size:1.05rem}
+.g-ex,.g-help{border-radius:var(--radius-sm);padding:1rem}
+.g-ex{background:var(--ex-bg);color:var(--ex-ink)}.g-ex h4{color:var(--ex-ink)}
+.g-help{background:var(--help-bg);color:var(--help-ink)}.g-help h4{color:var(--help-ink)}
+
+/* avisos */
+.aviso{border-radius:var(--radius-sm);padding:1rem;font-weight:600}
+.aviso h4{margin-bottom:.3rem}
+.aviso-info{background:var(--info-soft);color:var(--ink);border-left:6px solid var(--c-info)}
+.aviso-alerta{background:var(--warn-soft);color:var(--ink);border-left:6px solid var(--c-warn)}
+.aviso-ok{background:var(--ok-soft);color:var(--ink);border-left:6px solid var(--c-ok)}
+.aviso-clave{background:var(--key-soft);color:var(--ink);border-left:6px solid var(--c-accent)}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;margin:.5rem 0}
+.tbl-title{font-weight:800;margin-bottom:.3rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:28rem}
+.tbl th{background:var(--th-bg);color:var(--th-ink);text-align:left;padding:.5rem}
+.tbl td{padding:.5rem;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--zebra)}
+.td-key{font-weight:700}.td-c{text-align:center}
+.tbl.comp td{min-width:12rem}
+
+/* campos */
+.fields>*+*{margin-top:1.1rem}
+.fields.lienzo{display:grid;gap:1rem}
+.fields.lienzo>*+*{margin-top:0}
+@media(min-width:768px){.fields.lienzo{grid-template-columns:1fr 1fr}}
+.fields.lienzo .field{background:var(--zebra);border-radius:var(--radius-sm);padding:.8rem;border:2px dashed var(--line)}
+.flabel{display:block;font-weight:800;color:var(--title);margin-bottom:.3rem}
+.fhelp{font-size:.9rem;background:var(--help-soft);border-radius:.5rem;padding:.35rem .6rem;margin:0 0 .4rem}
+.fstart{font-size:.9rem;margin:0 0 .4rem;color:var(--muted)}
+.fcount{font-size:.75rem;color:var(--muted);margin:.25rem 0 0}
+.fcount-ok{color:#15803d;font-weight:700}.fcount-ok::after{content:" ✓"}
+.inp{width:100%;font:inherit;color:#111;background:#fff;border:2px solid var(--inp-border);border-radius:var(--radius-sm);padding:.55rem .7rem}
+.inp:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--title)}
+textarea.inp{resize:vertical;min-height:5.5rem}
+.inp-num{max-width:12rem}
+.inp-ro{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.35);cursor:not-allowed}
+.inp.is-invalid{border-color:var(--c-err)}
+.ferr{color:var(--c-err);font-weight:700;font-size:.85rem;margin:.3rem 0 0}
+.ferr-light{background:#fff;border-radius:.4rem;padding:0 .4rem}
+.badge{display:inline-block;font-weight:800;background:var(--c-info);color:#fff;border-radius:var(--radius-sm);padding:.2rem .8rem;margin:0}
+.howto{font-size:.9rem;margin:0 0 .5rem;background:var(--info-soft);border-radius:.5rem;padding:.4rem .7rem}
+.howto summary{cursor:pointer;font-weight:800}
+
+/* rúbrica */
+.rub-c{border-top:1px solid var(--line);padding:.6rem 0}
+.rub-c summary{cursor:pointer;font-weight:800;color:var(--title)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;border:var(--btn-border);border-radius:var(--radius-sm);padding:.7rem 1.2rem;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .1s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.4rem .8rem;font-size:.85rem}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-ok{background:var(--c-ok);color:var(--ok-ink)}
+.btn-info{background:var(--c-info);color:#fff}
+.btn-accent{background:var(--c-accent);color:#fff}
+.btn-off{background:#9ca3af;color:#fff;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.next{text-align:right}
+.pill{display:inline-block;font-weight:700;font-size:.8rem;border-radius:var(--radius-sm);padding:.3rem .7rem}
+.pill-ok{background:var(--c-ok);color:var(--ok-ink)}
+
+/* chequeo y mensajes */
+.checklist{display:grid;gap:.5rem}
+.chk{display:block;width:100%;text-align:left;font:inherit;background:var(--warn-soft);border:0;border-left:6px solid var(--c-warn);border-radius:.5rem;padding:.6rem .8rem;cursor:pointer}
+.chk span{display:block;font-size:.85rem}
+.chk-ok{background:var(--ok-soft);border-left-color:var(--c-ok);cursor:default;font-weight:800}
+.msg{margin-top:1rem;border-radius:var(--radius-sm);padding:1rem;font-weight:700}
+.msg-ok{background:var(--c-ok);color:var(--ok-ink)}
+.msg-wait{background:var(--c-info);color:#fff}
+.msg-err{background:var(--c-err);color:#fff}
+
+/* panel lateral */
+.fab{position:fixed;left:1rem;bottom:1rem;z-index:30;font:inherit;font-weight:800;background:var(--c-info);color:#fff;border:var(--btn-border);border-radius:var(--radius-sm);padding:.8rem 1rem;box-shadow:var(--shadow);cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(44rem,100%);background:var(--bg);overflow-y:auto;box-shadow:-8px 0 24px rgba(0,0,0,.3)}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--head-bg);color:var(--head-ink)}
+.drawer-head h2{margin:0;font-size:1.2rem;color:var(--head-ink)}
+.drawer-content{padding:1rem;display:grid;gap:1rem}
+
+/* Marca Instituto i3 · Sticker 3D (paleta de las miniwebs publicadas) */
+:root{
+  --font-body:'Nunito',Arial,sans-serif;--font-head:'Nunito',Arial,sans-serif;
+  --ink:#1f1235;--muted:#5b4a6e;--title:#581c87;--bg:#f3e8ff;
+  --head-bg:#581c87;--head-ink:#fff;--head-accent:#fde047;
+  --sello-bg:#facc15;--sello-ink:#581c87;
+  --nav-bg:#6b21a8;--nav-ink:#fff;--nav-border:4px solid #facc15;
+  --tab-active-bg:#facc15;--tab-active-ink:#581c87;
+  --hero-bg:#6b21a8;--hero-ink:#fff;--hero-accent:#fde047;
+  --card-bg:#fff;--doc-bg:#fff;--card-border:4px solid #fff;
+  --sticker-border:4px solid #fff;--btn-border:3px solid #fff;
+  --shadow:0 10px 0 rgba(88,28,135,.18),0 14px 28px rgba(88,28,135,.18);
+  --radius:1.5rem;--radius-sm:.9rem;
+  --c-primary:#7e22ce;--c-ok:#a3e635;--ok-ink:#3b0764;--c-info:#06b6d4;--c-accent:#ec4899;--c-warn:#f97316;--c-err:#dc2626;
+  --ex-bg:#ec4899;--ex-ink:#fff;--help-bg:#f97316;--help-ink:#fff;
+  --info-soft:#ecfeff;--warn-soft:#fff7ed;--ok-soft:#f7fee7;--key-soft:#fdf2f8;--help-soft:#faf5ff;
+  --th-bg:#6b21a8;--th-ink:#fff;--zebra:#faf5ff;--line:#e9d5ff;--inp-border:#d8b4fe;--focus:#facc15;
+}
+.h-sello{transform:rotate(-6deg)}
+.hero,.card,.guide,.doc{position:relative}
+.tab-btn.active{box-shadow:0 4px 0 rgba(0,0,0,.2)}
+
+</style>
+</head>
+<body>
+<header class="mw-header">
+  <div class="wrap">
+    <div class="h-top">
+      <div class="h-brand">
+        <div class="h-sello" id="h-sello"></div>
+        <div>
+          <p class="h-entidad" id="h-entidad"></p>
+          <h1 id="h-titulo"></h1>
+          <p class="h-sub" id="h-sub"></p>
+        </div>
+      </div>
+      <div class="h-tools">
+        <span id="save-indicator" class="pill pill-ok">Guardado automático ✓</span>
+        <button type="button" class="btn btn-sm btn-info" onclick="downloadBackup()">Descargar respaldo</button>
+        <label class="btn btn-sm btn-accent">Cargar respaldo
+          <input type="file" id="file-backup" accept="application/json,.json" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="h-ident">
+      <div>
+        <label for="input-grupo" id="lbl-grupo" class="h-label">¿Cómo se llama tu grupo o pareja?</label>
+        <p class="h-help" id="hlp-grupo">Escribe un nombre corto, por ejemplo: Pareja 3 o Equipo Norte.</p>
+        <input id="input-grupo" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-grupo" class="ferr ferr-light hidden"></p>
+      </div>
+      <div id="box-participantes">
+        <label for="input-participantes" class="h-label">¿Quiénes trabajan en esta entrega? Escribe nombre y apellido de cada persona, separados por coma</label>
+        <p class="h-help">Ejemplo: Laura Gómez, Andrés Ruiz.</p>
+        <input id="input-participantes" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-participantes" class="ferr ferr-light hidden"></p>
+      </div>
+    </div>
+    <div class="h-ident h-ro">
+      <div><label for="input-materia" class="h-label-sm">Materia</label><input id="input-materia" type="text" readonly class="inp inp-ro" /></div>
+      <div><label for="input-actividad-id" class="h-label-sm">Actividad</label><input id="input-actividad-id" type="text" readonly class="inp inp-ro" /></div>
+    </div>
+    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="progress-txt" class="h-progress">Avance: 0%</p>
+  </div>
+  <nav class="mw-nav"><div class="wrap nav-row" id="nav-tabs"></div></nav>
+</header>
+
+<main id="main" class="wrap mw-main"></main>
+
+<button type="button" id="fab" class="fab hidden" onclick="openDrawer()"></button>
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-bg" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2 id="drawer-title"></h2><button type="button" class="btn btn-sm btn-primary" onclick="closeDrawer()">Cerrar ✕</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </div>
+</div>
+
+<script type="application/json" id="marca">{"nombre": "Instituto i3", "sello": "i3", "pdf_color": "#6b21a8", "webhook": "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec"}</script>
+<script type="application/json" id="contenido">{"actividad_id": "i3Herramientas2_ACT03", "materia": "HERRAMIENTAS INFORMÁTICAS", "titulo": "El cuarto de archivo", "subtitulo": "Sesión 3 · Gestión de información en Talento Humano: documentar, almacenar y administrar", "formato": "Miniweb de caso", "modo": "grupo", "gamificado": false, "panel_lateral": {"titulo": "Documentos del caso", "boton": "📂 Ver el caso", "pestana": "caso"}, "pestanas": [{"id": "inicio", "titulo": "Inicio", "icono": "🏁", "encabezado": {"antetitulo": "Bienvenida · 5 minutos", "titulo": "¿Qué van a lograr hoy?", "texto": "Su grupo sigue siendo el **equipo auxiliar de Talento Humano** de Comercializadora Andina S.A.S. Hoy van a decidir **dónde y cómo se guarda la información de la gente**, cuánto tiempo se conserva y cómo responder cuando alguien pide algo que pone esa información en riesgo."}, "bloques": [{"tipo": "texto", "titulo": "Cómo funciona esta actividad", "texto": "Es **una sola entrega por grupo**. Tienen unos **95 minutos** en total: 10 para leer y 85 para las misiones.\n1. Escriban en la franja de arriba el **nombre del grupo** y el **nombre y apellido de cada integrante**, separados por coma.\n2. Repártanse los cuatro roles: **coordinador** (controla el tiempo), **lector de datos** (busca los datos en el caso), **digitador** (escribe en la miniweb) y **revisor** (revisa la lista «Antes de seguir» de cada misión).\n3. Lean la pestaña **El caso** completa (unos 5 minutos). Ahí están los documentos A, B, C, D y E.\n4. Abran **Mis apuntes** cuando una palabra no les suene. Ahí está la teoría corta de cada misión.\n5. Resuelvan las **5 misiones en orden**. Cada una trae su paso a paso, un ejemplo y una lista para revisar.\n6. Al final, vayan a **Enviar**, envíen el trabajo y descarguen el PDF."}, {"tipo": "tabla", "titulo": "Las misiones y su tiempo", "columnas": ["Misión", "Qué hacen", "Documento", "Tiempo"], "filas": [["1 · El cuarto de archivo", "Diagnostican el almacenamiento físico y diseñan el registro de consulta", "A", "15 min"], ["2 · La carpeta compartida", "Ordenan el almacenamiento electrónico", "B", "15 min"], ["3 · La base única", "Diseñan la base de datos de personal", "C", "20 min"], ["4 · El ciclo vital", "Deciden qué pasa con 6 historias laborales y llenan el FUID", "D", "20 min"], ["5 · Los pedidos del día", "Responden 3 pedidos riesgosos", "E", "15 min"]]}, {"tipo": "aviso", "estilo": "info", "titulo": "Su trabajo se guarda solo", "texto": "Lo que escriban queda guardado en **este navegador**. Si van a cambiar de computador, usen «Descargar respaldo (JSON)» y luego, en el otro equipo, «Cargar respaldo (JSON)»."}, {"tipo": "aviso", "estilo": "clave", "titulo": "Una sola regla de oro", "texto": "Cada respuesta debe usar **un dato del caso** (un hecho, una fecha, un nombre) y **una regla de Mis apuntes**. Una respuesta general como «hay que organizar mejor» no alcanza."}, {"tipo": "rubrica"}]}, {"id": "caso", "titulo": "El caso", "icono": "📂", "encabezado": {"antetitulo": "Lectura · 5 minutos", "titulo": "El cuarto de archivo", "texto": "Comercializadora Andina S.A.S. distribuye productos de aseo y cafetería a tiendas y minimercados de Bogotá y municipios cercanos. Tiene **110 trabajadores**. En diciembre su grupo organizó la historia laboral de Luisa Fernanda Moreno, pero es apenas una carpeta de 110. **Hoy es lunes 1 de febrero de 2027.**"}, "bloques": [{"tipo": "texto", "titulo": "Quiénes son", "texto": "- **Marcela Rojas:** jefa de Talento Humano.\n- **Camilo Pardo:** analista de nómina.\n- **Hernán Quintero:** gerente.\n- **Wilson Ardila:** jefe de bodega.\n- **Su grupo:** el equipo auxiliar de Talento Humano."}, {"tipo": "aviso", "estilo": "alerta", "titulo": "El correo del gerente (8:00 a. m.)", "texto": "«Marcela: la semana pasada un ex conductor esperó **tres días** por un certificado laboral y se quejó con todo el mundo. Además, **Supermercados La Sabana**, nuestro cliente más grande, nos pidió demostrar en la renovación del contrato que **protegemos los datos de nuestra gente**. Necesito saber dónde y cómo guardamos esa información, y que eso quede organizado».\n\n**Marcela:** «Equipo, esto es para ustedes. Hagan el recorrido por el cuarto de archivo y revisen la carpeta «escaneos varios» y las copias del Maestro. Les dejo la lista de seis historias laborales que tengo dudas de qué hacer con ellas y tres pedidos que me llegaron hoy y no sé cómo responder. Antes del viernes necesito sus propuestas por escrito»."}, {"tipo": "documentos", "titulo": "Los documentos del caso", "documentos": [{"etiqueta": "A", "titulo": "Lo que vimos en el recorrido por el cuarto de archivo (lunes, 9:00 a. m.)", "texto": "1. El cuarto de archivo queda **al lado de la cafetería**, separado por una puerta de madera que siempre está abierta.\n2. Hay **dos archivadores metálicos**. El **archivador 1** tiene la cerradura dañada y nadie sabe dónde está la llave. El **archivador 2** tiene llave, pero la llave cuelga de un clavo al lado de la puerta.\n3. En el archivador 1 hay historias laborales mezcladas con **facturas de proveedores de Contabilidad** de 2025.\n4. En el piso hay **cuatro cajas de cartón** marcadas con marcador «VIEJOS», con carpetas de trabajadores retirados.\n5. En la pared de atrás hay una **mancha de humedad** porque por ahí pasa la tubería del baño. Las cajas del piso tienen el fondo arrugado.\n6. Hay una **extensión eléctrica** con un calentador de agua y un horno microondas conectados, a menos de un metro de los archivadores.\n7. Los **vendedores entran solos** a sacar talonarios de pedidos, que se guardan en el mismo cuarto.\n8. **Nadie anota** quién saca una carpeta ni cuándo la devuelve.\n9. Sobre la mesa hay un **sobre abierto con 12 exámenes médicos de ingreso**, esperando a que alguien los archive."}, {"etiqueta": "B", "titulo": "La carpeta compartida «escaneos varios»", "texto": "Está en el servidor de la empresa. **Permiso actual:** «Todos los usuarios de la empresa pueden ver y editar» (unas 25 cuentas, incluidas las de los vendedores). Los archivos tienen el nombre que les puso la cámara o el escáner y no hay subcarpetas. Desde los incidentes de seguridad del año pasado, la carpeta tiene **copia de seguridad semanal**.", "tabla": {"columnas": ["Archivo", "Qué es en realidad", "Fecha del documento"], "filas": [["IMG_2041.jpg", "Cédula de Luisa Fernanda Moreno (ya está en su expediente digital desde diciembre)", "2024-01-15"], ["IMG_2042.jpg", "Contrato de Luisa Fernanda Moreno (ya está en su expediente digital desde diciembre)", "2024-02-05"], ["contrato juan.pdf", "Contrato a término fijo de Juan Camilo Rincón Páez, vendedor, cédula 1.019.654.321", "2025-08-04"], ["Escaneo 0007.pdf", "Incapacidad médica de 5 días de Pedro Gómez, conductor", "2026-09-14"], ["examen medico yesenia.jpg", "Examen médico de ingreso de Yesenia Ortiz, auxiliar de bodega", "2025-02-03"], ["certificados 2025 (final) (2).pdf", "Certificados del curso de manejo seguro de montacargas (14 asistentes)", "2025-04-15"], ["hoja de vida conductor nuevo.docx", "Hoja de vida de un candidato a conductor que NO fue contratado", "2026-11-20"]]}}, {"etiqueta": "C", "titulo": "Las tres copias del Maestro de personal", "texto": "El archivo **Maestro_personal_2026.xlsx** existe en tres lugares: el computador de Marcela, el de Camilo y un correo de 2025. Hoy tiene estas columnas: **Cédula, Nombre, Cargo, Salario, Fecha de ingreso, EPS**. Lo que **no** tiene: tipo de contrato, fecha de retiro, funciones del cargo, ni dónde está la carpeta física o el expediente digital de cada persona.\n\nCamilo confirma que el salario correcto de Pedro es **$1.900.000** desde el aumento de julio de 2026 y que el ascenso de Luisa rige desde el **1 de diciembre de 2026**.", "tabla": {"columnas": ["Dato", "Copia de Marcela", "Copia de Camilo", "Copia del correo"], "filas": [["Salario de Pedro Gómez, conductor", "$1.750.000", "$1.900.000", "$1.750.000"], ["Cargo de Luisa Fernanda Moreno", "Auxiliar de bodega", "Líder de bodega", "Auxiliar de bodega"], ["Ricardo Peña Lozano (retirado en marzo de 2026)", "Aparece como activo", "No aparece", "Aparece como activo"], ["Columna «Observaciones»", "«Diabético», escrito junto a dos trabajadores", "No existe", "No existe"]]}}, {"etiqueta": "D", "titulo": "Seis historias laborales con dudas (hoy es 1 de febrero de 2027)", "texto": "**Archivo Central de la empresa:** desde enero de 2027 la empresa alquila un espacio de bodega cerrado con llave, sin tuberías, en el segundo piso, para lo que ya no se consulta a diario. Está **vacío** y en cada caja nueva caben **4 carpetas**.", "tabla": {"columnas": ["#", "Trabajador", "Cargo", "Ingreso", "Retiro", "Pago de prestaciones definitivas", "Dónde está hoy", "Folios", "Primer documento", "Último documento"], "filas": [["D1", "Luisa Fernanda Moreno Díaz", "Líder de bodega", "2024-02-05", "— (activa)", "—", "Archivador 2, gaveta B, caja 3", "Organizada en diciembre", "2024-01-15", "2026-12-01"], ["D2", "Álvaro Suárez", "Conductor", "2009-03-02", "— (activo)", "—", "Archivador 2, gaveta A (2 carpetas)", "253", "2009-02-16", "2026-11-30"], ["D3", "Ricardo Peña Lozano", "Conductor", "2021-06-01", "2026-03-15", "Pagadas el 2026-03-30", "Archivador 1, sin gaveta fija", "64", "2021-05-18", "2026-03-30"], ["D4", "Gloria Inés Cárdenas", "Vendedora", "2019-03-04", "2024-11-10", "Pagadas el 2024-11-25", "Caja «VIEJOS» n.º 2", "86", "2019-02-15", "2024-11-25"], ["D5", "Mauricio Torres Gil", "Auxiliar de bodega", "2023-04-17", "2027-01-20", "PENDIENTES: falta la firma de la liquidación", "Escritorio de Camilo", "39", "2023-04-03", "2027-01-20"], ["D6", "Hernando Ruiz Vela", "Conductor", "2016-08-10", "2024-06-02", "Pagadas el 2024-06-20", "Caja «VIEJOS» n.º 4", "142", "2016-07-25", "2024-06-20"]]}}, {"etiqueta": "E", "titulo": "Tres pedidos que llegaron hoy", "texto": "1. **Camilo Pardo, analista de nómina** (por chat): «Ya que en diciembre escanearon todo lo de Luisa, ¿por qué no botamos los originales de su carpeta? Así liberamos espacio en el archivador 2 para las carpetas del piso».\n2. **Wilson Ardila, jefe de bodega** (por WhatsApp): «Hola, ¿me mandan por acá una foto del examen médico de ingreso de Yesenia Ortiz? Quiero ver si sí puede cargar bultos pesados porque la noto cansada».\n3. **Hernán Quintero, gerente** (por correo): «Hernando Ruiz, el conductor que se fue en 2024, pidió un certificado laboral para un crédito. Busquen su carpeta, metan la carta de solicitud adentro con lo demás y respóndanle rápido, que no se repita lo de la semana pasada»."}]}]}, {"id": "apuntes", "titulo": "Mis apuntes", "icono": "📘", "encabezado": {"antetitulo": "Teoría corta · consúltala cuando la necesites", "titulo": "Lo que necesitan saber para cada misión", "texto": "Todo esto sale de la guía teórica de la sesión. La regla de oro del tema (criterio D1): **el registro de la información cumple con procedimiento técnico.**"}, "bloques": [{"tipo": "texto", "titulo": "¿Para qué sirve esto en el trabajo?", "texto": "- **Corto plazo:** cuando un trabajador o ex trabajador pide un **certificado laboral** (tiempo de servicio, cargo y salario), el empleador está obligado a entregarlo (Código Sustantivo del Trabajo, Art. 57). Con la información ordenada se encuentra rápido; con carpetas sueltas se pierden horas.\n- **Mediano plazo:** las historias laborales sirven para demostrar tiempos trabajados y reconocer **pensiones y prestaciones**. Además, tienen **datos sensibles** que la ley exige proteger (Ley 1581 de 2012).\n- **Largo plazo:** más del 90 % de las empresas de Colombia son Mipymes y generan cerca del 80 % del empleo (ANDI, 2022), pero solo el 7 % logra cambios significativos con su transformación digital (CINTEL, 2023)."}, {"tipo": "tabla", "titulo": "No confundas estos términos", "columnas": ["Esto…", "…no es lo mismo que esto"], "filas": [["**Carpeta suelta (AZ):** hojas guardadas con el nombre del trabajador.", "**Historia Laboral:** expediente con documentos mínimos, en orden de fechas, foliado y con hoja de control."], ["**Dato personal:** identifica a la persona (nombre, cédula, teléfono, dirección).", "**Dato sensible:** afecta la intimidad o puede discriminar (salud, origen racial, política, religión, sindicato, huella). Exige **autorización explícita**."], ["**Proceso:** actividades que transforman entradas en resultados (vincular personal).", "**Procedimiento:** paso a paso de cómo se hace. **Registro:** la prueba de que se hizo."], ["**Escanear:** guardar un contrato como PDF en el computador.", "**Sistematizar:** estructurar los datos en una base de datos o SGDEA, con metadatos e índice, para consultar al instante y expedir certificados."], ["**Hoja de control:** va **dentro de cada carpeta** y controla los documentos de un solo trabajador.", "**FUID:** planilla **general de la oficina** que lista todas las carpetas o cajas bajo custodia."], ["**TRD:** dice cuánto tiempo se guarda cada serie de documentos de ahora en adelante.", "**TVD:** se usa para documentos antiguos que nunca tuvieron TRD."]]}, {"tipo": "tabla", "titulo": "Palabras clave", "columnas": ["Palabra", "Qué significa en palabras sencillas"], "filas": [["Gestión documental", "Controlar cómo se crean, reciben, usan, guardan y eliminan o conservan los documentos, porque son la prueba de lo que hace la empresa."], ["Expediente (unidad documental compleja)", "Grupo de documentos distintos de un mismo trámite o persona, como la historia laboral de una trabajadora."], ["Principio de procedencia", "Los documentos se guardan agrupados según la oficina que los produjo. No se mezclan los de Talento Humano con las facturas de Contabilidad."], ["Principio de orden original", "Dentro de la carpeta, del documento más antiguo al más reciente."], ["Foliación", "Numerar 1, 2, 3… cada hoja. Máximo 200 folios por carpeta; la segunda carpeta sigue en 201."], ["Índice electrónico", "La hoja de control y la foliación, pero en digital; se actualiza solo cuando se agrega un archivo."], ["CCD (Cuadro de Clasificación Documental)", "El mapa con códigos de todos los grupos de documentos: oficina (sección) > serie (por ejemplo, Historias Laborales) > subserie > expediente."], ["PGD (Programa de Gestión Documental)", "El plan general con las reglas para manejar los documentos desde que nacen hasta su destino final."], ["SGDEA", "Sistema o plataforma donde se crean, organizan, guardan y consultan expedientes electrónicos con reglas de seguridad."], ["Metadatos", "«Datos sobre los datos» que acompañan al documento para encontrarlo: cédula, fecha de ingreso, tipo de contrato, serie, asunto, fecha, autor."], ["SIC (Sistema Integrado de Conservación)", "Planes para cuidar el papel (contra humedad, fuego, polvo) y los archivos digitales (copias, migración)."], ["Ciclo vital", "Archivo de Gestión (uso diario en la oficina) → Archivo Central (consulta ocasional) → Archivo Histórico (conservación permanente)."], ["Base de datos", "Colección organizada de datos estructurados en el computador, para buscar y decidir rápido."]]}, {"tipo": "texto", "titulo": "Para la Misión 1 · Almacenamiento físico", "texto": "1. **Carpetas individuales en un espacio de acceso restringido:** solo entra el personal autorizado y se lleva un **registro estricto de quién consulta cada expediente** (Circular 004 de 2003; Acuerdo 001 de 2024, Art. 9.5.3).\n2. **Condiciones del lugar:** el archivo va **separado de las zonas de trabajo o consulta**, con materiales resistentes al fuego (ignífugos), condiciones sismorresistentes y control de humedad, polvo y biodeterioro, según los planes del SIC (Acuerdo 001 de 2024, Art. 3.1.2 y 6.1.2.1).\n3. **Procedencia:** no se mezclan documentos de oficinas distintas.\n4. **Reserva de datos sensibles:** exámenes médicos y otros datos sensibles se guardan con **acceso limitado** a personas autorizadas, y la reserva se mantiene incluso después de terminar la relación laboral (Ley 1581 de 2012, Art. 4, 5 y 6).\n\n*Para la empresa privada del caso, el Acuerdo 001 de 2024 y la Circular 004 de 2003 son la buena práctica de referencia; la Ley 1581 sí es obligatoria.*"}, {"tipo": "texto", "titulo": "Para la Misión 2 · Almacenamiento electrónico", "texto": "1. Los documentos digitales se guardan en un **SGDEA o en repositorios confiables** con la **estructura del CCD**: sección > serie > subserie > expediente (Acuerdo 001 de 2024, Art. 3.1.4 y 4.3.2.1).\n2. Cada documento conserva sus **metadatos** (contenido, estructura y contexto) y se guarda en **formatos abiertos** que se puedan leer a largo plazo (Art. 4.3.2.2 y 7.1.2).\n3. **Protección de datos:** acceso solo a personas autorizadas y autorización explícita para datos sensibles (Ley 1581 de 2012).\n4. **Error frecuente:** tener PDF sueltos por nombre del empleado no es gestión electrónica; sigue obligando a buscar a mano."}, {"tipo": "texto", "titulo": "Para la Misión 3 · Base de datos", "texto": "1. **Sistematizar:** los datos clave de vinculación (**datos personales, tipo de contratación, tipo de contrato, fecha de ingreso y de terminación, salario, cargo y funciones**) se registran en una base de datos o aplicativo para consultar y **generar certificados laborales a tiempo** (Revista En-contexto, 2025).\n2. **Certificado laboral (CST, Art. 57):** debe decir el **tiempo de servicio**, la **índole de la labor** y el **salario devengado**.\n3. **Situación real:** en una institución educativa con carpetas AZ y archivos sueltos en el computador, cada certificado obligaba a buscar a mano y generaba largas esperas. En Finamérica primero hubo que completar las carpetas y después sistematizar: **la tecnología no ordena el desorden por sí sola**.\n4. **Ruta de una pyme en tres tiempos:** resolver lo inmediato con orden básico → estandarizar el procedimiento de registro y protección de datos → consolidar una base de datos o sistema digital confiable."}, {"tipo": "texto", "titulo": "Para la Misión 4 · Ciclo vital, cierre y transferencia", "texto": "1. **Cierre:** la Historia Laboral se **cierra cuando se cumple todo el trámite de retiro y el pago de las prestaciones sociales definitivas**. Se firma la hoja de control o el índice electrónico y **desde ese momento cuentan los tiempos de retención** (Acuerdo 001 de 2024, Art. 9.5.4).\n2. **Transferencia:** cumplidos **2 años en el Archivo de Gestión después del retiro**, la Historia Laboral pasa al **Archivo Central**, donde se recomienda conservarla **mínimo 80 años**. La empresa puede ampliar ese plazo, pero **no reducirlo** (Art. 9.5.5). El expediente pensional se guarda mínimo **20 años** (Art. 9.4.7).\n3. **FUID:** antes de enviar carpetas al Archivo Central se anotan en el Formato Único de Inventario Documental: nombre de cada expediente, fechas y número de folios. En esta actividad usamos estas columnas: **n.º de orden, nombre del expediente, fechas extremas (primer y último documento), número de folios, unidad de conservación (caja y carpeta) y observaciones**.\n4. **Eliminar:** solo si la TRD lo indica, con sustento, aprobación del Comité Institucional de Gestión y Desempeño y borrado seguro en lo digital (Art. 4.5.4)."}, {"tipo": "texto", "titulo": "Para la Misión 5 · Errores frecuentes", "texto": "- **Botar el original apenas se escanea:** digitalizar **no autoriza** eliminar el papel original. Se conserva según la TRD por su valor para pensiones y seguridad social (Acuerdo 001 de 2024, Art. 7.2.1, parágrafo 1).\n- **Meter papeles en una Historia Laboral ya cerrada:** altera su integridad. Un trámite posterior, como pedir un certificado, se archiva en la **serie documental de ese trámite** (Art. 9.5.4, parágrafo).\n- **Compartir datos de salud sin permiso:** expone datos sensibles; se exige **autorización explícita** y acceso restringido (Ley 1581 de 2012).\n- **Eliminar historias antes de tiempo:** deja al ex trabajador sin soportes para su pensión."}]}, {"id": "m1", "titulo": "Misión 1", "icono": "🗄️", "encabezado": {"antetitulo": "Misión 1 · 15 minutos", "titulo": "El cuarto de archivo", "texto": "Marcela quiere saber qué tan segura está la información de la gente en el cuarto de archivo y qué hay que cambiar primero."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Encontrar en el recorrido tres problemas del almacenamiento físico, decir qué riesgo trae cada uno y proponer cómo arreglarlo. Al final van a diseñar el registro de consulta de carpetas. Tiempo sugerido: 15 minutos.", "que_necesitas": "El **Documento A** de la pestaña El caso (botón «📂 Ver el caso») y **Mis apuntes › Para la Misión 1**.", "pasos": ["Lean en voz alta los 9 puntos del Documento A. El lector de datos los lee y los demás escuchan.", "Marquen cuáles puntos hablan de **quién entra o saca carpetas** (acceso y control). Ese es el problema 1.", "Marquen cuáles puntos hablan del **lugar** (humedad, fuego, cercanía a la cafetería). Ese es el problema 2.", "Marquen cuáles puntos hablan de **documentos mezclados o datos sensibles a la vista**. Ese es el problema 3.", "Para cada problema, escriban primero **qué vieron** (con el número del punto) y **qué riesgo trae** para el trabajador o para la empresa.", "Después escriban **una acción concreta** que la empresa pueda hacer esta semana y **la regla de Mis apuntes** que la respalda.", "Por último, piensen qué tendría que anotar alguien cada vez que saca una carpeta, para que siempre se sepa dónde está. Escriban esos datos en el registro de consulta."], "ejemplo": "Sobre otra empresa (no la del caso): «En la droguería del barrio, las fórmulas médicas de los clientes se guardan en una caja debajo del mostrador (hecho). Cualquier empleado o cliente podría leerlas y conocer la enfermedad de alguien (riesgo). Proponemos guardarlas en un cajón con llave que solo abre la regente (acción), porque los datos de salud son sensibles y su acceso debe ser restringido (regla)».", "revisa": ["¿Cada problema nombra un punto del Documento A?", "¿Cada acción se puede hacer de verdad en una pyme, sin construir un edificio nuevo?", "¿Cada acción tiene una regla de Mis apuntes?", "¿El registro de consulta tiene al menos 5 datos?"], "si_te_atascas": "Hagan esta pregunta con cada punto del Documento A: «Si mañana se pierde la carpeta de un ex trabajador, ¿este punto ayudó a que se perdiera?». Si la respuesta es sí, ahí hay un problema."}, {"tipo": "campos", "item": 1, "titulo": "Problema 1 · Acceso y control de consulta", "seccion_pdf": "Misión 1 · Problema 1 · Acceso y control", "campos": [{"id": "m1_p1_hecho", "tipo": "texto_largo", "min": 90, "etiqueta": "Según el Documento A, ¿qué hecho muestra que cualquiera puede entrar al archivo o sacar una carpeta sin control, y qué riesgo trae?", "ayuda": "2 frases: primero el hecho, con el número del punto, y luego el riesgo para el trabajador o para la empresa.", "empieza_asi": "En el punto … vimos que… Esto es un riesgo porque…"}, {"id": "m1_p1_accion", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué acción concreta proponen para controlar quién entra y quién saca carpetas, y qué regla de Mis apuntes la respalda?", "ayuda": "2 frases: la acción (qué, quién y cuándo) y la regla.", "empieza_asi": "Proponemos que… Esto se apoya en la regla de…"}]}, {"tipo": "campos", "item": 1, "titulo": "Problema 2 · Condiciones del lugar", "seccion_pdf": "Misión 1 · Problema 2 · Condiciones del lugar", "campos": [{"id": "m1_p2_hecho", "tipo": "texto_largo", "min": 90, "etiqueta": "Según el Documento A, ¿qué hecho del lugar (humedad, fuego o cercanía a la cafetería) pone en peligro el papel, y qué podría pasar?", "ayuda": "2 frases: el hecho, con el número del punto, y lo que le puede pasar a las carpetas.", "empieza_asi": "En el punto … vimos que… Si sigue así, las carpetas…"}, {"id": "m1_p2_accion", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué acción concreta proponen para proteger las carpetas de ese peligro del lugar, y qué regla de Mis apuntes la respalda?", "ayuda": "2 frases: la acción y la regla (condiciones del lugar o SIC).", "empieza_asi": "Proponemos… porque según las condiciones que debe tener un archivo…"}]}, {"tipo": "campos", "item": 1, "titulo": "Problema 3 · Documentos mezclados o datos sensibles a la vista", "seccion_pdf": "Misión 1 · Problema 3 · Mezcla o datos sensibles", "campos": [{"id": "m1_p3_hecho", "tipo": "texto_largo", "min": 90, "etiqueta": "Según el Documento A, ¿qué documentos están mezclados con los de otra oficina o qué datos sensibles quedaron a la vista, y qué riesgo trae?", "ayuda": "2 frases: el hecho, con el número del punto, y el riesgo.", "empieza_asi": "En el punto … encontramos… El riesgo es que…"}, {"id": "m1_p3_accion", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué acción concreta proponen para separar esos documentos o proteger esos datos sensibles, y qué regla o norma de Mis apuntes la respalda?", "ayuda": "2 frases: la acción y la regla (principio de procedencia o Ley 1581).", "empieza_asi": "Proponemos… porque el principio de… / la Ley 1581…"}]}, {"tipo": "campos", "item": 1, "titulo": "El registro de consulta de carpetas", "seccion_pdf": "Misión 1 · Registro de consulta", "campos": [{"id": "m1_registro", "tipo": "texto_largo", "min": 120, "etiqueta": "Diseñen el registro de consulta: ¿qué datos debe anotar la persona cada vez que saca o devuelve una carpeta, y para qué sirve cada dato?", "ayuda": "Escriban al menos 5 datos, uno por línea, con este molde: «Dato – para qué sirve». Por ejemplo, la primera línea podría ser la fecha de salida.", "empieza_asi": "1. Fecha y hora de salida – para saber… \n2. …"}]}]}, {"id": "m2", "titulo": "Misión 2", "icono": "💻", "encabezado": {"antetitulo": "Misión 2 · 15 minutos", "titulo": "La carpeta compartida", "texto": "«escaneos varios» tiene documentos de personas reales con nombres que no dicen nada y la pueden abrir 25 cuentas. Toca ordenarla."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Proponer cómo debe quedar organizada la información digital del área: carpetas, nombres de archivo, metadatos y permisos. Tiempo sugerido: 15 minutos.", "que_necesitas": "El **Documento B** de El caso y **Mis apuntes › Para la Misión 2** y la palabra **CCD** en «Palabras clave».", "pasos": ["Lean la tabla del Documento B y miren la columna «Qué es en realidad». Para cada archivo, digan si es parte de una **historia laboral** o de **otra serie** (por ejemplo, capacitación o selección).", "Dibujen en papel la ruta de carpetas de arriba hacia abajo: oficina (sección) > serie > expediente de cada trabajador. Escríbanla en la miniweb, un nivel por línea.", "Inventen una **regla para nombrar los archivos**, que diga de quién es y qué documento es sin abrirlo. Escríbanla con un molde, por ejemplo: CÉDULA_APELLIDO_TIPO DE DOCUMENTO_FECHA.", "Apliquen su regla a **tres archivos**: «contrato juan.pdf», «Escaneo 0007.pdf» y «certificados 2025 (final) (2).pdf».", "Escriban **4 metadatos** del contrato de Juan Camilo con su valor real (por ejemplo, la cédula que aparece en el Documento B).", "Decidan **quién** debe poder ver y editar la carpeta y por qué.", "Decidan qué hacer con el **examen médico de Yesenia** y con **IMG_2041.jpg e IMG_2042.jpg**, que ya están en el expediente de Luisa."], "ejemplo": "Sobre otro archivo (no de los que deben renombrar): la hoja de vida de un candidato a bodega podría quedar en «Talento Humano > Selección > Proceso auxiliar de bodega 2026» y llamarse «52111222_LOPEZ_HOJA DE VIDA_2026-10-02.pdf». No va en Historias Laborales porque esa persona todavía no es trabajadora.", "revisa": ["¿La ruta de carpetas tiene al menos tres niveles?", "¿Los tres archivos renombrados siguen exactamente su regla?", "¿Cada metadato tiene su valor del caso y no solo el nombre del campo?", "¿Dijeron qué pasa con el examen médico y por qué?"], "si_te_atascas": "Piensen en la pregunta de la guía: «¿Qué tan segura está hoy la información de una persona si cualquiera en la oficina puede entrar a la carpeta compartida?». Y repasen la diferencia entre escanear y sistematizar."}, {"tipo": "campos", "item": 2, "titulo": "Carpetas y nombres", "seccion_pdf": "Misión 2 · Carpetas y nombres", "campos": [{"id": "m2_estructura", "tipo": "texto_largo", "min": 120, "etiqueta": "Según el CCD, ¿cómo debe quedar la ruta de carpetas de Talento Humano para guardar los archivos del Documento B?", "ayuda": "Escriban un nivel por línea, de arriba hacia abajo (sección > serie > expediente), e indiquen en qué carpeta va cada tipo de archivo del Documento B. Mínimo tres niveles.", "empieza_asi": "Talento Humano\n  > Historias Laborales\n    > …"}, {"id": "m2_regla", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué regla proponen para nombrar los archivos, de modo que se sepa de quién es y qué documento es sin abrirlo?", "ayuda": "Escriban el molde de la regla y en una frase por qué cada parte es útil.", "empieza_asi": "La regla es: … Así, cualquiera sabe…"}, {"id": "m2_renombre", "tipo": "texto_largo", "min": 150, "etiqueta": "Apliquen su regla: ¿cómo se deben llamar «contrato juan.pdf», «Escaneo 0007.pdf» y «certificados 2025 (final) (2).pdf», y en qué carpeta va cada uno?", "ayuda": "Una línea por archivo con este molde: «nombre actual → nombre nuevo → carpeta donde va». Usen los datos del Documento B.", "empieza_asi": "contrato juan.pdf → … → …"}]}, {"tipo": "campos", "item": 2, "titulo": "Metadatos, permisos y casos especiales", "seccion_pdf": "Misión 2 · Metadatos, permisos y casos especiales", "campos": [{"id": "m2_metadatos", "tipo": "texto_largo", "min": 110, "etiqueta": "¿Qué 4 metadatos registrarían para el contrato de Juan Camilo Rincón Páez, con el valor real de cada uno según el Documento B?", "ayuda": "Una línea por metadato con este molde: «Nombre del metadato: valor». Usen datos que estén en el caso.", "empieza_asi": "Cédula del trabajador: …\nSerie: …"}, {"id": "m2_permisos", "tipo": "texto_largo", "min": 100, "etiqueta": "Hoy 25 cuentas pueden ver y editar «escaneos varios». ¿Quiénes deben tener permiso, qué pueden hacer y por qué?", "ayuda": "2 o 3 frases. Digan quién ve, quién edita y qué regla lo respalda. Pueden mencionar el formato de los archivos o la copia de seguridad.", "empieza_asi": "Solo deben tener permiso… porque…"}, {"id": "m2_especiales", "tipo": "texto_largo", "min": 120, "etiqueta": "¿Qué hacen con «examen medico yesenia.jpg» y con IMG_2041.jpg e IMG_2042.jpg, que ya están en el expediente de Luisa, y por qué?", "ayuda": "2 o 3 frases: una decisión para el examen médico y otra para las dos imágenes, cada una con su razón.", "empieza_asi": "El examen médico de Yesenia… porque es un dato… Con IMG_2041 e IMG_2042…"}]}]}, {"id": "m3", "titulo": "Misión 3", "icono": "🧮", "encabezado": {"antetitulo": "Misión 3 · 20 minutos", "titulo": "La base única", "texto": "Tres copias del Maestro que no coinciden y un certificado que tardó tres días. Toca pasar de copiar y pegar a **sistematizar**."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Diseñar los campos de una sola base de datos de personal que reemplace las tres copias del Maestro, cuidar los datos sensibles y mostrar cómo se saca con ella un certificado laboral. Tiempo sugerido: 20 minutos.", "que_necesitas": "El **Documento C** de El caso y **Mis apuntes › Para la Misión 3**. Revisen también «Dato personal» y «Dato sensible» en la tabla «No confundas estos términos».", "pasos": ["Escriban las columnas que tiene hoy el Maestro (Documento C).", "Lean en Mis apuntes los **datos clave de vinculación** y agreguen los que faltan.", "Agreguen un campo que diga **dónde está el expediente** físico o digital de cada persona.", "Para cada campo escriban el **tipo de dato**: texto, número, fecha o lista de opciones.", "Para cada campo marquen si es **sensible: sí o no**.", "Miren la columna «Observaciones» de la copia de Marcela. Decidan qué hacer con la palabra «Diabético».", "Decidan cómo pasar de tres copias a **una sola**: dónde vive, quién la actualiza y cómo corrigen los datos de Pedro, Luisa y Ricardo.", "Escriban, paso a paso, cómo sacarían el certificado laboral de un ex trabajador usando la base."], "ejemplo": "Una línea de la lista de campos se ve así: «Fecha de ingreso | fecha | sensible: no». Para el certificado, el ejemplo de otra empresa sería: «1. Busco la cédula en la base. 2. Copio el cargo y las fechas…».", "revisa": ["¿La lista tiene al menos 10 campos, cada uno con tipo de dato y sensible sí/no?", "¿Está el campo que dice dónde está el expediente?", "¿Dijeron qué pasa con «Diabético»?", "¿El paso a paso del certificado usa los campos de su base?"], "si_te_atascas": "Vuelvan a la situación real de Mis apuntes: la institución educativa tenía los documentos, pero no en una base de datos, y cada certificado era una búsqueda a mano. ¿Qué campos le hubieran ahorrado esa búsqueda?"}, {"tipo": "campos", "item": 3, "titulo": "Los campos de la base", "seccion_pdf": "Misión 3 · Campos de la base", "campos": [{"id": "m3_campos", "tipo": "texto_largo", "min": 260, "etiqueta": "¿Qué campos debe tener la base única de personal de Comercializadora Andina, con su tipo de dato y si cada uno es sensible?", "ayuda": "Al menos 10 campos, uno por línea, con este molde: «Nombre del campo | tipo de dato (texto, número, fecha o lista) | sensible: sí o no».", "empieza_asi": "1. Cédula | número | sensible: …\n2. …"}, {"id": "m3_sensible", "tipo": "texto_largo", "min": 110, "etiqueta": "En la copia de Marcela dice «Diabético» junto a dos trabajadores. ¿Qué hacen con ese dato y con cualquier dato sensible de la base, y por qué?", "ayuda": "2 o 3 frases: qué pasa con esa anotación, cómo se protegen los datos sensibles y qué ley lo exige.", "empieza_asi": "La anotación «Diabético»… porque un dato de salud… Por eso…"}]}, {"tipo": "campos", "item": 3, "titulo": "Una sola fuente y el certificado", "seccion_pdf": "Misión 3 · Una sola fuente y el certificado", "campos": [{"id": "m3_copias", "tipo": "texto_largo", "min": 120, "etiqueta": "¿Cómo pasan de tres copias distintas del Maestro a una sola base confiable, y qué datos corrigen según lo que confirmó Camilo en el Documento C?", "ayuda": "3 frases: dónde vive la base, quién la actualiza y qué corrigen (Pedro, Luisa y Ricardo).", "empieza_asi": "La base única va a estar en… La actualiza… Corregimos…"}, {"id": "m3_certificado", "tipo": "texto_largo", "min": 140, "etiqueta": "Paso a paso, ¿cómo sacarían con la base el certificado laboral que exige el Art. 57 del Código Sustantivo del Trabajo, y qué campos usarían?", "ayuda": "Escriban de 4 a 6 pasos numerados. Nombren los campos que el certificado necesita según Mis apuntes.", "empieza_asi": "1. Buscamos en la base la cédula de…\n2. …"}, {"id": "m3_escanear", "tipo": "texto_largo", "min": 100, "etiqueta": "Camilo dice: «Si escaneamos todas las carpetas a PDF, ya tenemos sistematizada la información». ¿Qué le responden, con un ejemplo del caso?", "ayuda": "2 o 3 frases que expliquen la diferencia entre escanear y sistematizar con algo que pasó en la empresa.", "empieza_asi": "Camilo, escanear no es lo mismo que sistematizar porque… Por ejemplo…"}]}]}, {"id": "m4", "titulo": "Misión 4", "icono": "🔄", "encabezado": {"antetitulo": "Misión 4 · 20 minutos", "titulo": "El ciclo vital", "texto": "Seis historias laborales, seis situaciones distintas. Marcela necesita saber qué hacer hoy con cada una."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Decidir qué pasa hoy (1 de febrero de 2027) con cada una de las seis historias laborales del Documento D, llenar el FUID de las carpetas que pasan al Archivo Central y decir cuánto tiempo se deben guardar allá. Tiempo sugerido: 20 minutos.", "que_necesitas": "El **Documento D** de El caso y **Mis apuntes › Para la Misión 4**.", "tabla": {"columnas": ["Pregunta", "Si la respuesta es…", "Entonces…"], "filas": [["1. ¿La persona sigue trabajando?", "Sí", "La historia sigue **abierta** en el Archivo de Gestión."], ["2. Si se retiró, ¿ya le pagaron las prestaciones definitivas?", "No", "La historia **todavía no se puede cerrar**."], ["2. Si se retiró, ¿ya le pagaron las prestaciones definitivas?", "Sí", "La historia **se cierra** (si no se ha cerrado) y pasa a la pregunta 3."], ["3. ¿Ya pasaron 2 años desde el retiro?", "No", "Sigue en el **Archivo de Gestión** hasta cumplirlos."], ["3. ¿Ya pasaron 2 años desde el retiro?", "Sí", "Se **transfiere al Archivo Central** y se anota en el FUID."]]}, "pasos": ["Escriban la fecha de hoy en un papel: 1 de febrero de 2027.", "Tomen la historia D1 y respondan las preguntas de la tabla de arriba, en orden, usando las columnas Retiro y Pago de prestaciones del Documento D.", "Para contar los 2 años, sumen 2 al año del retiro y comparen con hoy. Por ejemplo, un retiro del 2023-05-10 cumple 2 años el 2025-05-10.", "Escriban la decisión de D1 y la razón, con las fechas.", "Repitan con D2, D3, D4, D5 y D6.", "Las historias que deben pasar al Archivo Central van al FUID. Llenen una línea por cada una con las columnas de Mis apuntes. Ubíquenlas en la caja 1 del Archivo Central, una carpeta tras otra.", "Escriban cuánto tiempo se guardan en el Archivo Central y qué se necesitaría para eliminarlas algún día."], "ejemplo": "Sobre una historia que NO está en la lista: «Marta Ríos se retiró el 2022-09-01 y le pagaron las prestaciones el 2022-09-15. Ya pasaron más de 2 años desde su retiro, así que su historia, que está cerrada, se transfiere al Archivo Central». Una línea del FUID de Marta se vería así: «1 | Historia laboral Marta Ríos | 2015-03-02 a 2022-09-15 | 75 folios | caja 1, carpeta 1 | —».", "revisa": ["¿Cada una de las seis decisiones dice la razón con fechas?", "¿Revisaron si a cada retirado ya le pagaron las prestaciones?", "¿El FUID tiene solo las historias que se transfieren, con sus seis columnas?", "¿Dijeron el tiempo mínimo en el Archivo Central?"], "si_te_atascas": "Recuerden la diferencia: **retirarse no es lo mismo que cerrar la historia**. La historia se cierra cuando se pagan las prestaciones definitivas."}, {"tipo": "campos", "item": 4, "titulo": "Decisión para cada historia laboral", "seccion_pdf": "Misión 4 · Decisiones del ciclo vital", "campos": [{"id": "m4_d1", "tipo": "texto_largo", "min": 70, "etiqueta": "D1 · Luisa Fernanda Moreno Díaz: ¿qué pasa hoy con su historia laboral y por qué?", "ayuda": "1 o 2 frases con la decisión y la razón.", "empieza_asi": "Decisión: … Razón: …"}, {"id": "m4_d2", "tipo": "texto_largo", "min": 70, "etiqueta": "D2 · Álvaro Suárez: ¿qué pasa hoy con su historia laboral y por qué?", "ayuda": "1 o 2 frases con la decisión y la razón.", "empieza_asi": "Decisión: … Razón: …"}, {"id": "m4_d3", "tipo": "texto_largo", "min": 70, "etiqueta": "D3 · Ricardo Peña Lozano: ¿qué pasa hoy con su historia laboral y por qué, según sus fechas de retiro y de pago?", "ayuda": "1 o 2 frases con la decisión y la razón, con fechas.", "empieza_asi": "Decisión: … Razón: se retiró el… y…"}, {"id": "m4_d4", "tipo": "texto_largo", "min": 70, "etiqueta": "D4 · Gloria Inés Cárdenas: ¿qué pasa hoy con su historia laboral y por qué, según sus fechas de retiro y de pago?", "ayuda": "1 o 2 frases con la decisión y la razón, con fechas.", "empieza_asi": "Decisión: … Razón: se retiró el… y…"}, {"id": "m4_d5", "tipo": "texto_largo", "min": 70, "etiqueta": "D5 · Mauricio Torres Gil: ¿qué pasa hoy con su historia laboral y por qué, según el estado de sus prestaciones?", "ayuda": "1 o 2 frases con la decisión y la razón.", "empieza_asi": "Decisión: … Razón: …"}, {"id": "m4_d6", "tipo": "texto_largo", "min": 70, "etiqueta": "D6 · Hernando Ruiz Vela: ¿qué pasa hoy con su historia laboral y por qué, según sus fechas de retiro y de pago?", "ayuda": "1 o 2 frases con la decisión y la razón, con fechas.", "empieza_asi": "Decisión: … Razón: se retiró el… y…"}]}, {"tipo": "campos", "item": 4, "titulo": "FUID de transferencia y conservación", "seccion_pdf": "Misión 4 · FUID y conservación", "campos": [{"id": "m4_fuid", "tipo": "texto_largo", "min": 120, "etiqueta": "Llenen el FUID de transferencia al Archivo Central: una línea por cada historia laboral que debe pasar hoy, con los datos del Documento D.", "ayuda": "Una línea por historia con este molde: «n.º | nombre del expediente | fechas extremas (primer documento a último documento) | n.º de folios | caja y carpeta | observaciones».", "empieza_asi": "1 | Historia laboral … | … a … | … folios | caja 1, carpeta 1 | …"}, {"id": "m4_conservar", "tipo": "texto_largo", "min": 100, "etiqueta": "¿Cuánto tiempo deben guardarse esas historias en el Archivo Central y qué se necesitaría para poder eliminarlas algún día?", "ayuda": "2 frases: el tiempo mínimo según Mis apuntes y la condición para eliminar.", "empieza_asi": "En el Archivo Central se guardan mínimo… Para eliminarlas se necesita…"}]}]}, {"id": "m5", "titulo": "Misión 5", "icono": "📨", "encabezado": {"antetitulo": "Misión 5 · 15 minutos", "titulo": "Los pedidos del día", "texto": "Tres personas les piden algo que suena razonable, pero pone en riesgo la información. Respondan como un auxiliar profesional: con respeto, con la razón y con una alternativa."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Escribir la respuesta a cada uno de los tres pedidos del Documento E y explicar por qué responden así. Tiempo sugerido: 15 minutos.", "que_necesitas": "El **Documento E** de El caso y **Mis apuntes › Para la Misión 5**.", "pasos": ["Lean el pedido 1 y pregúntense: ¿qué parte del pedido no se puede hacer según Mis apuntes?", "Piensen qué necesita de verdad la persona (por ejemplo, espacio, una respuesta o un certificado) y cómo pueden ayudarle sin romper la regla.", "Escriban el mensaje tal como se lo enviarían, con saludo y en tono respetuoso.", "En la caja de abajo escriban la razón: la regla o norma, con sus palabras, y lo que harán en su lugar.", "Repitan con los pedidos 2 y 3."], "ejemplo": "Sobre otro pedido: un vendedor pide «la dirección de la casa de un compañero para darle una sorpresa». Respuesta: «Hola, Diego, entiendo la idea y es un lindo detalle. No podemos compartir la dirección de un compañero sin su permiso, pero con gusto le preguntamos si quiere dártela él mismo». Razón: es un dato personal y solo lo usan las personas autorizadas para lo que se recogió (Ley 1581).", "revisa": ["¿Cada mensaje está dirigido a la persona correcta y se puede enviar tal cual?", "¿Cada razón nombra una regla o norma de Mis apuntes?", "¿Cada respuesta ofrece algo en su lugar?"], "si_te_atascas": "Busquen en Mis apuntes › Para la Misión 5 el error frecuente que se parece a cada pedido."}, {"tipo": "campos", "item": 5, "titulo": "Pedido 1 · Camilo: botar los originales de Luisa", "seccion_pdf": "Misión 5 · Pedido 1 · Originales digitalizados", "campos": [{"id": "m5_p1_msg", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué le responden por chat a Camilo, que propone botar los originales de la carpeta de Luisa porque ya están escaneados?", "ayuda": "El mensaje tal como lo enviarían: saludo, respuesta y alternativa (2 a 4 frases).", "empieza_asi": "Hola, Camilo. Entendemos que…"}, {"id": "m5_p1_porque", "tipo": "texto_largo", "min": 80, "etiqueta": "¿En qué regla o norma se apoya su respuesta a Camilo y qué harán en lugar de botar los originales?", "ayuda": "2 frases: la regla, con sus palabras, y lo que harán.", "empieza_asi": "Nos apoyamos en… En su lugar vamos a…"}]}, {"tipo": "campos", "item": 5, "titulo": "Pedido 2 · Wilson: el examen médico de Yesenia por WhatsApp", "seccion_pdf": "Misión 5 · Pedido 2 · Examen médico", "campos": [{"id": "m5_p2_msg", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué le responden por WhatsApp a Wilson, el jefe de bodega, que pide una foto del examen médico de ingreso de Yesenia?", "ayuda": "El mensaje tal como lo enviarían: saludo, respuesta y alternativa (2 a 4 frases).", "empieza_asi": "Hola, Wilson. Gracias por estar pendiente de…"}, {"id": "m5_p2_porque", "tipo": "texto_largo", "min": 80, "etiqueta": "¿En qué regla o norma se apoya su respuesta a Wilson y qué harán para atender su preocupación sin exponer el dato?", "ayuda": "2 frases: la regla, con sus palabras, y lo que harán.", "empieza_asi": "Nos apoyamos en… En su lugar vamos a…"}]}, {"tipo": "campos", "item": 5, "titulo": "Pedido 3 · Hernán: el certificado de Hernando Ruiz", "seccion_pdf": "Misión 5 · Pedido 3 · Certificado y expediente cerrado", "campos": [{"id": "m5_p3_msg", "tipo": "texto_largo", "min": 90, "etiqueta": "¿Qué le responden por correo al gerente, que pide meter la solicitud de certificado de Hernando Ruiz dentro de su carpeta y responder rápido?", "ayuda": "El mensaje tal como lo enviarían: saludo, qué harán con el certificado y qué harán con la carta de solicitud (2 a 4 frases).", "empieza_asi": "Buenos días, don Hernán. El certificado de Hernando…"}, {"id": "m5_p3_porque", "tipo": "texto_largo", "min": 80, "etiqueta": "¿En qué reglas o normas se apoya su respuesta al gerente, tanto para el certificado como para la carta de solicitud?", "ayuda": "2 frases: una regla para el certificado y otra para dónde se guarda la carta.", "empieza_asi": "El certificado se apoya en… La carta de solicitud se guarda en… porque…"}]}]}], "rubrica": [{"criterio": "Criterio 1 · Diagnóstico y mejora del almacenamiento físico (Misión 1)", "descripcion": "Evalúa si el grupo identifica en el Documento A tres problemas del almacenamiento físico: uno de acceso y control de consulta, uno de condiciones del lugar y uno de mezcla de documentos o datos sensibles a la vista. También evalúa si explica el riesgo de cada problema, propone una acción concreta con su base en la guía y diseña un registro de consulta de carpetas.", "niveles": ["Describe los tres problemas con un hecho del Documento A cada uno y dice qué riesgo trae para el trabajador o para la empresa. Propone para cada uno una acción concreta y realizable en la pyme, y la sustenta con una regla de la guía: acceso restringido y registro de consulta, condiciones locativas y ambientales o SIC, principio de procedencia, y reserva de los datos sensibles según la Ley 1581. El registro de consulta trae al menos 5 datos que permiten saber quién tuvo cada carpeta, cuándo y para qué.", "Describe los tres problemas con hechos del caso y propone acciones coherentes. Una de las acciones no tiene base en la guía, o uno de los riesgos queda general. El registro de consulta trae 4 datos.", "Describe los tres problemas, pero uno no corresponde a la categoría pedida o no usa un hecho del caso. Las acciones son generales («organizar mejor», «tener cuidado») en al menos una de ellas. El registro de consulta trae 3 datos o menos.", "Describe uno o dos problemas reales del caso. Las acciones no se relacionan con el problema o contradicen la guía. No diseña el registro de consulta o lo deja sin datos útiles.", "No usa el Documento A, responde con definiciones generales o deja el ítem vacío."]}, {"criterio": "Criterio 2 · Organización del almacenamiento electrónico (Misión 2)", "descripcion": "Evalúa si el grupo propone para la carpeta compartida lo siguiente:", "niveles": ["La estructura de carpetas tiene al menos tres niveles, coherentes con el CCD. Separa la serie Historias Laborales de lo que no es expediente laboral (por ejemplo, la hoja de vida del candidato no contratado o los certificados de capacitación) y respeta la procedencia. La regla de nombres es explícita y se aplica sin errores a los tres archivos pedidos, con los datos del Documento B. Registra al menos 4 metadatos del contrato de Juan Camilo con su valor real del caso. Limita el permiso a las personas autorizadas de Talento Humano y explica por qué todos los usuarios no deben ver ni editar. Retira el examen médico de la carpeta abierta y lo ubica en el expediente con acceso restringido, porque es un dato sensible. Resuelve los dos archivos de Luisa que ya se incorporaron, sin duplicarlos en el expediente. Menciona un formato abierto (por ejemplo, PDF) o la copia de seguridad.", "La estructura sigue el CCD y la regla de nombres se aplica con un error menor. Da 3 metadatos con valor. Limita los permisos y resuelve el examen médico, pero no resuelve los archivos ya incorporados, o no menciona el formato ni la copia de seguridad.", "La estructura tiene dos niveles o mezcla series. La regla de nombres es poco clara o se aplica solo a uno o dos archivos. Los metadatos son nombres de campos sin valores. Propone limitar permisos sin decir a quién. El examen médico se mueve sin mencionar que es un dato sensible.", "Propone una sola carpeta o carpetas por fecha o por tipo de archivo, sin relación con series ni expedientes. No da regla de nombres ni metadatos. Deja el examen médico donde está o lo comparte.", "No usa el Documento B, responde con definiciones generales o deja el ítem vacío."]}, {"criterio": "Criterio 3 · Diseño de la base de datos única de personal (Misión 3)", "descripcion": "Evalúa si el grupo diseña los campos de una base de datos que reemplace las tres copias del Maestro, con su tipo de dato y la marca de dato sensible. También evalúa si maneja los datos sensibles según la Ley 1581, define cómo acabar con las copias que no coinciden, describe cómo expedir con la base el certificado del CST Art. 57 y diferencia escanear de sistematizar.", "niveles": ["Propone al menos 10 campos. Entre ellos están los datos clave de vinculación de la guía: datos personales, tipo de contrato, fecha de ingreso, fecha de retiro, salario, cargo y funciones. Agrega al menos un campo que diga dónde está el expediente físico o digital. Cada campo lleva un tipo de dato coherente (texto, número, fecha o lista) y la marca correcta de sensible sí o no. Retira la anotación «Diabético» de la columna «Observaciones» y explica que un dato de salud no va en un campo libre ni a la vista de todos: exige autorización explícita y acceso restringido. Define una sola fuente con un responsable de actualizarla. Corrige las diferencias del Documento C con el dato confirmado por Camilo. Describe paso a paso cómo sacar el certificado con los campos que pide el Art. 57: tiempo de servicio, labor y salario. Explica a Camilo con un ejemplo del caso por qué escanear no es sistematizar.", "Propone entre 8 y 9 campos con tipo y marca de sensible, con un error. Maneja el dato de salud y resuelve las copias. El certificado o la explicación a Camilo quedan generales, o no usan los campos de la base.", "Propone entre 5 y 7 campos, o los propone sin tipo de dato ni marca de sensible. Menciona la protección de datos sin decir qué hace con la anotación de salud. Propone «una sola copia» sin responsable ni corrección de diferencias. El certificado se describe sin relación con la base.", "Lista menos de 5 campos o repite las columnas actuales sin mejorarlas. Mantiene el dato de salud en la base sin protección. No resuelve las copias ni el certificado.", "No usa el Documento C, responde con definiciones generales o deja el ítem vacío."]}, {"criterio": "Criterio 4 · Ciclo vital, cierre, transferencia y FUID (Misión 4)", "descripcion": "Evalúa si el grupo decide correctamente, para las seis historias del Documento D, en qué etapa del ciclo vital está cada una y qué se hace hoy con ella (sigue abierta en el Archivo de Gestión, se cierra, se transfiere al Archivo Central o aún no se puede cerrar), y si justifica cada decisión con las reglas de cierre y retención de la guía. También evalúa si diligencia el FUID de transferencia con los datos del caso y si explica cuánto tiempo se conservan las historias en el Archivo Central y qué se necesita para eliminarlas.", "niveles": ["Da la decisión correcta para las seis historias y justifica cada una con la regla y las fechas del Documento D. La regla de cierre es el pago de las prestaciones definitivas. La de transferencia es cumplir 2 años en el Archivo de Gestión después del retiro. El FUID incluye todas las historias que deben transferirse y solo esas. Lleva número de orden, nombre del expediente, fechas extremas, número de folios, unidad de conservación (caja y carpeta) y observaciones, con los datos del caso. Indica que en el Archivo Central se conservan mínimo 80 años y que la empresa puede ampliar ese plazo, pero no reducirlo. Explica que eliminar exige TRD y aprobación del comité.", "Da decisiones correctas para cinco historias, con justificación. El FUID incluye las historias correctas, con un dato faltante o equivocado. Menciona los 80 años, pero no la condición para eliminar, o al revés.", "Da decisiones correctas para tres o cuatro historias. Algunas no tienen justificación o la justificación no usa las fechas. El FUID incluye una historia que no debe transferirse u omite una que sí, o le faltan varios datos. Menciona un tiempo de conservación distinto al de la guía o no lo menciona.", "Da decisiones correctas para una o dos historias. Confunde retiro con cierre o propone eliminar historias. No diligencia el FUID o lo llena sin los datos del caso.", "No usa el Documento D, responde con definiciones generales o deja el ítem vacío."]}, {"criterio": "Criterio 5 · Respuesta a pedidos riesgosos (Misión 5)", "descripcion": "Evalúa si el grupo responde por escrito los tres pedidos del Documento E. Cada respuesta debe tener un tono respetuoso, negar o redirigir lo que la norma no permite, dar la razón (regla o norma de la guía) y proponer lo que se hará en su lugar. Los tres pedidos son: botar los originales ya digitalizados, enviar por WhatsApp un examen médico y meter la solicitud del certificado en una historia laboral cerrada.", "niveles": ["Las tres respuestas son mensajes listos para enviar, en tono respetuoso, a la persona correcta. Primer pedido: no se botan originales por haberlos digitalizado; se conservan según la TRD, y eliminar exige TRD y comité. Segundo pedido: el examen médico es un dato sensible; no se envía por WhatsApp ni se muestra sin autorización explícita y acceso autorizado; propone un camino que no expone el dato. Tercer pedido: se expide el certificado del Art. 57 a tiempo, usando la base o el expediente, y la solicitud se archiva en la serie del trámite, no en la historia laboral cerrada; o, si la historia aún no se ha cerrado formalmente, lo explica con las fechas del caso. Cada respuesta dice qué hará el equipo en su lugar.", "Responde bien los tres pedidos con su razón. Una de las respuestas no propone lo que se hará en su lugar o su tono no es adecuado para enviarse.", "Responde bien dos pedidos. En el tercero acepta lo que la guía no permite o lo niega sin razón. Las razones son generales («por políticas de la empresa») en alguna respuesta.", "Responde bien un solo pedido o acepta dos de los tres pedidos riesgosos.", "No usa el Documento E, acepta los tres pedidos o deja el ítem vacío."]}], "reglas_cruzadas": [{"tipo": "distintos", "campos": ["m1_p1_accion", "m1_p2_accion", "m1_p3_accion"], "mensaje": "Esta acción dice lo mismo que la de otro problema. Escriban una acción distinta para cada problema."}, {"tipo": "distintos", "campos": ["m4_d1", "m4_d2", "m4_d3", "m4_d4", "m4_d5", "m4_d6"], "mensaje": "Esta decisión está copiada de otra historia. Escriban la decisión y la razón de cada historia con sus propias fechas."}, {"tipo": "distintos", "campos": ["m5_p1_porque", "m5_p2_porque", "m5_p3_porque"], "mensaje": "Esta razón está copiada de otro pedido. Cada pedido tiene su propia regla."}]}</script>
+<script>
+/* =====================================================================
+   Motor de miniwebs · plantilla común (i3 y POLI)
+   Pinta la actividad desde CONTENIDO (JSON) y MARCA (datos de entidad).
+   No editar por sesión: cada sesión solo cambia contenido.json.
+   ===================================================================== */
+"use strict";
+const C = JSON.parse(document.getElementById("contenido").textContent);
+const M = JSON.parse(document.getElementById("marca").textContent);
+const WEBHOOK_URL = M.webhook;
+const STORAGE_KEY = C.actividad_id + "_v1";
+
+/* ---------- utilidades ---------- */
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>"); }
+function md(txt){
+  if (!txt) return "";
+  const out = []; let list = null;
+  const close = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  String(txt).split(/\n/).forEach(raw => {
+    const l = raw.trim();
+    if (!l){ close(); return; }
+    let m;
+    if ((m = l.match(/^[-•]\s+(.*)/))){ if (list !== "ul"){ close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    if ((m = l.match(/^\d+[.)]\s+(.*)/))){ if (list !== "ol"){ close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    close(); out.push(`<p>${inl(l)}</p>`);
+  });
+  close(); return out.join("");
+}
+const $ = id => document.getElementById(id);
+function val(id){ const el = $(id); return el ? String(el.value || "").trim() : ""; }
+
+/* ---------- registro de campos ---------- */
+const FIELDS = []; const BLOCKS_BY_ITEM = {1:[],2:[],3:[],4:[],5:[]};
+function regField(f, tab, block){
+  f.tab = tab.id; f.item = block.item; f.tipo = f.tipo || "texto_largo";
+  if (f.min == null) f.min = f.tipo === "texto_largo" ? 120 : (f.tipo === "texto" ? 15 : 0);
+  FIELDS.push(f); return f;
+}
+C.pestanas.forEach(tab => (tab.bloques || []).forEach(b => {
+  if (b.tipo === "campos"){ b.campos.forEach(f => regField(f, tab, b)); BLOCKS_BY_ITEM[b.item].push(b); }
+  if (b.tipo === "comparativo"){
+    b._campos = [];
+    b.variables.forEach(v => b.opciones.forEach((o, i) => {
+      const f = regField({ id: `${v.id}__${i+1}`, tipo: "texto_largo", etiqueta: `${v.nombre} · ${o}`, ayuda: v.ayuda, min: v.min ?? 60, _comp: true }, tab, b);
+      b._campos.push(f);
+    }));
+    if (b.cierre){ b._campos.push(regField(b.cierre, tab, b)); }
+    BLOCKS_BY_ITEM[b.item].push(b);
+  }
+}));
+const FIELD_BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
+const TAB_HAS_FIELDS = id => FIELDS.some(f => f.tab === id);
+
+/* ---------- render de bloques ---------- */
+function tablaHTML(t){
+  return `<div class="tbl-wrap">${t.titulo ? `<p class="tbl-title">${inl(t.titulo)}</p>` : ""}<table class="tbl"><thead><tr>${t.columnas.map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="td-key"' : ""}>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const AYUDA_ENLACE = `<details class="howto"><summary>¿Cómo copio el enlace de mi trabajo?</summary><ol>
+<li><strong>Google Drive:</strong> abre Drive, toca los tres puntos (⋮) del archivo, elige «Compartir», cambia «Acceso general» a «Cualquier persona con el enlace», toca «Copiar vínculo» y pégalo aquí.</li>
+<li><strong>Canva:</strong> abre tu diseño, toca «Compartir», cambia el acceso a «Cualquier persona con el enlace», toca «Copiar enlace» y pégalo aquí.</li>
+<li><strong>YouTube:</strong> sube el video como «No listado», toca «Compartir», luego «Copiar enlace» y pégalo aquí.</li>
+<li>Antes de enviar, abre tu enlace en otra pestaña para comprobar que se ve.</li></ol></details>`;
+function fieldHTML(f){
+  let input;
+  if (f.tipo === "opcion"){
+    input = `<select id="${f.id}" data-save class="inp"><option value="">${esc(f.placeholder || "Elige una opción…")}</option>${f.opciones.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
+  } else if (f.tipo === "texto_largo"){
+    input = `<textarea id="${f.id}" data-save rows="${f.filas || 4}" class="inp" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+  } else if (f.tipo === "numero"){
+    input = `<input id="${f.id}" data-save type="number" inputmode="decimal" step="any" class="inp inp-num" />`;
+  } else if (f.tipo === "enlace"){
+    input = `<input id="${f.id}" data-save type="url" inputmode="url" class="inp" placeholder="https://…" />`;
+  } else {
+    input = `<input id="${f.id}" data-save type="text" class="inp" placeholder="${esc(f.placeholder || "")}" />`;
+  }
+  const help = f.ayuda ? `<p class="fhelp">✏️ ${inl(f.ayuda)}</p>` : "";
+  const start = f.empieza_asi ? `<p class="fstart">Puedes empezar así: <em>${inl(f.empieza_asi)}</em></p>` : "";
+  const cnt = f.min ? `<p class="fcount"><span id="cnt-${f.id}">0</span> de ${f.min} caracteres como mínimo</p>` : "";
+  const grp = f.grupo ? `<p class="badge">${esc(f.grupo)}</p>` : "";
+  return `${grp}<div class="field" data-field="${f.id}"><label for="${f.id}" class="flabel">${inl(f.etiqueta)}</label>${help}${start}${f.tipo === "enlace" ? AYUDA_ENLACE : ""}${input}${cnt}<p id="err-${f.id}" class="ferr hidden"></p></div>`;
+}
+function guiaHTML(g){
+  return `<div class="guide">
+    <div><h4>🎯 Qué vas a hacer</h4>${md(g.que_vas_a_hacer)}</div>
+    <div><h4>🧰 Qué necesitas</h4>${md(g.que_necesitas)}${g.tabla ? tablaHTML(g.tabla) : ""}</div>
+    <div><h4>👣 Paso a paso</h4><ol>${g.pasos.map(p => `<li>${inl(p)}</li>`).join("")}</ol></div>
+    <div class="g-ex"><h4>💡 Ejemplo</h4>${md(g.ejemplo)}</div>
+    <div><h4>✔️ Antes de seguir, revisa</h4><ul>${g.revisa.map(p => `<li>${inl(p)}</li>`).join("")}</ul></div>
+    <div class="g-help"><h4>🆘 Si te atascas</h4>${md(g.si_te_atascas)}</div>
+    ${C.panel_lateral ? `<button type="button" class="btn btn-info" onclick="openDrawer()">${esc(C.panel_lateral.boton)}</button>` : ""}
+  </div>`;
+}
+function rubricaHTML(){
+  return `<div class="card rub">
+    <h3>📋 Rúbrica de evaluación</h3>
+    <p class="aviso aviso-clave">Esta rúbrica es solo informativa: <strong>aquí no diligencias nada</strong>. Léela y tenla en cuenta mientras trabajas, para que tu entrega quede completa.</p>
+    ${C.rubrica.map((c, ci) => `<details class="rub-c"${ci === 0 ? " open" : ""}><summary>${inl(c.criterio)}</summary><p>${inl(c.descripcion)}</p>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nivel</th><th>Qué se ve en tu trabajo</th></tr></thead><tbody>${c.niveles.map((t, i) => `<tr><td class="td-key td-c">${5 - i}</td><td>${inl(t)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}
+  </div>`;
+}
+function bloqueHTML(b){
+  switch (b.tipo){
+    case "texto": return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${md(b.texto)}</div>`;
+    case "aviso": return `<div class="aviso aviso-${b.estilo || "info"}">${b.titulo ? `<h4>${inl(b.titulo)}</h4>` : ""}${md(b.texto)}</div>`;
+    case "tabla": return `<div class="card">${tablaHTML(b)}</div>`;
+    case "documentos": return `<div class="docs">${b.titulo ? `<h3 class="docs-title">${inl(b.titulo)}</h3>` : ""}${b.documentos.map(d => `<article class="doc"><p class="doc-tag">${esc(d.etiqueta || "")}</p><h3>${inl(d.titulo)}</h3>${md(d.texto)}${d.tabla ? tablaHTML(d.tabla) : ""}</article>`).join("")}</div>`;
+    case "guia": return guiaHTML(b);
+    case "rubrica": return rubricaHTML();
+    case "campos": {
+      const box = b.disposicion === "lienzo" ? "fields lienzo" : "fields";
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="${box}">${b.campos.map(fieldHTML).join("")}</div></div>`;
+    }
+    case "comparativo": {
+      const head = `<tr><th>Lo que comparas</th>${b.opciones.map(o => `<th>${inl(o)}</th>`).join("")}</tr>`;
+      const rows = b.variables.map(v => `<tr><td class="td-key"><strong>${inl(v.nombre)}</strong>${v.ayuda ? `<p class="fhelp">✏️ ${inl(v.ayuda)}</p>` : ""}</td>${b.opciones.map((o, i) => { const id = `${v.id}__${i+1}`; return `<td data-field="${id}"><label class="sr-only" for="${id}">${esc(v.nombre + " · " + o)}</label><textarea id="${id}" data-save rows="3" class="inp"></textarea><p class="fcount"><span id="cnt-${id}">0</span> de ${FIELD_BY_ID[id].min}</p><p id="err-${id}" class="ferr hidden"></p></td>`; }).join("")}</tr>`).join("");
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="tbl-wrap"><table class="tbl comp">${head}${rows}</table></div>${b.cierre ? `<div class="fields">${fieldHTML(b.cierre)}</div>` : ""}</div>`;
+    }
+    default: return "";
+  }
+}
+function tabHTML(tab, idx){
+  const hero = tab.encabezado ? `<div class="hero"><p class="hero-pre">${inl(tab.encabezado.antetitulo || "")}</p><h2>${inl(tab.encabezado.titulo)}</h2>${tab.encabezado.texto ? md(tab.encabezado.texto) : ""}</div>` : `<h2 class="tab-h2">${inl(tab.titulo)}</h2>`;
+  const next = C.pestanas[idx + 1];
+  const nav = `<div class="next"><button type="button" class="btn btn-primary" onclick="goTab('${next ? next.id : "enviar"}')">Siguiente: ${esc(next ? next.titulo : "Enviar")} ▶</button></div>`;
+  return `<section id="panel-${tab.id}" class="tab-panel hidden">${hero}<div id="lock-${tab.id}" class="aviso aviso-alerta hidden"></div><div class="tab-body">${(tab.bloques || []).map(bloqueHTML).join("")}</div>${nav}</section>`;
+}
+function enviarHTML(){
+  return `<section id="panel-enviar" class="tab-panel hidden">
+    <h2 class="tab-h2">✅ Revisa y envía</h2>
+    <div class="card"><h3>Lista de chequeo</h3><p>Toca cualquier punto pendiente para ir directo a ese campo.</p><div id="checklist" class="checklist"></div></div>
+    <div class="card"><h3>Envía tu trabajo</h3>
+      <ol><li>Revisa que la lista de chequeo esté toda en verde.</li><li>Pulsa «Enviar al docente» y espera el mensaje verde.</li><li>Después pulsa «Descargar PDF» y guárdalo como evidencia.</li></ol>
+      <div class="btns"><button id="btn-enviar" type="button" class="btn btn-ok" onclick="sendWork()">Enviar al docente ▶</button>
+      <button id="btn-pdf" type="button" class="btn btn-off" disabled onclick="openPreview()">🔒 Descargar PDF</button></div>
+      <div id="send-msg" class="msg hidden" role="status" aria-live="polite"></div>
+    </div></section>`;
+}
+
+/* ---------- armado de la página ---------- */
+function build(){
+  document.title = `${C.titulo} · ${M.nombre}`;
+  $("h-entidad").textContent = M.nombre;
+  $("h-sello").textContent = M.sello;
+  $("h-titulo").textContent = C.titulo;
+  $("h-sub").textContent = C.subtitulo || "";
+  $("input-materia").value = C.materia;
+  $("input-actividad-id").value = C.actividad_id;
+  if (C.modo === "individual"){
+    $("lbl-grupo").textContent = "Escribe tu nombre completo";
+    $("hlp-grupo").textContent = "Nombre y apellido, como aparece en la lista de clase.";
+    $("box-participantes").classList.add("hidden");
+  }
+  const tabs = [...C.pestanas, {id: "enviar", titulo: "Enviar", icono: "✅"}];
+  $("nav-tabs").innerHTML = tabs.map(t => `<button type="button" class="tab-btn" data-tab="${t.id}" id="tabbtn-${t.id}">${esc(t.icono || "")} ${esc(t.titulo)}<span class="tab-dot" id="dot-${t.id}"></span></button>`).join("");
+  $("main").innerHTML = C.pestanas.map(tabHTML).join("") + enviarHTML();
+  if (C.panel_lateral){
+    const src = C.pestanas.find(t => t.id === C.panel_lateral.pestana);
+    $("drawer-title").textContent = C.panel_lateral.titulo;
+    $("drawer-content").innerHTML = src ? (src.bloques || []).map(bloqueHTML).join("") : "";
+    $("fab").textContent = C.panel_lateral.boton;
+  }
+  const hid = document.createElement("div"); hid.className = "hidden";
+  hid.innerHTML = [1,2,3,4,5].map(i => `<textarea id="item-${i}" aria-hidden="true" tabindex="-1"></textarea>`).join("");
+  document.body.appendChild(hid);
+}
+
+/* ---------- navegación ---------- */
+let currentTab = C.pestanas[0].id;
+function goTab(name){
+  if (C.gamificado && isLocked(name)){ showLock(name); }
+  currentTab = name;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  const fab = $("fab"); if (fab) fab.classList.toggle("hidden", !(C.panel_lateral && TAB_HAS_FIELDS(name)));
+  if (name === "enviar") renderChecklist();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function openDrawer(){ $("drawer").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ $("drawer").classList.add("hidden"); document.body.style.overflow = ""; }
+function goField(id){
+  const f = FIELD_BY_ID[id]; goTab(f ? f.tab : "inicio");
+  setTimeout(() => { const el = $(id); if (el){ el.scrollIntoView({behavior: "smooth", block: "center"}); el.focus({preventScroll: true}); } }, 250);
+}
+
+/* ---------- niveles (reto gamificado) ---------- */
+const NIVELES = C.pestanas.filter(t => t.nivel).sort((a, b) => a.nivel - b.nivel);
+function tabComplete(id){ return FIELDS.filter(f => f.tab === id).every(f => !fieldError(f)); }
+function isLocked(id){
+  const t = C.pestanas.find(x => x.id === id); if (!t || !t.nivel) return false;
+  return NIVELES.filter(n => n.nivel < t.nivel).some(n => !tabComplete(n.id));
+}
+function showLock(id){
+  const box = $("lock-" + id), body = document.querySelector(`#panel-${id} .tab-body`);
+  const locked = isLocked(id);
+  if (box){ box.classList.toggle("hidden", !locked); box.innerHTML = locked ? "<h4>🔒 Nivel bloqueado</h4><p>Completa todos los campos del nivel anterior (sin avisos rojos) para desbloquear este nivel.</p>" : ""; }
+  if (body) body.classList.toggle("locked", locked);
+}
+function updateLevels(){
+  if (!C.gamificado) return;
+  NIVELES.forEach(n => {
+    showLock(n.id);
+    const b = $("tabbtn-" + n.id); if (!b) return;
+    b.classList.toggle("tab-locked", isLocked(n.id));
+    b.classList.toggle("tab-badge", tabComplete(n.id));
+  });
+}
+
+/* ---------- validación ---------- */
+function checkText(v, min, minWords){
+  if (!v) return "Este campo está vacío.";
+  if (v.length < min) return `Escribe un poco más: llevas ${v.length} de ${min} caracteres como mínimo.`;
+  if (/([a-záéíóúüñ])\1{3,}/i.test(v)) return "Hay una letra repetida muchas veces seguidas. Escribe palabras completas.";
+  const words = v.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [];
+  if (new Set(words).size < minWords) return `Explica con más palabras distintas: necesitas al menos ${minWords} palabras diferentes.`;
+  if (words.length >= 4){
+    const cnt = {}; words.forEach(w => cnt[w] = (cnt[w] || 0) + 1);
+    if (Math.max(...Object.values(cnt)) > words.length / 2) return "Una misma palabra se repite demasiado. Explícalo con tus palabras.";
+  }
+  return "";
+}
+function fieldError(f){
+  const v = val(f.id);
+  if (f.tipo === "opcion") return v ? "" : "Elige una opción de la lista.";
+  if (f.tipo === "numero"){
+    if (v === "") return "Escribe un número.";
+    const n = Number(v.replace(",", "."));
+    if (isNaN(n)) return "Escribe solo el número.";
+    if (f.rango && (n < f.rango[0] || n > f.rango[1])) return `Escribe un número entre ${f.rango[0]} y ${f.rango[1]}.`;
+    return "";
+  }
+  if (f.tipo === "enlace"){
+    if (!v) return "Pega aquí el enlace de tu trabajo.";
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(v)) return "El enlace debe empezar por https:// y no tener espacios. Cópialo de nuevo con el botón «Copiar enlace».";
+    return "";
+  }
+  return checkText(v, f.min, f.tipo === "texto_largo" ? 6 : 3);
+}
+function crossErrors(){
+  const errs = {};
+  (C.reglas_cruzadas || []).forEach(r => {
+    if (r.tipo === "distintos"){
+      const seen = {};
+      r.campos.forEach(id => { const v = val(id).toLowerCase().replace(/\s+/g, " "); if (!v) return; if (seen[v]) errs[id] = r.mensaje || "Este valor ya lo usaste en otro campo. Elige uno distinto."; seen[v] = true; });
+    }
+  });
+  return errs;
+}
+function setErr(id, msg){
+  const p = $("err-" + id), el = $(id);
+  if (!p || !el) return;
+  p.textContent = msg ? "⚠️ " + msg : ""; p.classList.toggle("hidden", !msg);
+  el.classList.toggle("is-invalid", !!msg);
+}
+function identErrors(){
+  const e = [];
+  const g = val("input-grupo");
+  if (C.modo === "individual"){
+    if (!(g.length >= 8 && g.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-grupo", "Tu nombre completo", "Escribe tu nombre y apellido."]);
+  } else {
+    if (g.length < 3) e.push(["input-grupo", "Nombre del grupo", "Escribe el nombre de tu grupo o pareja (mínimo 3 caracteres)."]);
+    const p = val("input-participantes");
+    if (!(p.length >= 8 && p.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-participantes", "Integrantes", "Escribe nombre y apellido de cada integrante."]);
+  }
+  return e;
+}
+function validateAll(showInline){
+  const cross = crossErrors(); const errors = [];
+  const ie = identErrors();
+  ["input-grupo", "input-participantes"].forEach(id => { const x = ie.find(e => e[0] === id); setErr(id, x && (showInline || val(id)) ? x[2] : ""); });
+  ie.forEach(([id, label, msg]) => errors.push({id, tab: "ident", label, msg}));
+  FIELDS.forEach(f => {
+    const e = fieldError(f) || cross[f.id] || "";
+    setErr(f.id, (showInline || val(f.id) !== "") ? e : "");
+    if (e) errors.push({id: f.id, tab: f.tab, label: f.etiqueta, msg: e});
+  });
+  return errors;
+}
+
+/* ---------- progreso y chequeo ---------- */
+function updateProgress(){
+  let ok = 0;
+  FIELDS.forEach(f => {
+    const v = val(f.id); const c = $("cnt-" + f.id); if (c){ c.textContent = v.length; c.parentElement.classList.toggle("fcount-ok", v.length >= f.min); }
+    if (!fieldError(f)) ok++;
+  });
+  const pct = FIELDS.length ? Math.round(ok * 100 / FIELDS.length) : 0;
+  $("progress-bar").style.width = pct + "%"; $("progress-txt").textContent = `Avance: ${pct}%`;
+  C.pestanas.forEach(t => { const d = $("dot-" + t.id); if (d && TAB_HAS_FIELDS(t.id)) d.classList.toggle("done", tabComplete(t.id)); });
+  updateLevels();
+  validateAll(false);
+}
+function renderChecklist(){
+  const errors = validateAll(true);
+  const box = $("checklist");
+  if (!errors.length){ box.innerHTML = `<p class="chk chk-ok">🎉 Todo está completo. Ya puedes enviar tu trabajo.</p>`; return; }
+  const tabName = id => id === "ident" ? "Datos del grupo" : (C.pestanas.find(t => t.id === id) || {}).titulo;
+  box.innerHTML = errors.map(e => `<button type="button" class="chk" onclick="${e.tab === "ident" ? `document.getElementById('${e.id}').focus();window.scrollTo({top:0,behavior:'smooth'})` : `goField('${e.id}')`}"><strong>${esc(tabName(e.tab))} · ${esc(e.label)}</strong><span>${esc(e.msg)}</span></button>`).join("");
+}
+
+/* ---------- ítems del payload ---------- */
+function blockFields(b){ return b.tipo === "comparativo" ? b._campos : b.campos; }
+function buildItems(){
+  [1,2,3,4,5].forEach(i => {
+    const lines = [];
+    BLOCKS_BY_ITEM[i].forEach(b => {
+      if (lines.length) lines.push("");
+      lines.push(String(b.seccion_pdf || b.titulo || ("Parte del criterio " + i)).toUpperCase());
+      blockFields(b).forEach(f => lines.push(`${f.etiqueta_corta || f.etiqueta}: ${val(f.id)}`));
+    });
+    $("item-" + i).value = lines.join("\n");
+  });
+}
+function getFormData(){
+  buildItems();
+  const individual = C.modo === "individual";
+  return {
+    materia: C.materia,
+    actividad_id: C.actividad_id,
+    grupo: individual ? "Individual" : val("input-grupo"),
+    participantes: individual ? val("input-grupo") : val("input-participantes"),
+    item1: $("item-1").value, item2: $("item-2").value, item3: $("item-3").value, item4: $("item-4").value, item5: $("item-5").value,
+    estado: "Entregado"
+  };
+}
+
+/* ---------- envío ---------- */
+function showMsg(kind, html){ const m = $("send-msg"); m.className = "msg msg-" + kind; m.innerHTML = html; }
+function setPdf(on){ const b = $("btn-pdf"); b.disabled = !on; b.textContent = on ? "Descargar PDF ▶" : "🔒 Descargar PDF"; b.className = "btn " + (on ? "btn-primary" : "btn-off"); }
+let sending = false;
+async function sendWork(){
+  if (sending) return;
+  const errors = validateAll(true); renderChecklist();
+  if (errors.length){ showMsg("err", `Aún faltan ${errors.length} campo(s). Mira la lista de chequeo de arriba: toca cada punto para ir a completarlo.`); return; }
+  sending = true; const btn = $("btn-enviar"); btn.disabled = true; btn.textContent = "Enviando…";
+  showMsg("wait", "Enviando tu trabajo… no cierres esta página.");
+  try {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
+    const res = await fetch(WEBHOOK_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(getFormData()), signal: ctrl.signal});
+    clearTimeout(timer);
+    const txt = await res.text(); let data = {}; try { data = JSON.parse(txt); } catch(e) {}
+    if (data.status === "success"){
+      state.sent = true; state.sentAt = new Date().toLocaleString("es-CO"); saveState(); setPdf(true);
+      showMsg("ok", "¡Listo! Tu trabajo llegó al docente. Ahora pulsa «Descargar PDF» y guárdalo como evidencia.");
+    } else { throw new Error(data.message || "Respuesta inesperada"); }
+  } catch(err){
+    showMsg("err", "No se pudo enviar tu trabajo. Revisa tu conexión a internet y vuelve a pulsar «Enviar al docente». Si sigue fallando, no cierres la página: pulsa «Descargar respaldo» y avísale a tu docente.");
+  } finally { sending = false; btn.disabled = false; btn.textContent = "Enviar al docente ▶"; }
+}
+
+/* ---------- PDF (vista previa imprimible) ---------- */
+function openPreview(){
+  if (!state.sent){ showMsg("err", "Primero envía tu trabajo con «Enviar al docente». El PDF se activa después de un envío exitoso."); return; }
+  const w = window.open("", "_blank");
+  if (!w){ showMsg("err", "Tu navegador bloqueó la ventana del PDF. Permite las ventanas emergentes para esta página y vuelve a pulsar «Descargar PDF»."); return; }
+  const d = getFormData();
+  const secs = [1,2,3,4,5].map(i => BLOCKS_BY_ITEM[i].map(b => `<h2>${esc(b.seccion_pdf || b.titulo || "Criterio " + i)}</h2>` + blockFields(b).map(f => `<div class="q"><p class="lbl">${esc(f.etiqueta)}</p><div class="ans">${esc(val(f.id)) || "—"}</div></div>`).join("")).join("")).join("");
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(C.actividad_id)} · ${esc(d.grupo)}</title><style>
+  @page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;margin:24px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+  @media (max-width:600px){body{margin:12px}}
+  h1{color:${M.pdf_color};font-size:22px;margin:0 0 4px}h2{color:${M.pdf_color};font-size:16px;margin:22px 0 8px;border-bottom:2px solid ${M.pdf_color};padding-bottom:4px}
+  .meta{border:1px solid #94a3b8;border-radius:8px;padding:10px;margin:12px 0;font-size:13px}
+  .q{margin:0 0 10px;page-break-inside:avoid;break-inside:avoid}.lbl{font-weight:bold;font-size:13px;margin:0 0 4px}
+  .ans{border:1px solid #94a3b8;border-radius:6px;padding:8px;font-size:13px;white-space:pre-wrap}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.bar button{background:${M.pdf_color};color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+  @media print{.no-print{display:none!important}body{margin:0}}</style></head><body>
+  <div class="bar no-print"><button onclick="window.print()">Imprimir o Guardar como PDF</button></div>
+  <p class="no-print" style="font-size:13px">Pulsa el botón y, en «Destino», elige «Guardar como PDF».</p>
+  <p style="font-weight:bold;color:${M.pdf_color};margin:0">${esc(M.nombre)}</p><h1>${esc(C.titulo)}</h1>
+  <div class="meta"><b>Materia:</b> ${esc(C.materia)}<br><b>Actividad:</b> ${esc(C.actividad_id)}<br><b>${C.modo === "individual" ? "Estudiante" : "Grupo"}:</b> ${esc(C.modo === "individual" ? d.participantes : d.grupo)}${C.modo === "individual" ? "" : `<br><b>Integrantes:</b> ${esc(d.participantes)}`}<br><b>Fecha y hora del envío:</b> ${esc(state.sentAt)}</div>
+  ${secs}</body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ---------- guardado local y respaldo ---------- */
+let state = {sent: false, sentAt: ""};
+function collect(){ const d = {}; document.querySelectorAll("[data-save]").forEach(el => d[el.id] = el.value); return d; }
+function saveState(){
+  const s = $("save-indicator");
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()}));
+    s.textContent = "Guardado automático ✓ " + new Date().toLocaleTimeString("es-CO", {hour: "2-digit", minute: "2-digit"});
+  } catch(e){ s.textContent = "⚠️ Este navegador no guarda solo: descarga el respaldo"; }
+}
+function applyData(obj){
+  const values = obj.values || {};
+  Object.entries(values).forEach(([id, v]) => { const el = $(id); if (el && el.hasAttribute("data-save")) el.value = v; });
+  state.sent = !!obj.sent; state.sentAt = obj.sentAt || ""; setPdf(state.sent);
+}
+function loadState(){ try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) applyData(JSON.parse(raw)); } catch(e) {} }
+function downloadBackup(){
+  const data = {actividad_id: C.actividad_id, values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  const g = (val("input-grupo") || "respaldo").replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ_-]+/g, "_");
+  a.href = URL.createObjectURL(blob); a.download = `${C.actividad_id}_${g}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function handleFileUpload(ev){
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj.actividad_id && obj.actividad_id !== C.actividad_id){ alert("Este respaldo es de otra actividad (" + obj.actividad_id + "). No se cargó."); return; }
+      applyData({values: obj.values || {}, sent: false, sentAt: ""}); saveState(); updateProgress();
+      alert("¡Listo! Se cargó tu respaldo. Cuando termines, vuelve a pulsar «Enviar al docente» para activar el PDF.");
+    } catch(e){ alert("No se pudo leer el archivo. Elige el respaldo .json que descargaste de esta actividad."); }
+    ev.target.value = "";
+  };
+  r.readAsText(file);
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  build(); loadState();
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  let t;
+  document.addEventListener("input", e => {
+    if (!e.target.hasAttribute || !e.target.hasAttribute("data-save")) return;
+    if (state.sent){ state.sent = false; setPdf(false); showMsg("err", "Cambiaste respuestas después de enviar. Vuelve a pulsar «Enviar al docente» para que tu docente reciba la versión nueva y se active el PDF."); }
+    clearTimeout(t); t = setTimeout(() => { saveState(); updateProgress(); }, 400);
+  });
+  document.addEventListener("change", e => { if (e.target.hasAttribute && e.target.hasAttribute("data-save")){ saveState(); updateProgress(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  goTab(C.pestanas[0].id); updateProgress();
+});
+
+</script>
+</body>
+</html>
