@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La IA llega a Talento Humano · Instituto i3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* Estructura común: usa solo variables. La marca va en marca_*.css */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .6rem}
+ul,ol{margin:.2rem 0 .7rem;padding-left:1.4rem}li{margin-bottom:.3rem}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+
+/* encabezado */
+.mw-header{background:var(--head-bg);color:var(--head-ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mw-header>.wrap{padding-top:1rem;padding-bottom:.6rem}
+.h-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:center}
+.h-brand{display:flex;gap:.8rem;align-items:center}
+.h-sello{flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.2rem;background:var(--sello-bg);color:var(--sello-ink);border-radius:var(--radius-sm);border:var(--sticker-border)}
+.h-entidad{margin:0;font-size:.85rem;font-weight:700;color:var(--head-accent)}
+.mw-header h1{font-size:1.6rem;margin:0;color:var(--head-ink)}
+.h-sub{margin:0;font-size:.95rem;opacity:.9}
+.h-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.h-ident{display:grid;gap:.8rem;margin-top:.9rem}
+@media(min-width:640px){.h-ident{grid-template-columns:1fr 1fr}}
+.h-label{display:block;font-weight:800}
+.h-label-sm{display:block;font-weight:700;font-size:.85rem;opacity:.85}
+.h-help{font-size:.85rem;margin:0 0 .3rem;opacity:.9}
+.h-ro{margin-top:.6rem}
+.h-progress{font-size:.8rem;font-weight:700;margin:.3rem 0 0}
+.progress{margin-top:.8rem;height:.7rem;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--c-ok);transition:width .4s}
+
+/* pestañas */
+.mw-nav{background:var(--nav-bg);border-top:var(--nav-border)}
+.nav-row{display:flex;gap:.4rem;overflow-x:auto;padding-top:.5rem;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.tab-btn{flex-shrink:0;position:relative;font:inherit;font-weight:800;font-size:.9rem;padding:.55rem .9rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--nav-ink);cursor:pointer;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.12)}
+.tab-btn.active{background:var(--tab-active-bg);color:var(--tab-active-ink)}
+.tab-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-left:.35rem;vertical-align:middle;background:transparent}
+.tab-dot.done{background:var(--c-ok);box-shadow:0 0 0 2px #fff}
+.tab-locked{opacity:.6}.tab-locked::after{content:" 🔒"}
+.tab-badge::before{content:"🏅 "}
+
+/* contenido */
+.mw-main{padding-top:1.5rem;padding-bottom:7rem}
+.tab-panel>*+*{margin-top:1.2rem}
+.tab-body>*+*{margin-top:1.2rem}
+.tab-body.locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+.tab-h2{font-size:1.5rem;color:var(--title)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);border:var(--sticker-border);box-shadow:var(--shadow);padding:1.2rem}
+.hero h2{font-size:1.5rem;color:var(--hero-ink);margin:0}
+.hero-pre{color:var(--hero-accent);font-weight:800;margin:0 0 .2rem}
+.card{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.card h3{color:var(--title);font-size:1.2rem}
+.docs{display:grid;gap:1rem}
+@media(min-width:768px){.docs{grid-template-columns:1fr 1fr}.docs-title{grid-column:1/-1}}
+.docs-title{color:var(--title)}
+.doc{background:var(--doc-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.1rem}
+.doc h3{color:var(--title);font-size:1.1rem}
+.doc-tag{display:inline-block;font-weight:900;font-size:.8rem;background:var(--c-info);color:#fff;border-radius:999px;padding:.1rem .7rem;margin-bottom:.4rem}
+.doc-tag:empty{display:none}
+
+/* guía de la regla 7 */
+.guide{background:var(--card-bg);border-radius:var(--radius);border:var(--card-border);box-shadow:var(--shadow);padding:1.2rem}
+.guide>div+div,.guide>button{margin-top:1rem}
+.guide h4{color:var(--title);font-size:1.05rem}
+.g-ex,.g-help{border-radius:var(--radius-sm);padding:1rem}
+.g-ex{background:var(--ex-bg);color:var(--ex-ink)}.g-ex h4{color:var(--ex-ink)}
+.g-help{background:var(--help-bg);color:var(--help-ink)}.g-help h4{color:var(--help-ink)}
+
+/* avisos */
+.aviso{border-radius:var(--radius-sm);padding:1rem;font-weight:600}
+.aviso h4{margin-bottom:.3rem}
+.aviso-info{background:var(--info-soft);color:var(--ink);border-left:6px solid var(--c-info)}
+.aviso-alerta{background:var(--warn-soft);color:var(--ink);border-left:6px solid var(--c-warn)}
+.aviso-ok{background:var(--ok-soft);color:var(--ink);border-left:6px solid var(--c-ok)}
+.aviso-clave{background:var(--key-soft);color:var(--ink);border-left:6px solid var(--c-accent)}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;margin:.5rem 0}
+.tbl-title{font-weight:800;margin-bottom:.3rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:28rem}
+.tbl th{background:var(--th-bg);color:var(--th-ink);text-align:left;padding:.5rem}
+.tbl td{padding:.5rem;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--zebra)}
+.td-key{font-weight:700}.td-c{text-align:center}
+.tbl.comp td{min-width:12rem}
+
+/* campos */
+.fields>*+*{margin-top:1.1rem}
+.fields.lienzo{display:grid;gap:1rem}
+.fields.lienzo>*+*{margin-top:0}
+@media(min-width:768px){.fields.lienzo{grid-template-columns:1fr 1fr}}
+.fields.lienzo .field{background:var(--zebra);border-radius:var(--radius-sm);padding:.8rem;border:2px dashed var(--line)}
+.flabel{display:block;font-weight:800;color:var(--title);margin-bottom:.3rem}
+.fhelp{font-size:.9rem;background:var(--help-soft);border-radius:.5rem;padding:.35rem .6rem;margin:0 0 .4rem}
+.fstart{font-size:.9rem;margin:0 0 .4rem;color:var(--muted)}
+.fcount{font-size:.75rem;color:var(--muted);margin:.25rem 0 0}
+.fcount-ok{color:#15803d;font-weight:700}.fcount-ok::after{content:" ✓"}
+.inp{width:100%;font:inherit;color:#111;background:#fff;border:2px solid var(--inp-border);border-radius:var(--radius-sm);padding:.55rem .7rem}
+.inp:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--title)}
+textarea.inp{resize:vertical;min-height:5.5rem}
+.inp-num{max-width:12rem}
+.inp-ro{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.35);cursor:not-allowed}
+.inp.is-invalid{border-color:var(--c-err)}
+.ferr{color:var(--c-err);font-weight:700;font-size:.85rem;margin:.3rem 0 0}
+.ferr-light{background:#fff;border-radius:.4rem;padding:0 .4rem}
+.badge{display:inline-block;font-weight:800;background:var(--c-info);color:#fff;border-radius:var(--radius-sm);padding:.2rem .8rem;margin:0}
+.howto{font-size:.9rem;margin:0 0 .5rem;background:var(--info-soft);border-radius:.5rem;padding:.4rem .7rem}
+.howto summary{cursor:pointer;font-weight:800}
+
+/* rúbrica */
+.rub-c{border-top:1px solid var(--line);padding:.6rem 0}
+.rub-c summary{cursor:pointer;font-weight:800;color:var(--title)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;border:var(--btn-border);border-radius:var(--radius-sm);padding:.7rem 1.2rem;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .1s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.4rem .8rem;font-size:.85rem}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-ok{background:var(--c-ok);color:var(--ok-ink)}
+.btn-info{background:var(--c-info);color:#fff}
+.btn-accent{background:var(--c-accent);color:#fff}
+.btn-off{background:#9ca3af;color:#fff;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.next{text-align:right}
+.pill{display:inline-block;font-weight:700;font-size:.8rem;border-radius:var(--radius-sm);padding:.3rem .7rem}
+.pill-ok{background:var(--c-ok);color:var(--ok-ink)}
+
+/* chequeo y mensajes */
+.checklist{display:grid;gap:.5rem}
+.chk{display:block;width:100%;text-align:left;font:inherit;background:var(--warn-soft);border:0;border-left:6px solid var(--c-warn);border-radius:.5rem;padding:.6rem .8rem;cursor:pointer}
+.chk span{display:block;font-size:.85rem}
+.chk-ok{background:var(--ok-soft);border-left-color:var(--c-ok);cursor:default;font-weight:800}
+.msg{margin-top:1rem;border-radius:var(--radius-sm);padding:1rem;font-weight:700}
+.msg-ok{background:var(--c-ok);color:var(--ok-ink)}
+.msg-wait{background:var(--c-info);color:#fff}
+.msg-err{background:var(--c-err);color:#fff}
+
+/* panel lateral */
+.fab{position:fixed;left:1rem;bottom:1rem;z-index:30;font:inherit;font-weight:800;background:var(--c-info);color:#fff;border:var(--btn-border);border-radius:var(--radius-sm);padding:.8rem 1rem;box-shadow:var(--shadow);cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(44rem,100%);background:var(--bg);overflow-y:auto;box-shadow:-8px 0 24px rgba(0,0,0,.3)}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--head-bg);color:var(--head-ink)}
+.drawer-head h2{margin:0;font-size:1.2rem;color:var(--head-ink)}
+.drawer-content{padding:1rem;display:grid;gap:1rem}
+
+/* Marca Instituto i3 · Sticker 3D (paleta de las miniwebs publicadas) */
+:root{
+  --font-body:'Nunito',Arial,sans-serif;--font-head:'Nunito',Arial,sans-serif;
+  --ink:#1f1235;--muted:#5b4a6e;--title:#581c87;--bg:#f3e8ff;
+  --head-bg:#581c87;--head-ink:#fff;--head-accent:#fde047;
+  --sello-bg:#facc15;--sello-ink:#581c87;
+  --nav-bg:#6b21a8;--nav-ink:#fff;--nav-border:4px solid #facc15;
+  --tab-active-bg:#facc15;--tab-active-ink:#581c87;
+  --hero-bg:#6b21a8;--hero-ink:#fff;--hero-accent:#fde047;
+  --card-bg:#fff;--doc-bg:#fff;--card-border:4px solid #fff;
+  --sticker-border:4px solid #fff;--btn-border:3px solid #fff;
+  --shadow:0 10px 0 rgba(88,28,135,.18),0 14px 28px rgba(88,28,135,.18);
+  --radius:1.5rem;--radius-sm:.9rem;
+  --c-primary:#7e22ce;--c-ok:#a3e635;--ok-ink:#3b0764;--c-info:#06b6d4;--c-accent:#ec4899;--c-warn:#f97316;--c-err:#dc2626;
+  --ex-bg:#ec4899;--ex-ink:#fff;--help-bg:#f97316;--help-ink:#fff;
+  --info-soft:#ecfeff;--warn-soft:#fff7ed;--ok-soft:#f7fee7;--key-soft:#fdf2f8;--help-soft:#faf5ff;
+  --th-bg:#6b21a8;--th-ink:#fff;--zebra:#faf5ff;--line:#e9d5ff;--inp-border:#d8b4fe;--focus:#facc15;
+}
+.h-sello{transform:rotate(-6deg)}
+.hero,.card,.guide,.doc{position:relative}
+.tab-btn.active{box-shadow:0 4px 0 rgba(0,0,0,.2)}
+
+</style>
+</head>
+<body>
+<header class="mw-header">
+  <div class="wrap">
+    <div class="h-top">
+      <div class="h-brand">
+        <div class="h-sello" id="h-sello"></div>
+        <div>
+          <p class="h-entidad" id="h-entidad"></p>
+          <h1 id="h-titulo"></h1>
+          <p class="h-sub" id="h-sub"></p>
+        </div>
+      </div>
+      <div class="h-tools">
+        <span id="save-indicator" class="pill pill-ok">Guardado automático ✓</span>
+        <button type="button" class="btn btn-sm btn-info" onclick="downloadBackup()">Descargar respaldo</button>
+        <label class="btn btn-sm btn-accent">Cargar respaldo
+          <input type="file" id="file-backup" accept="application/json,.json" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="h-ident">
+      <div>
+        <label for="input-grupo" id="lbl-grupo" class="h-label">¿Cómo se llama tu grupo o pareja?</label>
+        <p class="h-help" id="hlp-grupo">Escribe un nombre corto, por ejemplo: Pareja 3 o Equipo Norte.</p>
+        <input id="input-grupo" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-grupo" class="ferr ferr-light hidden"></p>
+      </div>
+      <div id="box-participantes">
+        <label for="input-participantes" class="h-label">¿Quiénes trabajan en esta entrega? Escribe nombre y apellido de cada persona, separados por coma</label>
+        <p class="h-help">Ejemplo: Laura Gómez, Andrés Ruiz.</p>
+        <input id="input-participantes" data-save type="text" class="inp" autocomplete="off" />
+        <p id="err-input-participantes" class="ferr ferr-light hidden"></p>
+      </div>
+    </div>
+    <div class="h-ident h-ro">
+      <div><label for="input-materia" class="h-label-sm">Materia</label><input id="input-materia" type="text" readonly class="inp inp-ro" /></div>
+      <div><label for="input-actividad-id" class="h-label-sm">Actividad</label><input id="input-actividad-id" type="text" readonly class="inp inp-ro" /></div>
+    </div>
+    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="progress-txt" class="h-progress">Avance: 0%</p>
+  </div>
+  <nav class="mw-nav"><div class="wrap nav-row" id="nav-tabs"></div></nav>
+</header>
+
+<main id="main" class="wrap mw-main"></main>
+
+<button type="button" id="fab" class="fab hidden" onclick="openDrawer()"></button>
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-bg" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2 id="drawer-title"></h2><button type="button" class="btn btn-sm btn-primary" onclick="closeDrawer()">Cerrar ✕</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </div>
+</div>
+
+<script type="application/json" id="marca">{"nombre": "Instituto i3", "sello": "i3", "pdf_color": "#6b21a8", "webhook": "https://script.google.com/macros/s/AKfycbykP5mOpfvgjO-R3aMf2t8tzAg-nc5Tc2cpVmtpRh33C-ZwYUW9G9-CWr-bq7zVEv5s/exec"}</script>
+<script type="application/json" id="contenido">{"actividad_id": "i3Herramientas2_ACT04", "materia": "HERRAMIENTAS INFORMÁTICAS", "titulo": "La IA llega a Talento Humano", "subtitulo": "Sesión 4 · Nuevas tendencias tecnológicas e inteligencia artificial en Talento Humano", "formato": "Reto gamificado", "modo": "grupo", "gamificado": true, "panel_lateral": {"titulo": "Documentos del caso", "boton": "📂 Ver el caso", "pestana": "caso"}, "pestanas": [{"id": "inicio", "titulo": "Inicio", "icono": "🏁", "encabezado": {"antetitulo": "Bienvenida · 10 minutos", "titulo": "La IA llega a Talento Humano", "texto": "Hernán, el gerente de Comercializadora Andina, quiere comprar una IA para filtrar hojas de vida y un chatbot para los empleados. Tu grupo es el equipo auxiliar de Talento Humano y debe ayudar a Marcela a decidir **con criterio**."}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "Antes de empezar: lee esto con calma", "texto": "Hoy trabajas en **grupo de 4 personas** y hacen **una sola entrega por grupo**. Es un **juego de decisiones de 5 niveles**: cada nivel se abre cuando terminas el anterior y, al completarlo, ganas una insignia 🏅. Tus decisiones cambian lo que pasa en el siguiente nivel."}, {"tipo": "texto", "texto": "1. Reúnete con tu grupo en la sala virtual.\n2. Repartan los 4 roles: **Coordinador/a, Lector/a de datos, Digitador/a y Revisor/a**. Escriban en un papel quién tiene cuál.\n3. El **Coordinador/a** lee en voz alta esta pestaña.\n4. Abran la pestaña **El caso** y léanla completa, una vez, entre todos.\n5. Abran **Mis apuntes** y miren cómo está ordenada la teoría (tiene 7 secciones). No la lean toda ahora: la usarán cuando una pregunta se las pida.\n6. Empiecen por el **Nivel 1** y sigan en orden hasta el Nivel 5.\n7. Al final abran la pestaña **Enviar**, revisen y envíen.", "titulo": "Paso a paso para empezar"}, {"tipo": "texto", "texto": "1. El reto tiene **5 niveles** y cada uno tiene su nombre y su **insignia 🏅**. Ganas la insignia cuando completas todos los campos del nivel sin avisos rojos.\n2. Los niveles se **desbloquean en orden**: no puedes saltarte ninguno.\n3. En cada nivel hay una **decisión**: tu grupo elige un camino entre tres. No hay un camino mágico, pero cada uno tiene consecuencias.\n4. El siguiente nivel empieza con **lo que pasó por tu decisión**. Lee solo el párrafo de tu camino.\n5. Para justificar tu camino debes usar **la teoría de Mis apuntes**: ahí están tus herramientas.\n6. Cuando te atasques, abre el cuadro «Si te atascas» de cada nivel: es tu **comodín**.\n7. Al final llegas al **jefe final** y a uno de tres finales posibles.", "titulo": "Reglas del juego"}, {"tipo": "tabla", "titulo": "Mapa del juego", "columnas": ["Nivel", "Nombre", "Insignia", "Decisión que tomas"], "filas": [["1", "Descifra el idioma de la IA", "Traductor/a de IA", "¿Por dónde empezar con Hernán?"], ["2", "Antes de firmar", "Detective de ofertas", "¿Se firma con el proveedor?"], ["3", "Modo operación", "Guardián/a del filtro", "¿Qué se hace con el filtro de hojas de vida?"], ["4", "Bóveda de datos", "Escudo de datos", "¿Qué se hace con el mensaje de Camilo?"], ["5", "Jefe final: el futuro de Andina", "Guía del cambio", "¿Con qué ritmo se lleva la IA a Andina?"]]}, {"tipo": "texto", "texto": "- **Coordinador/a:** lleva el tiempo y se asegura de que todos opinen antes de escribir.\n- **Lector/a de datos:** busca en el caso y en Mis apuntes el dato que pide cada pregunta y lo lee en voz alta.\n- **Digitador/a:** escribe las respuestas en la miniweb.\n- **Revisor/a:** antes de pasar de nivel lee la lista «Antes de seguir, revisa» y confirma que se cumplió.\n\nCambien de rol en cada nivel si quieren: lo importante es que los 4 participen.", "titulo": "Qué hace cada rol"}, {"tipo": "tabla", "titulo": "Tiempo sugerido (la sesión dura 4 horas)", "columnas": ["Parte", "Minutos"], "filas": [["Inicio, El caso y Mis apuntes", "15"], ["Nivel 1 · Hablar el mismo idioma", "35"], ["Nivel 2 · Evaluar antes de comprar", "40"], ["Nivel 3 · La IA en el día a día", "55"], ["Nivel 4 · Cuidar los datos", "40"], ["Nivel 5 · Pensar a futuro", "40"], ["Enviar", "15"]]}, {"tipo": "aviso", "estilo": "info", "titulo": "Esta miniweb tiene 35 campos para responder", "texto": "Son **35 campos para responder** repartidos en los 5 niveles. Tu trabajo se guarda solo en este navegador: si se cierra la página, al volver encuentras lo que escribiste. Aun así, **no cambien de computador** a mitad de la actividad."}, {"tipo": "aviso", "estilo": "alerta", "titulo": "No uses ninguna IA externa ni pegues datos reales", "texto": "En esta actividad **no abres ninguna herramienta de IA** (ni chats gratuitos ni asistentes). Todo se resuelve con el caso y con Mis apuntes. Los nombres, cédulas y datos del caso son inventados: nunca escribas aquí datos reales de personas."}, {"tipo": "aviso", "estilo": "clave", "titulo": "Sobre la rúbrica de abajo", "texto": "La rúbrica que ves abajo es **solo informativa**: aquí **no diligencias nada**. Léela para saber qué se espera de ti y tenerla en cuenta para lograr una entrega completa."}, {"tipo": "rubrica"}]}, {"id": "caso", "titulo": "El caso", "icono": "📂", "encabezado": {"antetitulo": "Lectura · Jueves 11 de febrero de 2027", "titulo": "Hernán quiere comprar una IA", "texto": "Han pasado diez días desde que organizaron el archivo (la sesión anterior). En esa sesión definieron qué datos de la gente son sensibles; en ACT02 ya vieron que 9 conductores se retiraron y que nadie había cruzado los datos. Hoy el gerente trae una idea nueva."}, "bloques": [{"tipo": "documentos", "titulo": "Documentos del caso", "documentos": [{"etiqueta": "A", "titulo": "Nota de Hernán Quintero, gerente", "texto": "«Marcela: este año se nos fueron **9 de los 22 conductores** y cada vez que hay una vacante nos llegan decenas de hojas de vida al correo y por WhatsApp. No tenemos tiempo de leerlas todas. Quiero comprar **ya** una IA que las filtre y un **chatbot** para que los empleados dejen de preguntarte todo. Un proveedor me mandó una oferta (documento B). Necesito que el equipo auxiliar me diga si firmamos esta semana.»"}, {"etiqueta": "B", "titulo": "Oferta del proveedor «SelectoBot S.A.S.» (empresa inventada)", "texto": "**Producto 1 · Filtro de hojas de vida para conductores:** lee cada hoja de vida y le pone un puntaje de 0 a 100. Pasa a entrevista quien saque **60 o más**.\n**Producto 2 · Chatbot «Andi»:** contesta a los empleados por WhatsApp las preguntas frecuentes.\n**Condiciones del proveedor:** (1) las hojas de vida y los mensajes se guardan en los servidores del proveedor y se usan «para mejorar el servicio»; (2) el proveedor **no entrega** una explicación de cómo calcula el puntaje; (3) se instala en 2 semanas; (4) la capacitación al personal **no está incluida**."}, {"etiqueta": "C", "titulo": "Prueba del filtro con 8 hojas de vida inventadas", "texto": "El proveedor mandó esta prueba. Todos los candidatos tienen **licencia vigente** y cumplen el requisito de **mínimo 2 años de experiencia como conductor**. Pasa quien saque 60 o más.", "tabla": {"columnas": ["Candidato", "Edad", "Sexo", "Años de experiencia", "Puntaje IA", "Resultado"], "filas": [["Jhon Fredy Salazar", "29", "Hombre", "5", "88", "Pasa"], ["Diana Marcela Pineda", "34", "Mujer", "8", "54", "No pasa"], ["Wilmer Ortega", "31", "Hombre", "4", "85", "Pasa"], ["Néstor Aníbal Cruz", "52", "Hombre", "20", "49", "No pasa"], ["Andrés Felipe Mora", "27", "Hombre", "3", "82", "Pasa"], ["Luz Dary Bermúdez", "38", "Mujer", "10", "51", "No pasa"], ["Óscar Iván Trujillo", "33", "Hombre", "6", "90", "Pasa"], ["Gildardo Rincón", "49", "Hombre", "15", "47", "No pasa"]]}}, {"etiqueta": "D", "titulo": "Lo que dicen los documentos oficiales de Andina", "texto": "Estas son las respuestas **verificadas** de la empresa para el chatbot.", "tabla": {"columnas": ["Tema", "Lo que dice el documento oficial"], "filas": [["Desprendible de nómina", "Camilo Pardo lo envía al correo de cada trabajador después de cada pago."], ["Certificado laboral", "Se pide por escrito a Talento Humano y se entrega en 3 días hábiles."], ["Vacaciones", "Se piden por escrito a Talento Humano con 8 días de anticipación."]]}}, {"etiqueta": "E", "titulo": "Tres respuestas que dio «Andi» en la prueba", "texto": "Tres empleados le escribieron al chatbot durante la prueba. Esto fue lo que contestó:", "tabla": {"columnas": ["Pregunta del empleado", "Respuesta de Andi"], "filas": [["1. ¿Cómo recibo mi desprendible de nómina?", "«Camilo te lo envía a tu correo después de cada pago. Si no te llega, pídelo en Talento Humano.»"], ["2. ¿Cómo pido un certificado laboral?", "«Escríbele a Talento Humano. Te lo entregan en 3 días hábiles.»"], ["3. ¿Con cuánto tiempo pido mis vacaciones?", "«Debes pedirlas con 30 días de anticipación, según el artículo 412 de la Ley 2466 de 2025.»"]]}}, {"etiqueta": "F", "titulo": "Mensaje de Camilo Pardo a Marcela", "texto": "«Marcela, el viernes tengo que armar el informe de incapacidades del mes y voy a pegar esto en una **IA gratuita** que uso en mi casa para que me lo redacte bonito:\n\n*Hugo Armando Vélez, cédula 79.555.123, conductor: 12 días de incapacidad por diabetes descompensada. Sandra Milena Quiroga, cédula 52.444.987, auxiliar de bodega: 8 días de incapacidad por depresión. Evelio Cárdenas, cédula 19.222.333, vendedor: 5 días de incapacidad por cirugía de rodilla.*\n\n¿Te parece?» (Los nombres y las cédulas son inventados.)"}, {"etiqueta": "G", "titulo": "Datos de Andina que ya conoces", "texto": "- Andina tiene **110 trabajadores**: vendedores, conductores, auxiliares de bodega y personal administrativo. No tiene ERP ni sistema de gestión documental.\n- Había **22 conductores** en enero de 2026 y se retiraron **9** en el año.\n- Un conductor hace en promedio **38 horas extras al mes**; un vendedor, **9**.\n- Hubo **17 incapacidades** de conductores en el año.\n- Esos datos **nunca se han cruzado** entre sí.\n- Las hojas de vida llegan al correo de Marcela y por WhatsApp.\n- El Maestro de personal tiene **3 copias distintas** (computador de Marcela, computador de Camilo y un correo).\n- Marcela Rojas es la jefa de Talento Humano; Camilo Pardo, el analista de nómina; Hernán Quintero, el gerente."}]}]}, {"id": "apuntes", "titulo": "Mis apuntes", "icono": "📖", "encabezado": {"antetitulo": "Teoría completa · Consúltala cuando quieras", "titulo": "Mis apuntes: las 7 secciones de la guía"}, "bloques": [{"tipo": "aviso", "estilo": "info", "titulo": "Cómo usar esta pestaña", "texto": "Aquí está **toda la teoría de la sesión**, completa y en el mismo orden de las 7 secciones. No tienes que aprendértela de memoria: ábrela cuando una pregunta de los niveles te pida un concepto, un paso, un documento o una norma. Aquí no diligencias nada. Tus respuestas se escriben en los niveles."}, {"tipo": "texto", "texto": "**Tema de la sesión.** En los últimos años, la forma de gestionar a las personas dentro de las organizaciones cambió de raíz. Hoy no solo hablamos de archivar carpetas o liquidar nóminas en hojas de cálculo; hablamos de integrar **nuevas tendencias tecnológicas** y sistemas de **Inteligencia Artificial (IA)** —entendida como una rama de la informática capaz de crear sistemas que realizan tareas que normalmente requieren inteligencia humana, como analizar información, reconocer voz, aprender patrones o apoyar decisiones— en los procesos diarios del área de **Talento Humano** (Dialnet, 2025; ONTIC / MinTIC, 2024).\n\nLa tecnología llegó para quedarse en la oficina.\n\nPero la verdadera diferencia no la hace el programa que compres, sino el criterio humano con el que lo uses (Dialnet, 2025; Colombia Compra Eficiente, 2026).\n\n**Objetivo.** Comprender cómo funcionan las nuevas tendencias tecnológicas y la Inteligencia Artificial en el área de Talento Humano en Colombia —desde el reclutamiento y la gestión del desempeño hasta el bienestar laboral—, reconociendo sus oportunidades, sus riesgos éticos, las normas colombianas que protegen a los trabajadores y los pasos técnicos para usarlas de manera responsable, segura y humana (CONPES 4144 de 2025; Circular Externa 002 de 2024 de la SIC; Ley 2466 de 2025; Mercer Colombia, 2025; Dialnet, 2025).", "titulo": "1. Tema, objetivo y para qué te sirve en tu trabajo"}, {"tipo": "texto", "texto": "Cuando llegas a apoyar un área de Talento Humano en Colombia, es normal sentir presión por sacar las tareas rápido: tienes decenas de hojas de vida por revisar, certificados por responder o dudas de empleados por atender. En esa urgencia del día a día, es muy comprensible que recurras a herramientas rápidas de IA o automatización para ahorrar tiempo. Ese atajo pragmático es válido como punto de partida porque libera carga operativa (ONTIC / MinTIC, 2024; Dialnet, 2025). Sin embargo, para crecer profesionalmente, ese impulso inicial debe evolucionar en tres dimensiones de profundidad:\n\n1. **En el corto plazo (atacar el síntoma operativo):** te permite agilizar tareas repetitivas como filtrar hojas de vida, responder preguntas frecuentes mediante asistentes virtuales (*chatbots*) y reducir la sobrecarga administrativa sin perder el control humano (Mercer Colombia, 2025; Dialnet, 2025).\n2. **En el mediano plazo (control temporal y cumplimiento legal):** te da las bases para usar herramientas tecnológicas sin exponer datos privados ni discriminar candidatos, cumpliendo con las reglas colombianas sobre protección de datos personales en sistemas de IA y supervisión humana (Circular Externa 002 de 2024 de la SIC; Ley 2466 de 2025, Art. 30).\n3. **En el largo plazo (intervención sistémica y estratégica):** te prepara para acompañar la transformación cultural de la empresa, impulsar la **reconversión laboral** —es decir, ayudar a que las personas desarrollen nuevas habilidades para adaptarse a los cambios tecnológicos— y aportar en procesos de analítica de talento y bienestar organizacional (CONPES 4144 de 2025; Asocapitales, 2026; Deloitte Latam, 2025).\n\n¿De qué sirve tener la herramienta más moderna en Talento Humano si termina tomando decisiones injustas o alejando a las personas de la empresa?", "titulo": "¿Para qué te sirve esto en tu trabajo?"}, {"tipo": "texto", "texto": "Antes de operar cualquier software o plataforma con IA, necesitamos hablar el mismo idioma. A continuación encontrarás los conceptos esenciales explicados en palabras sencillas, junto con un ejemplo práctico de oficina y su fuente.", "titulo": "2. Conceptos clave"}, {"tipo": "tabla", "titulo": null, "columnas": ["Concepto", "Definición en palabras sencillas", "Ejemplo en el trabajo", "Fuente"], "filas": [["Inteligencia Artificial (IA)", "Es una rama de la informática que crea sistemas capaces de realizar tareas que antes solo hacían las personas (como leer texto, reconocer voz, aprender de datos y apoyar decisiones) usando algoritmos y modelos matemáticos.", "Un sistema que lee 200 hojas de vida en minutos y sugiere cuáles cumplen con los requisitos del cargo de auxiliar contable.", "Collins et al. (2021, citados en Dialnet, 2025)"], ["Algoritmo", "Es una secuencia ordenada de pasos o instrucciones lógicas que sigue un computador para analizar datos y llegar a un resultado o decisión.", "La regla programada en un software de selección que ordena a los candidatos según sus años de experiencia y estudios.", "Dialnet (2025); Colombia Compra Eficiente (2026)"], ["Aprendizaje Automático (Machine Learning)", "Es una técnica de la IA mediante la cual un sistema aprende patrones a partir de muchos datos históricos sin que alguien tenga que programarle cada regla manualmente.", "Un sistema de Talento Humano que analiza datos de años anteriores para detectar qué factores influyen en que los trabajadores renuncien temprano.", "ONTIC / MinTIC (2024); Canossa-Montes de la Oca y Peraza-Villarreal (2023, citados en Dialnet, 2025)"], ["Modelos de Lenguaje de Gran Escala (LLM) / IA Generativa", "Son sistemas avanzados de IA entrenados con enormes cantidades de texto para comprender el lenguaje humano y generar contenido nuevo (textos, resúmenes, respuestas) a partir de instrucciones.", "Usar un asistente basado en LLM para redactar el borrador de un perfil de cargo o resumir las respuestas de una encuesta de clima laboral.", "ONTIC / MinTIC (2024); Banco Mundial y OIT (2024); SciELO Colombia (2025)"], ["Chatbots y Asistentes Virtuales", "Son programas informáticos que conversan con las personas por texto o voz para responder preguntas frecuentes y orientar trámites de forma rápida y automática.", "Un chatbot interno en la empresa donde los empleados preguntan cómo pedir sus vacaciones o descargar su desprendible de nómina.", "Dialnet (2025); SciELO Colombia (2025)"], ["Analítica de Personas (People Analytics)", "Es el uso de datos y herramientas tecnológicas para estudiar el comportamiento, desempeño y necesidades del personal con el fin de tomar decisiones basadas en evidencia.", "Analizar indicadores de ausentismo y desempeño para diseñar un plan de capacitación antes de que baje la productividad del equipo.", "Informe de investigación del cuaderno (2026); Mercer Colombia (2025)"], ["Sesgo algorítmico", "Es un error o inclinación injusta de un sistema de IA que termina discriminando o favoreciendo a ciertos grupos de personas, generalmente porque aprendió de datos históricos con prejuicios o incompletos.", "Un algoritmo de selección que descarta automáticamente hojas de vida de mujeres o de personas mayores de cierta edad por haber sido entrenado con contrataciones pasadas desiguales.", "Circular Externa 002 de 2024 de la SIC; Colombia Compra Eficiente (2026); Dialnet (2025)"], ["Alucinación (en IA)", "Es cuando un sistema de IA generativa inventa un dato, una norma o una respuesta falsa, pero la presenta con un tono muy seguro y convincente.", "Pedirle a una IA gratuita que cite un artículo del Código Laboral y que el sistema invente un número de artículo que no existe.", "Acuerdo del Consejo Superior de la Judicatura (2024, citado en SciELO Colombia, 2025)"], ["Explicabilidad y Transparencia algorítmica", "Es la capacidad de poder explicar en palabras claras qué datos usa un sistema de IA y por qué llegó a un resultado o decisión, sin ocultarlo en una «caja negra».", "Poder explicarle con claridad a un trabajador de plataforma o a un candidato por qué un sistema automatizado recomendó cierta calificación o suspensión.", "SciELO Colombia (2025); Directiva Conjunta 007 de 2025 (citada en Colombia Compra Eficiente, 2026)"], ["Supervisión humana", "Es el principio que exige que las decisiones importantes que afectan a los trabajadores o ciudadanos nunca queden 100 % en manos de una máquina, sino bajo revisión y control de una persona.", "Cuando un trabajador solicita que un jefe o analista humano revise una sanción o bloqueo generado por un sistema automatizado.", "Ley 2466 de 2025, Art. 30; Colombia Compra Eficiente (2026); Dialnet (2025)"], ["Privacidad desde el diseño", "Es la práctica de integrar medidas de seguridad y protección de datos desde el momento en que se crea o configura un sistema de IA, usando técnicas como la **anonimización** (ocultar la identidad real de la persona).", "Configurar una herramienta de encuestas laborales con IA para que analice respuestas sin mostrar nombres ni números de cédula.", "Circular Externa 002 de 2024 de la SIC (citada en SciELO Colombia, 2025)"], ["Responsabilidad demostrada (Accountability)", "Es la obligación de las empresas no solo de cumplir la ley de datos, sino de tener pruebas documentadas (políticas, estudios de riesgo, controles) que demuestren que cuidan los datos en sus sistemas de IA.", "Guardar el acta y el estudio de impacto de privacidad que hizo la empresa antes de contratar un software de selección con IA.", "Circular Externa 002 de 2024 de la SIC (citada en SciELO Colombia, 2025)"], ["Exposición laboral vs. Complementariedad", "Exposición es qué tanto las tareas de un empleo se cruzan con lo que la IA puede hacer. Complementariedad es cuando la IA ayuda al trabajador a hacer mejor su trabajo en lugar de reemplazarlo.", "Un auxiliar de Talento Humano tiene alta exposición a la IA en tareas de redacción, pero alta complementariedad si usa la IA para ahorrar tiempo y dedicarse a escuchar y acompañar a las personas.", "Banco Mundial y OIT (2024); Asocapitales (2026)"], ["Reconversión productiva / profesional", "Es el proceso organizado de capacitar y actualizar las competencias digitales y humanas de los trabajadores para que puedan asumir nuevas funciones frente al avance tecnológico.", "Un programa de formación continua para que auxiliares administrativos aprendan a usar analítica de datos y herramientas digitales en lugar de quedar rezagados.", "Asocapitales (2026); CONPES 4144 de 2025; Dialnet (2025)"], ["Trabajadores del conocimiento (Knowledge Workers)", "Son profesionales y técnicos cuyo trabajo principal se basa en el manejo de información, resolución de problemas, pensamiento crítico y creatividad.", "Analistas de talento humano, ingenieros, diseñadores o docentes que integran la IA en su rutina para investigar y ahorrar tiempo.", "Big Data Magazine (2024, citado en Dialnet, 2025)"]]}, {"tipo": "texto", "texto": "En el día a día de Talento Humano es muy común usar ciertas palabras como si fueran lo mismo, pero diferenciarlas te evitará errores graves:\n\n- **Usar una IA gratuita vs. implementar una solución institucional segura:** copiar y pegar la hoja de vida o la incapacidad médica de un trabajador en un chat público gratuito puede entregar datos sensibles a un sistema externo que aprende de esa información (SciELO Colombia, 2025). Una solución institucional, en cambio, aplica autorización previa, anonimización y protección de datos (Circular Externa 002 de 2024 de la SIC).\n- **Exposición a la IA vs. desempleo automático:** que un cargo tenga alta exposición a la IA no significa que ese puesto vaya a desaparecer mañana. En América Latina y el Caribe, entre el 26 % y el 38 % de los empleos está expuesto a la IA generativa, pero solo entre el 2 % y el 5 % corre riesgo de automatización total hoy; el fenómeno principal no es la extinción del trabajo, sino su transformación (Banco Mundial y OIT, 2024; Asocapitales, 2026).\n- **Eficiencia operativa vs. transformación cultural:** comprar un software para filtrar hojas de vida más rápido ataca un problema operativo de corto plazo (ONTIC / MinTIC, 2024). Pero sin capacitación, comunicación transparente y una cultura que valore la colaboración entre humanos y máquinas, la tecnología genera miedo y resistencia al cambio (Deloitte Latam, 2025; USTA, 2025; Dialnet, 2025).", "titulo": "Diferenciación conceptual: no confundas estos términos en tu oficina"}, {"tipo": "texto", "texto": "Implementar nuevas tecnologías o herramientas de Inteligencia Artificial en el área de Talento Humano en Colombia no consiste simplemente en abrir una cuenta en internet y empezar a subir archivos.\n\nLa improvisación sale cara cuando se manejan datos de personas.\n\nPara pasar de la urgencia pragmática a una gestión responsable y técnica, sigue estos tres procedimientos prácticos basados en las fuentes del cuaderno.", "titulo": "3. Procedimientos paso a paso: cómo se hace en la práctica"}, {"tipo": "texto", "texto": "1. **Identificar la necesidad real del proceso:** define qué proceso de Talento Humano requiere apoyo tecnológico —por ejemplo, agilizar el filtro inicial en reclutamiento y selección, analizar brechas de habilidades en el equipo o habilitar un chatbot de consultas internas— evitando adoptar tecnología solo por moda (Mercer Colombia, 2025; ONTIC / MinTIC, 2024; Dialnet, 2025).\n2. **Realizar un Estudio de Impacto de Privacidad y Análisis de Riesgos:** antes de poner en marcha cualquier sistema de IA que pueda tratar datos personales o sensibles de candidatos o trabajadores, evalúa los procesos de tratamiento, identifica riesgos (como filtraciones o sesgos) y documenta medidas preventivas para cumplir con el principio de responsabilidad demostrada (Circular Externa 002 de 2024 de la SIC, citada en SciELO Colombia, 2025; Directiva Conjunta 007 de 2025).\n3. **Verificar la calidad y veracidad de los datos de entrada:** revisa que la información con la que vas a alimentar el sistema esté completa, exacta y actualizada; la normativa colombiana prohíbe usar datos incompletos o inexactos que puedan inducir a error en sistemas de IA (Circular Externa 002 de 2024 de la SIC, citada en SciELO Colombia, 2025; Mercer Colombia, 2025).\n4. **Aplicar privacidad desde el diseño y anonimización:** configura la herramienta para recoger únicamente los datos estrictamente necesarios y aplica técnicas de **anonimización** cuando analices información sensible (por ejemplo, datos de salud o encuestas internas), evitando entregar información confidencial a sistemas públicos gratuitos que se apropian de los datos para entrenar sus modelos (SciELO Colombia, 2025).\n5. **Garantizar autorización expresa y lenguaje claro:** informa a los candidatos o trabajadores, mediante un documento conciso, transparente y en lenguaje sencillo, que se utilizarán sistemas automatizados o de IA y obtén su autorización para las finalidades específicas del tratamiento de datos (Ley 2466 de 2025, Art. 29; Ley 1581 de 2012; Circular Externa 002 de 2024 de la SIC).\n6. **Crear un espacio de supervisión y capacitación del equipo:** conforma un equipo o comité multidisciplinario (gestión humana, tecnología y representación de trabajadores) para supervisar el sistema, capacitar al personal y comunicar con transparencia que la IA viene a complementar su trabajo, reduciendo la resistencia al cambio (Dialnet, 2025; USTA, 2025).", "titulo": "A. Cómo evaluar e implementar una herramienta de IA en Talento Humano (antes de usarla)"}, {"tipo": "texto", "texto": "1. **Definir criterios objetivos y libres de discriminación:** establece previamente los requisitos de habilidades y experiencia del cargo, asegurando que el algoritmo no discrimine por salud, sexo, orientación sexual, identidad de género, creencia religiosa o política, nacionalidad o filiación sindical (Ley 2466 de 2025, Art. 30; Dialnet, 2025).\n2. **Apoyar el filtro inicial sin delegar la decisión final:** utiliza la herramienta de IA para organizar grandes volúmenes de hojas de vida y reducir sesgos inconscientes o tiempos de búsqueda, pero mantén siempre a un analista humano evaluando las entrevistas y tomando la decisión final de contratación (Mercer Colombia, 2025; Dialnet, 2025).\n3. **Configurar chatbots de atención al empleado con límites claros:** si habilitas un asistente virtual para responder dudas de nómina, certificados o bienestar, programa respuestas basadas en documentos oficiales verificados de la empresa y advierte al usuario que está interactuando con un sistema automatizado (Dialnet, 2025; SciELO Colombia, 2025).\n4. **Habilitar un canal de revisión humana:** asegura que cualquier candidato o trabajador que se vea afectado por una recomendación o decisión automatizada (por ejemplo, en selección o en plataformas digitales de trabajo) pueda solicitar revisión por parte de una persona (Ley 2466 de 2025, Art. 30).", "titulo": "B. Cómo usar la IA en reclutamiento, selección y atención interna (en la operación diaria)"}, {"tipo": "texto", "texto": "1. **Detectar brechas de habilidades y personalizar la capacitación:** usa herramientas de analítica de datos para identificar qué competencias digitales, socioemocionales o de pensamiento crítico necesita fortalecer cada equipo, diseñando planes de formación adaptativa y reconversión profesional continua (Mercer Colombia, 2025; Dialnet, 2025; CONPES 4144 de 2025).\n2. **Apoyar alertas tempranas de bienestar y salud mental:** utiliza análisis de datos agregados y anónimos para detectar patrones de sobrecarga laboral o riesgos en la salud mental del equipo, diseñando acciones preventivas de cuidado y flexibilidad (Mercer Colombia, 2025).\n3. **Auditar y evaluar el impacto periódicamente:** revisa de forma constante los resultados del sistema de IA (tiempo de contratación, satisfacción laboral y equidad) para detectar posibles sesgos nuevos o desviaciones y corregirlos a tiempo (Ley 2466 de 2025, Art. 30; Dialnet, 2025).\n\n¿En cuál de estos tres momentos —evaluación previa, operación diaria o seguimiento— sientes que las empresas colombianas suelen saltarse más pasos por el afán de producir rápido?", "titulo": "C. Cómo usar la IA en formación, desempeño y bienestar (mediano y largo plazo)"}, {"tipo": "texto", "texto": "En la gestión moderna del Talento Humano apoyada en tecnología e IA en Colombia se combinan herramientas digitales, documentos de cumplimiento legal e instrumentos de política pública.", "titulo": "4. Formatos, documentos o herramientas que se usan"}, {"tipo": "tabla", "titulo": null, "columnas": ["Formato / documento / herramienta", "¿Qué es?", "¿Quién lo llena o administra?", "¿Para qué sirve?", "Fuente"], "filas": [["Sistemas automatizados de reclutamiento y selección", "Plataformas con algoritmos de IA que filtran hojas de vida y evalúan compatibilidad de habilidades y experiencia con el cargo.", "El área de Talento Humano (reclutadores y analistas) con soporte de Tecnología.", "Agilizar la búsqueda de talento, mejorar la calidad de contratación y apoyar la reducción de sesgos inconscientes bajo supervisión humana.", "Mercer Colombia (2025); Dialnet (2025)"], ["Chatbots y asistentes virtuales internos", "Programas conversacionales basados en procesamiento de lenguaje natural o IA generativa.", "Configurados por Tecnología y Talento Humano; consultados por los empleados o candidatos.", "Responder rápido y de forma accesible preguntas frecuentes sobre trámites laborales, mejorando la experiencia del trabajador y reduciendo carga operativa.", "Dialnet (2025); SciELO Colombia (2025); Colombia Compra Eficiente (2026)"], ["Herramientas de Analítica de Datos (People Analytics) y Desempeño", "Aplicativos que procesan datos laborales para identificar patrones de rendimiento, brechas de habilidades y alertas tempranas en salud mental.", "Líderes y analistas de Talento Humano junto con Seguridad y Salud en el Trabajo (SST).", "Tomar decisiones informadas basadas en evidencia para capacitación, retención de talento y bienestar.", "Mercer Colombia (2025); Deloitte Latam (2025)"], ["Estudio de Impacto de Privacidad y Matriz de Riesgos Algorítmicos", "Documento técnico obligatorio antes de implementar desarrollos de IA que puedan tratar información sensible o impactar derechos.", "Responsables del tratamiento de datos, área jurídica, TI y Talento Humano.", "Identificar riesgos de privacidad, sesgos o errores de los algoritmos y dejar constancia de las medidas preventivas aplicadas.", "Circular Externa 002 de 2024 de la SIC (citada en SciELO Colombia, 2025); Directiva Conjunta 007 de 2025"], ["Documento informativo y Autorización de tratamiento de datos en sistemas automatizados", "Formato físico o electrónico escrito en lenguaje claro, conciso y sencillo sobre el uso de datos y algoritmos.", "Redactado por la empresa / Talento Humano y aceptado por el trabajador o candidato (titular del dato).", "Cumplir con el principio de transparencia y obtener permiso legal para tratar datos personales mediante herramientas tecnológicas o plataformas digitales.", "Ley 2466 de 2025, Art. 29; Ley 1581 de 2012; Circular Externa 002 de 2024 de la SIC"], ["Marco ético y normativo interno de uso de IA", "Política o reglamento interno de la organización sobre uso responsable de herramientas inteligentes.", "Comité multidisciplinario (Talento Humano, expertos en IA y representantes de trabajadores).", "Fijar reglas claras sobre qué herramientas están autorizadas, prohibición de subir datos sensibles a IA gratuitas y exigencia de supervisión humana.", "Dialnet (2025); SciELO Colombia (2025)"], ["FURAG (Formulario Único de Reporte de Avance a la Gestión)", "Instrumento oficial del Estado colombiano que desde 2022 incluye preguntas específicas sobre el uso e integración de la IA en entidades públicas.", "Directivos y áreas de planeación, tecnología y talento humano de las entidades públicas colombianas.", "Medir el nivel de adopción, capacidades institucionales y retos de la IA en la gestión pública del país.", "ONTIC / MinTIC (2024)"], ["Planes de Capacitación Adaptativa y Reconversión Profesional", "Programas formativos continuos en competencias digitales, habilidades socioemocionales y pensamiento crítico.", "Talento Humano, áreas de formación empresarial o entidades como el SENA (en articulación estatal).", "Preparar a los trabajadores para colaborar con la IA, evitar el desplazamiento laboral y cerrar brechas de talento digital.", "CONPES 4144 de 2025; Dialnet (2025); Ley 2466 de 2025, Art. 31"]]}, {"tipo": "texto", "texto": "En Colombia todavía no existe una única ley general exclusiva para toda la Inteligencia Artificial —aunque cursan iniciativas como el Proyecto de Ley 042 de 2025— (Colombia Compra Eficiente, 2026). Sin embargo, eso **no significa que no haya reglas**. Hoy existen normas obligatorias, reformas laborales y políticas públicas vigentes que aplican directamente cuando Talento Humano usa tecnología o IA.", "titulo": "5. Marco normativo (Colombia)"}, {"tipo": "tabla", "titulo": null, "columnas": ["Norma y año", "Artículos o disposiciones clave", "¿Qué obliga en la práctica para Talento Humano?", "Fuente"], "filas": [["Circular Externa 002 de 2024 (Superintendencia de Industria y Comercio – SIC)", "Numeral X y principios de neutralidad regulatoria, accountability, privacidad desde el diseño y calidad de datos", "Obliga a toda entidad pública o privada que use sistemas de IA con datos personales en Colombia a cumplir las Leyes 1266 de 2008 y 1581 de 2012. Exige demostrar el cumplimiento (accountability), hacer estudios de impacto en privacidad antes de tratar datos sensibles, usar datos exactos y actualizados, y mitigar sesgos algorítmicos.", "Circular Externa 002 de 2024 de la SIC; SciELO Colombia (2025)"], ["Ley 2466 de 2025 (Reforma Laboral en Colombia)", "Art. 29, Art. 30 y Art. 31", "En plataformas digitales de reparto exige entregar información transparente y en lenguaje sencillo sobre el tratamiento de datos (Art. 29). Obliga a mantener supervisión humana periódica sobre sistemas automatizados que tomen o apoyen decisiones laborales, garantiza el derecho del trabajador a pedir revisión humana ante suspensiones o bloqueos, y prohíbe cualquier discriminación algorítmica por salud, sexo, orientación, religión, política o sindicato (Art. 30). Además, impulsa programas de formación con el SENA para certificar saberes (Art. 31).", "Ley 2466 de 2025; Informe de investigación del cuaderno (2026)"], ["Ley Estatutaria 1581 de 2012 (Congreso de Colombia)", "Principios de confidencialidad, seguridad y finalidad", "Protege la privacidad de los datos personales en cualquier entorno digital o de IA, obligando a implementar medidas de seguridad contra accesos no autorizados y a recoger solo los datos necesarios para la finalidad informada.", "SciELO Colombia (2025); Circular Externa 002 de 2024 de la SIC"], ["Documento CONPES 4144 de 2025 (Departamento Nacional de Planeación – DNP)", "6 ejes estratégicos de la Política Nacional de IA (2025–2030)", "Fija la hoja de ruta oficial de Colombia para adoptar IA ética y responsable: fortalecer gobernanza y ética (Eje 1), infraestructura y datos representativos (Eje 2), I+D+i (Eje 3), desarrollo de capacidades, talento digital y empleabilidad (Eje 4), prevención y mitigación de riesgos e inequidades (Eje 5) y adopción empresarial y territorial (Eje 6).", "CONPES 4144 de 2025; Colombia Compra Eficiente (2026)"], ["Directiva Conjunta 007 de 2025 (Procuraduría y Defensoría del Pueblo) y Sentencia T-067 de 2025", "En concordancia con el Art. 5 de la Ley 1712 de 2014", "Establece estándares mínimos de transparencia algorítmica para entidades públicas y privados que ejerzan función pública, obligando a informar sobre el uso de algoritmos y realizar análisis de impacto algorítmico previo cuando corresponda.", "Colombia Compra Eficiente (2026)"], ["Sentencia T-323 de 2024 (Corte Constitucional) y Acuerdo del Consejo Superior de la Judicatura (2024)", "Lineamientos de uso ético de IA", "Aunque enfocadas en el sector justicia, sientan precedentes clave en Colombia: definen qué es alucinación, sesgo, explicabilidad y procesamiento de lenguaje natural, y prohíben entregar información sensible a sistemas gratuitos de IA que se apropien de los datos para entrenarse.", "SciELO Colombia (2025)"], ["Proyecto de Ley 042 de 2025 (en trámite legislativo)", "Marco legal general de IA en Colombia", "Busca establecer reglas generales para el desarrollo, adopción, formación, uso ético y gobernanza de la IA tanto en entidades públicas como privadas.", "Colombia Compra Eficiente (2026)"]]}, {"tipo": "texto", "texto": "Las fuentes del cuaderno no mencionan literalmente un caso llamado «negocio de barrio», por lo que es importante decirlo de forma explícita: **el caso específico de un negocio de barrio no está en las fuentes**. Sin embargo, las investigaciones y documentos oficiales colombianos sí documentan **situaciones reales muy concretas de empresas, ciudades y entidades en Colombia** que reflejan lo que ocurre en nuestra realidad laboral:\n\n1. **¿Qué pasa realmente en la mayoría de las empresas colombianas hoy? (uso pragmático e incipiente).** Según el documento técnico del Observatorio Nacional de TIC (ONTIC / MinTIC, 2024), **menos del 30 % de las empresas en Colombia** reporta usar herramientas de IA en alguno de sus procesos, y su adopción se concentra en organizaciones grandes y del sector servicios. Aunque entre 2017 y 2024 el uso empresarial de aprendizaje automático pasó de 1,66 % a 7,13 % y el de *bots* de 1,71 % a 5,09 %, las empresas colombianas adoptan la IA principalmente por una lógica práctica de ahorro de costos y eficiencia operativa (como responder más rápido o automatizar tareas rutinarias), más que para transformar por completo su modelo de trabajo (ONTIC / MinTIC, 2024).\n2. **El caso de una empresa mediana de servicios (piloto validado de IA en selección).** En una empresa mediana del sector servicios con cerca de **200 colaboradores**, se ejecutó un piloto de seis meses introduciendo herramientas de IA para la selección de personal, acompañado de capacitación digital y un comité ético de supervisión (Dialnet, 2025). **Resultado:** el tiempo promedio de contratación disminuyó notablemente, mejoró la satisfacción laboral y aumentó la percepción de equidad en los procesos tecnológicos, demostrando que la tecnología funciona mejor cuando va de la mano de formación y control ético (Dialnet, 2025).\n3. **El impacto real en el empleo de las ciudades capitales de Colombia.** Un estudio de **Asocapitales (2026)** con microdatos del DANE (GEIH 2021–2025) reveló que el **48,1 %** de los trabajadores ocupados en las 23 principales ciudades y áreas metropolitanas de Colombia trabaja en ocupaciones con alta exposición a la IA, y que aproximadamente **3,27 millones de personas** (el 26,1 %) están en la categoría más vulnerable (alta exposición y baja complementariedad). Además, el **43,5 %** de los graduados de educación superior en 2024 en las 32 capitales (199.447 personas) salió a campos con alta exposición y baja complementariedad (Asocapitales, 2026). Por eso, si no hay **reconversión laboral**, entre el 4 % y el 8 % del empleo formal urbano colombiano podría verse desplazado hacia 2035 (Asocapitales, 2026).\n4. **Brechas digitales que frenan la productividad en nuestra región.** El informe conjunto del **Banco Mundial y la OIT (2024)** muestra que aunque la IA generativa podría potenciar la productividad del **8 % al 14 %** de los empleos en América Latina y el Caribe (sobre todo en sectores formales y urbanos), hasta la mitad de los puestos que podrían beneficiarse —alrededor de **17 millones de empleos**— se ven frenados por brechas de acceso digital e infraestructura. Además, en inversión en IA por habitante, Colombia se ubica por debajo de los **3 dólares por persona**, frente a 8,31 dólares en Chile o 5,13 dólares en Brasil (IDC 2023, citado en Colombia Compra Eficiente, 2026).", "titulo": "6. Situaciones reales en el contexto colombiano"}, {"tipo": "texto", "texto": "Cuando la tecnología llega a la oficina antes que los procedimientos, es fácil caer en errores operativos o legales. Aquí tienes los más frecuentes y la forma práctica de prevenirlos:", "titulo": "7. Errores frecuentes en el trabajo y cómo evitarlos"}, {"tipo": "tabla", "titulo": null, "columnas": ["Error frecuente en Talento Humano", "¿Por qué es un problema?", "¿Cómo evitarlo en la práctica?", "Fuente"], "filas": [["Subir hojas de vida, contratos o incapacidades a herramientas de IA gratuitas", "Muchos sistemas gratuitos se apropian de la información ingresada para entrenar sus modelos, violando la confidencialidad y la protección de datos sensibles de los trabajadores.", "Usa únicamente herramientas autorizadas por la empresa; si pruebas borradores con IA, anonimiza primero eliminando nombres, cédulas y datos de salud.", "SciELO Colombia (2025); Circular Externa 002 de 2024 de la SIC"], ["Confiar a ciegas en lo que responde la IA sin verificarlo (alucinaciones)", "Los modelos generativos pueden inventar datos, cifras o normas con apariencia de verdad, lo que lleva a cometer errores graves en conceptos o liquidaciones.", "Revisa y valida siempre con fuentes oficiales y normas colombianas vigentes cada texto, dato o cita que genere la herramienta.", "SciELO Colombia (2025)"], ["Dejar que un algoritmo decida contrataciones o sanciones sin revisión humana", "Puede reproducir sesgos discriminatorios ocultos y vulnerar el derecho del trabajador a una revisión justa y transparente.", "Aplica supervisión humana obligatoria: usa la IA para filtrar o resumir, pero mantén la evaluación y la decisión final en manos de personas.", "Ley 2466 de 2025, Art. 30; Circular Externa 002 de 2024 de la SIC; Dialnet (2025)"], ["Implementar IA sin preparar ni capacitar al equipo de trabajo", "Genera miedo a perder el empleo, incertidumbre, resistencia al cambio y subutilización de la herramienta.", "Comunica con transparencia que la IA es un apoyo complementario y acompaña la adopción con capacitación continua en habilidades digitales.", "USTA (2025); Deloitte Latam (2025); Dialnet (2025)"], ["Alimentar sistemas de IA con datos desactualizados o incompletos", "Si los datos de origen tienen errores o vacíos, los análisis de desempeño, nómina o selección arrojarán resultados equivocados o injustos.", "Verifica la veracidad, exactitud y actualización de las bases de datos antes de conectarlas a cualquier herramienta de analítica o IA.", "Circular Externa 002 de 2024 de la SIC (citada en SciELO Colombia, 2025); Mercer Colombia (2025)"], ["Pensar que la tecnología resuelve todo sin un marco ético ni estudio de privacidad", "Expone a la empresa a sanciones de la SIC por no poder demostrar que gestionó los riesgos antes de usar datos personales en IA.", "Realiza un estudio de impacto en privacidad y documenta un marco ético interno antes de poner en marcha el sistema.", "Circular Externa 002 de 2024 de la SIC; Dialnet (2025)"]]}]}, {"id": "n1", "titulo": "Nivel 1", "icono": "🧠", "nivel": 1, "encabezado": {"antetitulo": "Nivel 1 · 35 minutos · Insignia: Traductor/a de IA", "titulo": "Descifra el idioma de la IA", "texto": "Antes de opinar sobre la propuesta de Hernán, el equipo necesita entender los términos. Aquí trabajas las secciones **1 y 2** de Mis apuntes."}, "bloques": [{"tipo": "guia", "que_vas_a_hacer": "Entender los términos de la IA y para qué le sirven a un auxiliar de Talento Humano. Tiempo sugerido: 35 minutos.", "que_necesitas": "La pestaña **Mis apuntes**, secciones 1 y 2 (conceptos y diferenciaciones), y el documento A del caso.", "pasos": ["Abran **Mis apuntes** y busquen la sección 2, «Conceptos clave».", "El **Lector/a de datos** lee en voz alta los 15 conceptos, uno por uno. Si un término no se entiende, léanlo otra vez con su ejemplo.", "Respondan la **pregunta 1**: pongan cada concepto en uno de los 4 grupos.", "Respondan la **pregunta 2** con las palabras del grupo, como si le explicaran a Hernán.", "Abran la sección «Diferenciación conceptual» y respondan la **pregunta 3**.", "Respondan la **pregunta 4** pensando en las tareas reales de Marcela y Camilo.", "Lean la pregunta 5, **elijan su camino** entre todos y justifíquenlo en el campo de abajo con la sección 1 «¿Para qué te sirve esto en tu trabajo?». La decisión cambia lo que pasa en el Nivel 2."], "ejemplo": "Si el grupo fuera una panadería: «Horno» va en Herramientas (lo que usas), «Masa quemada» va en Riesgos (lo que puede salir mal). Así se piensa cada término: ¿qué es, o qué riesgo trae?", "revisa": ["¿Quedaron los 15 conceptos en algún grupo?", "¿Cada concepto está en un solo grupo?", "¿Sus respuestas usan ejemplos de Andina y no solo definiciones copiadas?"], "si_te_atascas": "Lee primero la definición «en palabras sencillas» y luego el ejemplo del trabajo. Con el ejemplo suele quedar claro en qué grupo va."}, {"tipo": "campos", "item": 1, "titulo": "Pregunta 1 · Clasifica los 15 conceptos", "seccion_pdf": "Nivel 1 · Clasificación de conceptos", "campos": [{"id": "n1_clasif", "tipo": "texto_largo", "etiqueta": "De los 15 conceptos de la tabla de la sección 2, ¿cuáles van en cada uno de los 4 grupos que se te dan?", "ayuda": "Escribe los nombres de los conceptos en cada línea. Usa los 15, cada uno una sola vez.", "empieza_asi": "Herramientas: Inteligencia Artificial, …", "min": 160, "filas": 7, "placeholder": "Herramientas (qué es y cómo funciona): …\nRiesgos (qué puede salir mal): …\nCuidados (qué obliga o protege): …\nPersonas y empleo (qué pasa con la gente): …"}]}, {"tipo": "campos", "item": 1, "titulo": "Pregunta 2 · Explícale a Hernán", "seccion_pdf": "Nivel 1 · Explicación a Hernán", "campos": [{"id": "n1_explica", "tipo": "texto_largo", "etiqueta": "Hernán dice «IA, algoritmo y machine learning son lo mismo». ¿Cómo le explicas la diferencia entre los tres, con un ejemplo de Andina?", "ayuda": "Escribe 3 frases, una por cada término. Usa un ejemplo del filtro de hojas de vida de conductores.", "empieza_asi": "Un algoritmo es… En el filtro de conductores sería… El machine learning es…", "min": 150, "filas": 6, "placeholder": "Algoritmo: …\nMachine learning: …\nInteligencia artificial: …"}]}, {"tipo": "campos", "item": 1, "titulo": "Pregunta 3 · Los tres «no confundas»", "seccion_pdf": "Nivel 1 · Diferenciaciones", "campos": [{"id": "n1_dif", "tipo": "texto_largo", "etiqueta": "Según la sección «Diferenciación conceptual», ¿cuál es la diferencia en cada una de las 3 parejas de términos y qué cifra o riesgo se menciona?", "ayuda": "Escribe una línea por pareja. En la segunda pareja incluye las dos cifras de porcentajes que da la guía.", "empieza_asi": "IA gratuita vs. institucional: la gratuita… la institucional…", "min": 250, "filas": 7, "placeholder": "IA gratuita vs. solución institucional segura: …\nExposición a la IA vs. desempleo automático (con las cifras): …\nEficiencia operativa vs. transformación cultural: …"}]}, {"tipo": "campos", "item": 1, "titulo": "Pregunta 4 · Exposición y complementariedad", "seccion_pdf": "Nivel 1 · Exposición y complementariedad", "campos": [{"id": "n1_expo", "tipo": "texto_largo", "etiqueta": "Piensa en el trabajo de Marcela y Camilo en Andina: ¿qué tareas tienen alta exposición a la IA y cómo podría la IA complementarlas?", "ayuda": "Escribe 2 tareas reales de ellos (salen del caso) y para cada una di cómo la IA ayuda y qué hace la persona con el tiempo que gana.", "empieza_asi": "Una tarea con alta exposición es… la IA ayuda a… y la persona se dedica a…", "min": 220, "filas": 8, "placeholder": "Tarea 1 (de Marcela o Camilo): …\nCómo la IA complementa: …\nQué hace la persona con el tiempo ganado: …\nTarea 2: …\nCómo la IA complementa: …\nQué hace la persona con el tiempo ganado: …"}]}, {"tipo": "campos", "item": 1, "titulo": "Pregunta 5 · Tu primera decisión", "seccion_pdf": "Nivel 1 · Decisión y plazos", "campos": [{"id": "n1_camino", "tipo": "opcion", "etiqueta": "Hernán pregunta al final de la reunión: «¿por dónde empezamos?». ¿Qué camino elige tu grupo para la primera reunión?", "ayuda": "Elige una sola opción. Después lo explicas en el campo de abajo.", "opciones": ["Camino 1 · Explicarle primero los conceptos y revisar la propuesta con calma", "Camino 2 · Aprobar hoy el filtro de hojas de vida y explicar después", "Camino 3 · Decirle que no a toda la IA porque es riesgosa"]}, {"id": "n1_porque", "tipo": "texto_largo", "etiqueta": "Explica por qué tu grupo eligió ese camino, usando el corto, el mediano y el largo plazo de la sección 1: ¿qué haría Andina en cada plazo?", "ayuda": "Una frase por plazo, con una acción concreta de Andina. Cierra diciendo por qué tu camino es mejor que alguno de los otros dos.", "empieza_asi": "Elegimos este camino porque en el corto plazo… en el mediano… en el largo…", "min": 200, "filas": 7, "placeholder": "Corto plazo (agilizar tareas repetitivas): …\nMediano plazo (cumplir la ley y proteger datos): …\nLargo plazo (acompañar el cambio de la empresa): …\nPor qué mi camino es mejor que otro: …"}]}]}, {"id": "n2", "titulo": "Nivel 2", "icono": "⚖️", "nivel": 2, "encabezado": {"antetitulo": "Nivel 2 · 40 minutos · Insignia: Detective de ofertas", "titulo": "Antes de firmar", "texto": "Hernán quiere firmar esta semana. Antes de decirle sí o no, el equipo aplica el procedimiento A, revisa los documentos que se necesitan y mira qué normas aplican. Trabajas las secciones **3A, 4 y 5**."}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "🔀 Lo que pasó por tu decisión del Nivel 1", "texto": "Lee **solo el párrafo del camino que eligió tu grupo**. Esta historia es la que continúa en este nivel."}, {"tipo": "texto", "texto": "**Camino 1 · Explicar primero y revisar con calma.** Hernán acepta esperar la evaluación. El equipo tiene tiempo para aplicar los pasos antes de decidir, que es justo lo que pide la guía: no adoptar tecnología solo por moda.\n\n**Camino 2 · Aprobar hoy y explicar después.** Hernán queda feliz, pero el equipo llega a este nivel con la compra ya en marcha y sin los pasos previos. La guía lo advierte: la improvisación sale cara cuando se manejan datos de personas. Ahora hay que recuperar ese tiempo.\n\n**Camino 3 · Decirle que no a toda la IA.** Hernán se molesta. La guía dice que ese atajo es válido como punto de partida porque libera carga operativa: rechazarlo todo no resuelve las 9 salidas de conductores ni las hojas de vida que llegan por correo y WhatsApp. Hay que recuperar su confianza con datos.", "titulo": "Hernán responde a lo que decidieron en la primera reunión"}, {"tipo": "guia", "que_vas_a_hacer": "Revisar la propuesta de Hernán con el procedimiento A y recomendar qué hacer. Tiempo sugerido: 40 minutos.", "que_necesitas": "Los documentos A, B y G del caso; en **Mis apuntes**, el procedimiento A (sección 3), la tabla de formatos (sección 4) y la de normas (sección 5).", "pasos": ["Lean el documento B del caso (la oferta) y subrayen cada condición del proveedor.", "Abran **Mis apuntes**, sección 3, procedimiento A. Léanlo completo.", "Respondan la **pregunta 1** (necesidad real).", "Respondan la **pregunta 2**: un paso del procedimiento A por línea, con lo que haría Andina.", "Abran la sección 4 y respondan la **pregunta 3** (documentos).", "Abran la sección 5 y respondan la **pregunta 4** (normas).", "Con todo lo anterior, **elijan su camino** en la pregunta 5 y justifíquenlo en el campo de abajo. La decisión cambia lo que pasa en el Nivel 3."], "ejemplo": "Sobre otra empresa: una tienda de ropa quiere un chatbot. Paso 1: «Necesidad real: contestan 80 mensajes al día sobre horarios; el chatbot ayudaría con eso». Así de concreto debe ser cada paso.", "revisa": ["¿Escribieron los 6 pasos del procedimiento A?", "¿Mencionaron condiciones concretas de la oferta (documento B)?", "¿La recomendación final usa lo que escribieron antes?"], "si_te_atascas": "Vuelvan al documento B: ¿qué hace el proveedor con los datos? ¿Explica cómo da el puntaje? ¿Incluye capacitación? Esas tres respuestas casi siempre separan una compra buena de una mala."}, {"tipo": "campos", "item": 2, "titulo": "Pregunta 1 · ¿Hay una necesidad real?", "seccion_pdf": "Nivel 2 · Necesidad real", "campos": [{"id": "n2_necesidad", "tipo": "texto_largo", "etiqueta": "Según los datos del caso (documentos A y G), ¿qué necesidad real tiene Andina para cada producto, el filtro de hojas de vida y el chatbot, y qué dato la prueba?", "ayuda": "Para cada producto escribe la necesidad y un dato del caso. Si crees que alguno es solo moda, dilo y explica por qué.", "empieza_asi": "Para el filtro, la necesidad real es… porque el caso dice que… Para el chatbot…", "min": 200, "filas": 6, "placeholder": "Filtro de hojas de vida: necesidad real = …; dato del caso = …\nChatbot: necesidad real = …; dato del caso = …"}]}, {"tipo": "campos", "item": 2, "titulo": "Pregunta 2 · Los 6 pasos del procedimiento A", "seccion_pdf": "Nivel 2 · Procedimiento A", "campos": [{"id": "n2_pasos", "tipo": "texto_largo", "etiqueta": "Aplica los 6 pasos del procedimiento A a la propuesta de Hernán: ¿qué haría Andina en cada paso antes de firmar con el proveedor?", "ayuda": "Una línea por paso, con una acción concreta de Andina. No copies el paso: cuenta qué harían ustedes.", "empieza_asi": "Paso 1: Andina define que… Paso 2: antes de firmar hacen…", "min": 300, "filas": 9, "placeholder": "1. Necesidad real: …\n2. Estudio de impacto de privacidad y riesgos: …\n3. Calidad de los datos de entrada: …\n4. Privacidad desde el diseño y anonimización: …\n5. Autorización expresa y lenguaje claro: …\n6. Supervisión y capacitación del equipo: …"}]}, {"tipo": "campos", "item": 2, "titulo": "Pregunta 3 · Los documentos que Andina necesita", "seccion_pdf": "Nivel 2 · Formatos y documentos", "campos": [{"id": "n2_docs", "tipo": "texto_largo", "etiqueta": "De la tabla de formatos y documentos (sección 4), ¿cuáles 3 necesita Andina antes de usar el filtro y el chatbot? Di quién los llena y para qué sirven.", "ayuda": "Elige 3 documentos distintos. Por cada uno escribe su nombre, quién lo llena y para qué le sirve a Andina.", "empieza_asi": "El primer documento es… lo llena… y sirve para…", "min": 250, "filas": 7, "placeholder": "Documento 1: … / lo llena: … / sirve para: …\nDocumento 2: … / lo llena: … / sirve para: …\nDocumento 3: … / lo llena: … / sirve para: …"}, {"id": "n2_furag", "tipo": "texto_largo", "etiqueta": "En la sección 4 aparece el FURAG. ¿Qué es y por qué Andina, que es una empresa privada, no tendría que llenarlo?", "ayuda": "Escribe 2 frases: qué es el FURAG y quién lo llena según la tabla.", "empieza_asi": "El FURAG es… y no aplica a Andina porque…", "min": 100, "filas": 3}]}, {"tipo": "campos", "item": 2, "titulo": "Pregunta 4 · Las normas", "seccion_pdf": "Nivel 2 · Marco normativo", "campos": [{"id": "n2_normas", "tipo": "texto_largo", "etiqueta": "Con la tabla de normas (sección 5), ¿qué dice cada norma y qué significa para Andina hoy? Recuerda que el Proyecto de Ley 042 de 2025 está en trámite.", "ayuda": "Una línea por norma. Para cada una escribe qué obliga y si aplica a Andina como pyme privada o es solo una referencia.", "empieza_asi": "La Circular 002 de 2024 de la SIC obliga a… para Andina eso significa…", "min": 400, "filas": 10, "placeholder": "Circular Externa 002 de 2024 (SIC): …\nLey 1581 de 2012: …\nLey 2466 de 2025, Art. 29, 30 y 31 (hoy se habla de plataformas de reparto; sirve de referencia): …\nCONPES 4144 de 2025: …\nDirectiva Conjunta 007 de 2025 y Sentencia T-067 de 2025: …\nSentencia T-323 de 2024 y Acuerdo del Consejo Superior de la Judicatura: …\nProyecto de Ley 042 de 2025 (está en trámite): …"}]}, {"tipo": "campos", "item": 2, "titulo": "Pregunta 5 · Tu decisión: ¿se firma?", "seccion_pdf": "Nivel 2 · Decisión y recomendación", "campos": [{"id": "n2_camino", "tipo": "opcion", "etiqueta": "Con todo lo que revisaron, ¿qué camino toma el grupo frente a la oferta de SelectoBot (documento B)?", "ayuda": "Elige una sola opción. Tu justificación va en el campo de abajo.", "opciones": ["Camino 1 · Firmar ya, como pide Hernán", "Camino 2 · No firmar", "Camino 3 · Firmar solo si el proveedor cumple condiciones"]}, {"id": "n2_decision", "tipo": "texto_largo", "etiqueta": "Con lo que escribieron en las preguntas 1 a 4, justifiquen el camino que eligieron arriba con las condiciones del proveedor y una norma o paso de la guía.", "ayuda": "Escribe tu decisión y 3 razones. Cada razón debe usar una condición del documento B o una norma de la pregunta 4.", "empieza_asi": "Elegimos este camino porque el proveedor… y además la norma…", "min": 300, "filas": 8, "placeholder": "Nuestra recomendación: …\nRazón 1 (condición del proveedor): …\nRazón 2 (norma o paso del procedimiento A): …\nRazón 3: …\nQué le pedimos al proveedor antes de firmar: …"}]}]}, {"id": "n3", "titulo": "Nivel 3", "icono": "🛠️", "nivel": 3, "encabezado": {"antetitulo": "Nivel 3 · 55 minutos · Insignia: Guardián/a del filtro", "titulo": "Modo operación", "texto": "Supongamos que Hernán igual compró las herramientas. ¿Cómo se usan sin hacer daño? Aquí trabajas el procedimiento **3B** y los errores frecuentes de la sección **7**."}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "🔀 Lo que pasó por tu decisión del Nivel 2", "texto": "Lee **solo el párrafo del camino que eligió tu grupo**. Esta historia es la que continúa en este nivel."}, {"tipo": "texto", "texto": "**Camino 1 · Firmar ya.** Se firmó sin estudio de impacto ni capacitación. Es el error de pensar que la tecnología resuelve todo sin marco ético ni estudio de privacidad: la empresa queda expuesta a sanciones de la SIC por no poder demostrar que gestionó los riesgos. Ahora toca revisar qué sale mal en la operación.\n\n**Camino 2 · No firmar.** No se compró nada, pero Hernán pide que el equipo analice la prueba que mandó el proveedor para decidir con evidencia y no por intuición.\n\n**Camino 3 · Firmar con condiciones.** El proveedor recibió las condiciones del equipo y mandó una prueba para demostrar su producto. Ahora hay que revisarla con cuidado antes de seguir.", "titulo": "Lo que pasó después de su decisión sobre la oferta"}, {"tipo": "guia", "que_vas_a_hacer": "Revisar los resultados del filtro y del chatbot y definir cómo se usan con revisión humana. Tiempo sugerido: 55 minutos.", "que_necesitas": "Los documentos C, D y E del caso; en **Mis apuntes**, el procedimiento B (sección 3), las definiciones de sesgo, alucinación y supervisión humana (sección 2) y los errores de la sección 7.", "pasos": ["Abran el documento C (la prueba del filtro con 8 candidatos) y léanlo fila por fila.", "El **Lector/a de datos** cuenta cuántos candidatos no pasaron y el equipo responde la **pregunta 1**.", "Comparen edad, sexo y años de experiencia de los que pasaron y los que no. Respondan la **pregunta 2**.", "Abran el procedimiento B en Mis apuntes, respondan la **pregunta 3**, **elijan su camino** en la pregunta 4 y justifíquenlo en el campo de abajo.", "Lean los documentos D y E del caso. Compárenlos y respondan la **pregunta 5**.", "Respondan la **pregunta 6** (límites del chatbot) y la **pregunta 7** (canal de revisión humana).", "Abran la sección 7 y respondan la **pregunta 8**."], "ejemplo": "Sobre otro caso: una IA califica a 4 aspirantes a cajero y los 2 mayores de 50 sacan 40 aunque tienen más experiencia. Patrón: «la IA castiga la edad, no la experiencia». Así se escribe un patrón: con datos y en una frase.", "revisa": ["¿Citaron al menos 3 candidatos por su nombre con sus datos?", "¿Dijeron cuál respuesta del chatbot es inventada y por qué?", "¿La decisión final de contratar queda en una persona?", "¿Cada error de la sección 7 tiene un ejemplo de Andina?"], "si_te_atascas": "Para el sesgo: ordenen mentalmente a los 8 candidatos por años de experiencia y miren quién queda abajo. Para el chatbot: comparen cada respuesta con el documento D."}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 1 · Leer los datos", "seccion_pdf": "Nivel 3 · Lectura de resultados", "campos": [{"id": "n3_nopasan", "tipo": "numero", "etiqueta": "En la prueba del documento C, ¿cuántos de los 8 candidatos NO pasaron el filtro (puntaje menor de 60)?", "ayuda": "Escribe solo el número.", "rango": [0, 8]}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 2 · El patrón del filtro", "seccion_pdf": "Nivel 3 · Sesgo del filtro", "campos": [{"id": "n3_sesgo", "tipo": "texto_largo", "etiqueta": "Mira quiénes no pasaron en el documento C: ¿qué patrón tiene el filtro? Da los datos de al menos 3 candidatos y explica por qué es un sesgo algorítmico.", "ayuda": "Escribe qué tienen en común los que no pasaron (edad, sexo, experiencia) y compara con los que pasaron. Usa nombres y números del documento C.", "empieza_asi": "El patrón es que… por ejemplo Néstor Aníbal Cruz tiene… y sacó… mientras que…", "min": 300, "filas": 8, "placeholder": "Qué tienen en común los que no pasaron: …\nTres ejemplos con sus datos: …\nPor qué es sesgo algorítmico (según la definición de Mis apuntes): …\nQué dice la Ley 2466 de 2025, Art. 30 sobre discriminar por sexo: …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 3 · Criterios del cargo", "seccion_pdf": "Nivel 3 · Criterios objetivos", "campos": [{"id": "n3_criterios", "tipo": "texto_largo", "etiqueta": "Según el paso 1 del procedimiento B, ¿qué criterios objetivos usarías para filtrar hojas de vida de conductores de Andina y cuáles NO deben usarse nunca?", "ayuda": "Escribe 3 criterios que sí (salen del documento C: licencia, experiencia) y los que no se pueden usar según la Ley 2466 de 2025, Art. 30.", "empieza_asi": "Los criterios objetivos del cargo son… y no se puede usar…", "min": 200, "filas": 6, "placeholder": "Criterios que sí uso: …\nCriterios que no uso nunca (lista de la norma): …\nPor qué la edad tampoco debe pesar (mira el concepto de sesgo): …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 4 · Tu decisión: ¿qué pasa con el filtro?", "seccion_pdf": "Nivel 3 · Decisión sobre el filtro", "campos": [{"id": "n3_camino", "tipo": "opcion", "etiqueta": "Con lo que vieron en el documento C, ¿qué camino toma el grupo con el filtro de hojas de vida?", "ayuda": "Elige una sola opción. Después lo explicas en el campo de abajo.", "opciones": ["Camino 1 · Apagar el filtro y seguir leyendo todo a mano", "Camino 2 · Usarlo solo para ordenar y que una persona decida", "Camino 3 · Dejar que el filtro decida quién pasa"]}, {"id": "n3_filtro", "tipo": "texto_largo", "etiqueta": "Según el paso 2 del procedimiento B, justifiquen el camino que eligieron: ¿qué hace la IA, qué hace una persona y quién decide la contratación?", "ayuda": "Escribe 3 líneas: qué hace la IA, qué hace una persona y quién toma la decisión final con nombre de cargo.", "empieza_asi": "La IA solo… Una persona de Talento Humano… La decisión final la toma…", "min": 180, "filas": 5, "placeholder": "Lo que hace la IA: …\nLo que hace una persona (Marcela o Camilo): …\nQuién decide contratar y en qué momento: …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 5 · El chatbot que inventa", "seccion_pdf": "Nivel 3 · Alucinación del chatbot", "campos": [{"id": "n3_alucina", "tipo": "texto_largo", "etiqueta": "Compara las 3 respuestas de Andi (documento E) con los documentos oficiales (documento D): ¿cuál es una alucinación, qué la delata y qué debe hacer Talento Humano?", "ayuda": "Para cada respuesta escribe si coincide con el documento D. En la inventada, explica qué dato no cuadra y qué se hace para verificarlo.", "empieza_asi": "La respuesta 1 coincide porque… La respuesta 3 es una alucinación porque…", "min": 300, "filas": 9, "placeholder": "Respuesta 1: …\nRespuesta 2: …\nRespuesta 3: …\nQué dato delata la alucinación: …\nCómo se verifica y qué hace Talento Humano: …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 6 · Límites del chatbot", "seccion_pdf": "Nivel 3 · Límites del chatbot", "campos": [{"id": "n3_limites", "tipo": "texto_largo", "etiqueta": "Según el paso 3 del procedimiento B, ¿qué límites le pondrías al chatbot Andi para que no vuelva a inventar respuestas?", "ayuda": "Escribe 3 límites concretos para Andina (de dónde saca las respuestas, qué le avisa al empleado, qué hace cuando no sabe).", "empieza_asi": "Andi solo debería responder con… y siempre avisar que…", "min": 180, "filas": 5, "placeholder": "De dónde saca las respuestas: …\nQué le avisa al empleado al empezar: …\nQué hace cuando no sabe la respuesta: …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 7 · Canal de revisión humana", "seccion_pdf": "Nivel 3 · Revisión humana", "campos": [{"id": "n3_revision", "tipo": "texto_largo", "etiqueta": "Según el paso 4 del procedimiento B, ¿cómo podría un candidato como Diana Marcela Pineda pedir que una persona revise su resultado? Diseñen el canal.", "ayuda": "Escribe a quién escribe, por qué medio, quién la revisa y qué se le responde. Usa cargos de Andina.", "empieza_asi": "Diana podría pedir revisión escribiendo a… y la revisaría…", "min": 180, "filas": 5, "placeholder": "A quién y por qué medio pide la revisión: …\nQuién la revisa: …\nQué se le responde y qué se anota: …"}]}, {"tipo": "campos", "item": 3, "titulo": "Pregunta 8 · Los 6 errores frecuentes", "seccion_pdf": "Nivel 3 · Errores frecuentes", "campos": [{"id": "n3_errores", "tipo": "texto_largo", "etiqueta": "Con la tabla de la sección 7, ¿en cuál de los 6 errores frecuentes podría caer Andina hoy y cómo lo evitaría? Une cada error con algo del caso.", "ayuda": "Una línea por error: dónde podría aparecer en Andina (usa los documentos A a G) y cómo se evita.", "empieza_asi": "Error 1: Camilo podría… y se evita… Error 2: Andi podría…", "min": 350, "filas": 9, "placeholder": "1. Subir datos a IA gratuitas: …\n2. Confiar a ciegas en la IA: …\n3. Decisión sin revisión humana: …\n4. Implementar sin capacitar al equipo: …\n5. Datos desactualizados o incompletos: …\n6. Sin marco ético ni estudio de privacidad: …"}]}]}, {"id": "n4", "titulo": "Nivel 4", "icono": "🔒", "nivel": 4, "encabezado": {"antetitulo": "Nivel 4 · 40 minutos · Insignia: Escudo de datos", "titulo": "Bóveda de datos", "texto": "Camilo quiere pegar datos de incapacidades en una IA gratuita. Aquí protegen esos datos con privacidad desde el diseño, la Ley 1581 de 2012 y la Circular 002 de 2024 de la SIC."}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "🔀 Lo que pasó por tu decisión del Nivel 3", "texto": "Lee **solo el párrafo del camino que eligió tu grupo**. Esta historia es la que continúa en este nivel."}, {"tipo": "texto", "texto": "**Camino 1 · Apagar el filtro.** Sin filtro no hay riesgo de sesgo, pero Marcela sigue leyendo todas las hojas de vida a mano. La carga operativa no baja.\n\n**Camino 2 · Ordenar y que una persona decida.** Marcela revisa también a quienes el filtro no pasó. Es lo que la guía llama apoyar el filtro inicial sin delegar la decisión final, y deja abierto el canal de revisión humana.\n\n**Camino 3 · Dejar que el filtro decida.** El sistema sigue descartando gente. La guía advierte que puede reproducir sesgos y vulnerar el derecho a una revisión justa. Si un candidato pide que una persona revise su caso, nadie puede atenderlo.", "titulo": "Lo que pasó con el filtro de hojas de vida"}, {"tipo": "guia", "que_vas_a_hacer": "Proteger los datos del mensaje de Camilo y redactar el aviso para los trabajadores. Tiempo sugerido: 40 minutos.", "que_necesitas": "El documento F (mensaje de Camilo) y G del caso; en **Mis apuntes**, la diferencia entre IA gratuita e institucional (sección 2), los pasos 3 a 5 del procedimiento A (sección 3) y la tabla de normas (sección 5).", "pasos": ["Lean el documento F, el mensaje de Camilo, y marquen cada dato que identifica a una persona y cada dato de salud.", "**Elijan su camino** en la pregunta 1.", "Respondan la **pregunta 2**: por qué es un problema y qué norma se incumple si el mensaje sale.", "Respondan la **pregunta 3**: reescriban el mensaje sin datos que identifiquen a nadie.", "Respondan la **pregunta 4**: qué datos pedirían (y cuáles no) con privacidad desde el diseño.", "Respondan la **pregunta 5**: escriban el aviso en lenguaje claro para los trabajadores.", "Respondan la **pregunta 6**: calidad de los datos y pruebas que Andina guarda."], "ejemplo": "Sobre otra frase: «Marta Ruiz, cédula 51.000.000, 3 días por gripa» se anonimiza como «Trabajadora 1: 3 días». Se quitó el nombre, la cédula y el diagnóstico.", "revisa": ["¿El mensaje reescrito ya no tiene nombres, cédulas ni diagnósticos?", "¿El aviso se entiende sin saber de leyes?", "¿El aviso dice para qué se usan los datos y cómo pedir revisión humana?"], "si_te_atascas": "Pregúntense: si este mensaje se filtrara, ¿alguien podría saber quién tiene qué enfermedad? Si la respuesta es sí, todavía falta quitar datos."}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 1 · Tu decisión: ¿qué haces con el mensaje de Camilo?", "seccion_pdf": "Nivel 4 · Decisión sobre el mensaje", "campos": [{"id": "n4_camino", "tipo": "opcion", "etiqueta": "Camilo le pregunta a Marcela si puede pegar su mensaje (documento F) en una IA gratuita. ¿Qué camino toma tu grupo?", "ayuda": "Elige una sola opción. Lo explicas en la pregunta 2 y en las siguientes.", "opciones": ["Camino 1 · Dejar que lo pegue porque es solo un informe interno", "Camino 2 · Pedirle que lo anonimice y use solo herramientas autorizadas por la empresa", "Camino 3 · Prohibirle usar cualquier tecnología nueva"]}]}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 2 · El riesgo del mensaje de Camilo", "seccion_pdf": "Nivel 4 · Riesgo del mensaje", "campos": [{"id": "n4_riesgo", "tipo": "texto_largo", "etiqueta": "¿Por qué es un problema que Camilo pegue su mensaje del documento F en una IA gratuita? Nombra los datos en riesgo y la norma que se incumpliría.", "ayuda": "Escribe qué datos son personales y cuáles son sensibles, qué hace una IA gratuita con ellos y qué norma se vulnera.", "empieza_asi": "El problema es que una IA gratuita… los datos de salud son… y se incumple la Ley 1581 de 2012 porque…", "min": 250, "filas": 7, "placeholder": "Datos que identifican a la persona: …\nDatos sensibles (de salud): …\nQué puede hacer una IA gratuita con ellos: …\nNorma que se incumple y por qué: …"}]}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 3 · Anonimiza el mensaje", "seccion_pdf": "Nivel 4 · Mensaje anonimizado", "campos": [{"id": "n4_anonimo", "tipo": "texto_largo", "etiqueta": "Reescribe el informe de incapacidades del documento F de forma anonimizada, de modo que nadie pueda saber quién es quién ni qué enfermedad tiene.", "ayuda": "Escribe una línea por trabajador, sin nombres, sin cédulas y sin diagnósticos. Deja los días de incapacidad y el cargo.", "empieza_asi": "Trabajador 1, conductor: 12 días de incapacidad…", "min": 150, "filas": 6, "placeholder": "Trabajador 1, …: … días\nTrabajador 2, …: … días\nTrabajador 3, …: … días\nQué quité y por qué: …"}]}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 4 · Privacidad desde el diseño", "seccion_pdf": "Nivel 4 · Privacidad desde el diseño", "campos": [{"id": "n4_diseno", "tipo": "texto_largo", "etiqueta": "Si Andina usara el filtro y el chatbot, ¿qué datos pediría únicamente (los estrictamente necesarios) y qué datos NO pediría, según la privacidad desde el diseño?", "ayuda": "Escribe 2 listas: datos que sí se piden para filtrar conductores y para el chatbot, y datos que no se piden. Explica la regla en una frase.", "empieza_asi": "Para el filtro solo pediríamos… y no pediríamos… porque…", "min": 200, "filas": 6, "placeholder": "Datos que sí pedimos para el filtro: …\nDatos que no pedimos: …\nDatos que sí guarda el chatbot: …\nPor qué (regla de datos estrictamente necesarios): …"}]}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 5 · El aviso en lenguaje claro", "seccion_pdf": "Nivel 4 · Aviso y autorización", "campos": [{"id": "n4_aviso", "tipo": "texto_largo", "etiqueta": "Redacta el aviso para los candidatos y trabajadores de Andina que avisa que se usarán sistemas automatizados y pide su autorización, en lenguaje sencillo.", "ayuda": "Escribe 4 frases cortas, una por línea: qué datos se usan, para qué, qué decide la máquina y qué decide una persona, y cómo pide el trabajador una revisión humana.", "empieza_asi": "En Comercializadora Andina vamos a usar… Tus datos sirven para… Si no estás de acuerdo con un resultado…", "min": 300, "filas": 8, "placeholder": "Qué datos usamos: …\nPara qué los usamos: …\nQué hace el sistema y qué decide una persona: …\nCómo autorizas y cómo pides revisión humana: …"}]}, {"tipo": "campos", "item": 4, "titulo": "Pregunta 6 · Calidad de datos y pruebas", "seccion_pdf": "Nivel 4 · Calidad y responsabilidad demostrada", "campos": [{"id": "n4_calidad", "tipo": "texto_largo", "etiqueta": "El Maestro de personal tiene 3 copias distintas. ¿Qué pasaría si alimentan el sistema con ellas y qué documentos guardaría Andina para demostrar que cuida los datos?", "ayuda": "Escribe lo que pasaría con datos desactualizados (usa el concepto de calidad de datos) y 3 pruebas que Andina guardaría (responsabilidad demostrada).", "empieza_asi": "Si usan las 3 copias, el sistema… Para demostrar que cuidan los datos guardarían…", "min": 250, "filas": 8, "placeholder": "Qué pasa si se usan las 3 copias distintas: …\nQué haríamos antes: …\nPrueba 1 que Andina guarda: …\nPrueba 2: …\nPrueba 3: …"}]}]}, {"id": "n5", "titulo": "Nivel 5", "icono": "🚀", "nivel": 5, "encabezado": {"antetitulo": "Nivel 5 · 40 minutos · Insignia: Guía del cambio", "titulo": "Jefe final: el futuro de Andina", "texto": "Última parada: cómo acompañar al equipo de Andina a mediano y largo plazo. Trabajas el procedimiento **3C** y las situaciones reales de Colombia de la sección **6**."}, "bloques": [{"tipo": "aviso", "estilo": "clave", "titulo": "🔀 Lo que pasó por tu decisión del Nivel 4", "texto": "Lee **solo el párrafo del camino que eligió tu grupo**. Esta historia es la que continúa en este nivel."}, {"tipo": "texto", "texto": "**Camino 1 · Dejar que lo pegue.** El informe quedó bonito, pero los datos de salud de tres personas salieron de la empresa hacia un sistema que puede aprender de ellos. Según la guía, eso vulnera la confidencialidad y expone a la empresa a sanciones de la SIC.\n\n**Camino 2 · Anonimizar y usar herramientas autorizadas.** Camilo arma el informe sin datos que identifiquen a nadie y Andina puede demostrar que cuida los datos. Es el ejemplo de privacidad desde el diseño y responsabilidad demostrada.\n\n**Camino 3 · Prohibir toda tecnología.** Camilo se siente desconfiado y el equipo se asusta. La guía insiste en comunicar con transparencia que la IA complementa y no reemplaza, para evitar miedo y resistencia al cambio.", "titulo": "Lo que pasó con el mensaje de Camilo"}, {"tipo": "guia", "que_vas_a_hacer": "Armar el plan para acompañar a los trabajadores de Andina frente a la IA, con datos reales de Colombia. Tiempo sugerido: 40 minutos.", "que_necesitas": "El documento G del caso; en **Mis apuntes**, el procedimiento C (sección 3), las situaciones reales de Colombia (sección 6) y el concepto de reconversión (sección 2).", "pasos": ["Abran el procedimiento C y la sección 6 en Mis apuntes.", "Respondan la **pregunta 1**: qué brechas de habilidades tendría cada grupo de trabajadores.", "Respondan la **pregunta 2**: cómo usar los datos de ACT02 (documento G) para cuidar el bienestar sin señalar a nadie.", "Respondan la **pregunta 3**: qué indicadores revisarían.", "Respondan la **pregunta 4** con una cifra de cada situación real de Colombia.", "Respondan la **pregunta 5**: el plan de capacitación y comunicación.", "**Elijan su camino final** en la pregunta 6 y respondan la **pregunta 7**: el mensaje final para Hernán y Marcela."], "ejemplo": "Sobre otra empresa: «Los cajeros necesitan aprender a usar el datáfono nuevo; los administrativos, a leer reportes en Excel». Se nombra al grupo y la habilidad concreta.", "revisa": ["¿Usaron datos del documento G sin nombrar a ninguna persona?", "¿Cada cifra de la pregunta 4 viene de la sección 6?", "¿El plan dice quién hace qué y cuándo?", "¿El mensaje final habla de corto, mediano y largo plazo?"], "si_te_atascas": "Cuando una pregunta pida una cifra, búsquenla en la sección 6 de Mis apuntes: están en negrilla. Para el plan, piensen primero en el miedo de los conductores a perder el empleo."}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 1 · Brechas de habilidades", "seccion_pdf": "Nivel 5 · Brechas de habilidades", "campos": [{"id": "n5_brechas", "tipo": "texto_largo", "etiqueta": "Según el paso 1 del procedimiento C, ¿qué brechas de habilidades tendrían los conductores, los auxiliares de bodega y el personal administrativo de Andina frente a las nuevas herramientas?", "ayuda": "Una línea por grupo: qué habilidad digital, socioemocional o de pensamiento crítico necesitan reforzar y por qué.", "empieza_asi": "Los conductores necesitarían… porque… El personal administrativo…", "min": 200, "filas": 5, "placeholder": "Conductores: …\nAuxiliares de bodega: …\nPersonal administrativo: …"}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 2 · Bienestar con datos de grupo", "seccion_pdf": "Nivel 5 · Alertas de bienestar", "campos": [{"id": "n5_bienestar", "tipo": "texto_largo", "etiqueta": "Con los datos del documento G (9 retiros de 22 conductores, 38 horas extras al mes, 17 incapacidades), ¿qué alerta de bienestar detectarían sin señalar a ninguna persona y qué acción propondrían?", "ayuda": "Usa solo datos del grupo (agregados y anónimos). Escribe la alerta, qué datos la muestran y 2 acciones de cuidado.", "empieza_asi": "Los datos agregados muestran que los conductores… Proponemos…", "min": 250, "filas": 7, "placeholder": "Alerta que muestran los datos: …\nQué datos la muestran: …\nAcción 1: …\nAcción 2: …\nPor qué los datos son agregados y anónimos: …"}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 3 · Auditar el impacto", "seccion_pdf": "Nivel 5 · Seguimiento", "campos": [{"id": "n5_indicadores", "tipo": "texto_largo", "etiqueta": "Según el paso 3 del procedimiento C, ¿qué 3 indicadores revisaría Andina para saber si el sistema de IA funciona bien y es justo, y cada cuánto?", "ayuda": "Para cada indicador escribe qué mide, cada cuánto se revisa y qué se hace si sale mal. Incluye uno de equidad.", "empieza_asi": "Revisaríamos el tiempo de contratación cada… y si sale mal…", "min": 250, "filas": 7, "placeholder": "Indicador 1 (tiempo de contratación): qué mide … / cada cuánto … / si sale mal …\nIndicador 2 (satisfacción laboral): …\nIndicador 3 (equidad): …"}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 4 · Situaciones reales de Colombia", "seccion_pdf": "Nivel 5 · Situaciones reales", "campos": [{"id": "n5_situaciones", "tipo": "texto_largo", "etiqueta": "De las 4 situaciones reales de la sección 6, ¿qué cifra o hecho de cada una usarían para convencer a Hernán y qué significa para Andina?", "ayuda": "Una línea por situación: la cifra o el hecho exacto de la sección 6 y qué significa para Andina (110 trabajadores).", "empieza_asi": "Situación 1: menos del 30 % de las empresas… para Andina eso significa…", "min": 350, "filas": 9, "placeholder": "1. Uso de la IA en las empresas de Colombia: cifra … / para Andina …\n2. Piloto en una empresa mediana de servicios: hecho … / para Andina …\n3. Impacto en el empleo de las ciudades capitales: cifra … / para Andina …\n4. Brechas digitales de la región: cifra … / para Andina …"}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 5 · Plan de capacitación y comunicación", "seccion_pdf": "Nivel 5 · Plan de acompañamiento", "campos": [{"id": "n5_plan", "tipo": "texto_largo", "etiqueta": "Armen el plan para acompañar a los 110 trabajadores de Andina: ¿quién conforma el comité, qué se capacita, cómo se comunica el cambio y cómo se hace la reconversión?", "ayuda": "Escribe 5 líneas con acciones concretas. En la reconversión menciona el programa o la entidad que nombra la sección 4 de Mis apuntes.", "empieza_asi": "El comité estaría formado por… La capacitación empezaría con… Para comunicar…", "min": 350, "filas": 9, "placeholder": "Comité de supervisión (quiénes lo forman): …\nQué se capacita y a quién: …\nCómo se comunica a los conductores que la IA complementa y no reemplaza: …\nReconversión (programa o entidad): …\nQué haría diferente de lo que ofrece el proveedor (documento B): …"}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 6 · Tu decisión final", "seccion_pdf": "Nivel 5 · Decisión final", "campos": [{"id": "n5_camino", "tipo": "opcion", "etiqueta": "Último movimiento: ¿con qué ritmo propone tu grupo llevar la IA a Talento Humano de Andina?", "ayuda": "Elige una sola opción. Tu mensaje final de la pregunta 7 la explica.", "opciones": ["Camino 1 · Todo de una vez: filtro y chatbot en toda la empresa ya", "Camino 2 · Por etapas: corto, mediano y largo plazo, con comité y capacitación", "Camino 3 · Esperar a que haya una ley general de IA antes de hacer nada"]}]}, {"tipo": "campos", "item": 5, "titulo": "Pregunta 7 · Mensaje final para Hernán y Marcela", "seccion_pdf": "Nivel 5 · Mensaje final", "campos": [{"id": "n5_mensaje", "tipo": "texto_largo", "etiqueta": "Escriban el mensaje final a Hernán y Marcela: ¿qué hace Andina en el corto, en el mediano y en el largo plazo con la IA en Talento Humano?", "ayuda": "Una frase por plazo con una acción concreta. Cierra con la frase que resuma el criterio humano que debe guiar todo.", "empieza_asi": "En el corto plazo Andina hace… En el mediano plazo… En el largo plazo…", "min": 250, "filas": 7, "placeholder": "Corto plazo: …\nMediano plazo: …\nLargo plazo: …\nLo que nunca debe dejar de hacer una persona: …"}]}, {"tipo": "aviso", "estilo": "clave", "titulo": "🎬 Final del juego", "texto": "Después de elegir tu camino final y escribir tu mensaje, lee **el final que corresponde a tu decisión** y comenten en grupo si les parece justo."}, {"tipo": "texto", "texto": "**Final del Camino 1 · Todo de una vez.** Andina lanza todo junto sin capacitar ni comunicar. La guía describe el resultado: miedo a perder el empleo, resistencia al cambio y una herramienta que se usa poco o mal.\n\n**Final del Camino 2 · Por etapas.** Andina avanza con comité, capacitación y seguimiento, como en el piloto de la empresa mediana de la sección 6, donde el tiempo de contratación bajó y subió la percepción de equidad. Es el final que más se parece al que muestra la guía.\n\n**Final del Camino 3 · Esperar la ley.** Andina no hace nada mientras llega una ley. Pero la guía recuerda que sí hay reglas vigentes (la Circular 002 de 2024, la Ley 1581 y otras) y que el Proyecto de Ley 042 de 2025 sigue en trámite. Mientras tanto, la presión por ahorrar tiempo sigue y las personas se quedan sin preparación.", "titulo": "Los tres finales"}]}], "rubrica": [{"criterio": "Criterio 1 · Conceptos y diferenciaciones", "descripcion": "Clasifica los términos de la IA y los diferencia con ejemplos de Andina (secciones 1 y 2).", "niveles": ["Clasifica los 15 conceptos sin repetir ninguno, explica algoritmo, machine learning e IA con ejemplos del caso, da las 3 diferenciaciones con las dos cifras y relaciona tareas de Marcela y Camilo con exposición y complementariedad, y justifica su camino con el corto, mediano y largo plazo.", "Clasifica los 15 conceptos y explica las diferenciaciones, pero un ejemplo es general o falta una cifra, y justifica su camino de forma general.", "Clasifica entre 11 y 14 conceptos o repite alguno, y explica con definiciones copiadas sin ejemplos de Andina.", "Clasifica menos de 11 conceptos y confunde términos (por ejemplo, IA con algoritmo).", "No responde o responde sin relación con los conceptos."]}, {"criterio": "Criterio 2 · Evaluación previa de la propuesta", "descripcion": "Aplica los pasos, documentos y normas a la propuesta del gerente (3A, 4 y 5).", "niveles": ["Aplica los 6 pasos con acciones concretas, elige 3 documentos con quién los llena y para qué, explica el FURAG, ubica cada norma (incluido que el Proyecto de Ley 042 está en trámite) y recomienda con 3 razones que usan condiciones del proveedor, y justifica el camino elegido con 3 razones de la oferta o de una norma.", "Aplica los 6 pasos y recomienda con razones, pero en documentos o normas falta una explicación, y justifica el camino con razones generales.", "Aplica menos de 6 pasos o la recomendación no usa las condiciones del documento B.", "Menciona pasos o normas sueltos sin aplicarlos a la propuesta de Hernán.", "No responde o responde sin relación con la propuesta."]}, {"criterio": "Criterio 3 · Operación diaria con supervisión humana", "descripcion": "Detecta el sesgo y la alucinación y define la revisión humana (3B y 7).", "niveles": ["Cuenta correctamente los candidatos que no pasaron, describe el patrón con datos de 3 candidatos, identifica la respuesta 3 de Andi como alucinación con el dato que la delata, deja la decisión final en una persona, diseña el canal de revisión y une los 6 errores con el caso, y justifica el camino elegido sobre el filtro con el procedimiento B.", "Describe el patrón con datos y detecta la alucinación, pero el canal de revisión o los errores quedan incompletos, y justifica el camino de forma general.", "Detecta el sesgo o la alucinación, pero no explica por qué o no usa datos de los documentos C, D o E.", "Responde de forma general sin comparar con los documentos del caso.", "No responde o responde sin relación con el caso."]}, {"criterio": "Criterio 4 · Datos y privacidad", "descripcion": "Protege los datos y redacta el aviso en lenguaje claro (privacidad desde el diseño, Ley 1581, Circular SIC 002).", "niveles": ["Nombra datos personales y sensibles del mensaje de Camilo y la norma incumplida, entrega el mensaje sin nombres, cédulas ni diagnósticos, lista datos mínimos, redacta un aviso claro con datos, finalidad, decisión humana y revisión, y explica el riesgo de las 3 copias del Maestro con 3 pruebas que Andina guarda, y justifica el camino elegido con la Ley 1581 o la Circular 002.", "Anonimiza bien y redacta el aviso, pero omite un elemento del aviso o una prueba, y justifica el camino de forma general.", "Anonimiza solo en parte (queda un nombre, una cédula o un diagnóstico) o el aviso usa lenguaje difícil.", "Identifica el riesgo sin entregar el mensaje anonimizado ni el aviso.", "No responde o responde sin relación con los datos."]}, {"criterio": "Criterio 5 · Mediano y largo plazo", "descripcion": "Arma un plan de capacitación y comunicación con datos de la guía e indicadores (3C y 6).", "niveles": ["Define brechas por grupo, una alerta de bienestar con datos agregados y anónimos, 3 indicadores con frecuencia y acción, usa una cifra exacta de cada una de las 4 situaciones reales, arma el plan con comité, capacitación, comunicación y reconversión, y cierra con un mensaje que cubre los tres plazos, y su decisión final coincide con su mensaje y con una situación de la sección 6.", "Cubre todos los elementos del plan, pero una cifra es imprecisa o un plazo no tiene acción concreta, y su decisión final se explica de forma general.", "Cubre la mayoría de los elementos con acciones generales o con menos de 3 cifras de la sección 6.", "Plan poco claro, sin indicadores o sin cifras de la guía.", "No responde o responde sin relación con el plan."]}], "reglas_cruzadas": [{"tipo": "distintos", "campos": ["n3_filtro", "n3_limites"], "mensaje": "Estas dos respuestas dicen lo mismo. En la primera cuenta cómo se usa el filtro de hojas de vida; en la segunda, los límites del chatbot."}]}</script>
+<script>
+/* =====================================================================
+   Motor de miniwebs · plantilla común (i3 y POLI)
+   Pinta la actividad desde CONTENIDO (JSON) y MARCA (datos de entidad).
+   No editar por sesión: cada sesión solo cambia contenido.json.
+   ===================================================================== */
+"use strict";
+const C = JSON.parse(document.getElementById("contenido").textContent);
+const M = JSON.parse(document.getElementById("marca").textContent);
+const WEBHOOK_URL = M.webhook;
+const STORAGE_KEY = C.actividad_id + "_v1";
+
+/* ---------- utilidades ---------- */
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>"); }
+function md(txt){
+  if (!txt) return "";
+  const out = []; let list = null;
+  const close = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  String(txt).split(/\n/).forEach(raw => {
+    const l = raw.trim();
+    if (!l){ close(); return; }
+    let m;
+    if ((m = l.match(/^[-•]\s+(.*)/))){ if (list !== "ul"){ close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    if ((m = l.match(/^\d+[.)]\s+(.*)/))){ if (list !== "ol"){ close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inl(m[1])}</li>`); return; }
+    close(); out.push(`<p>${inl(l)}</p>`);
+  });
+  close(); return out.join("");
+}
+const $ = id => document.getElementById(id);
+function val(id){ const el = $(id); return el ? String(el.value || "").trim() : ""; }
+
+/* ---------- registro de campos ---------- */
+const FIELDS = []; const BLOCKS_BY_ITEM = {1:[],2:[],3:[],4:[],5:[]};
+function regField(f, tab, block){
+  f.tab = tab.id; f.item = block.item; f.tipo = f.tipo || "texto_largo";
+  if (f.min == null) f.min = f.tipo === "texto_largo" ? 120 : (f.tipo === "texto" ? 15 : 0);
+  FIELDS.push(f); return f;
+}
+C.pestanas.forEach(tab => (tab.bloques || []).forEach(b => {
+  if (b.tipo === "campos"){ b.campos.forEach(f => regField(f, tab, b)); BLOCKS_BY_ITEM[b.item].push(b); }
+  if (b.tipo === "comparativo"){
+    b._campos = [];
+    b.variables.forEach(v => b.opciones.forEach((o, i) => {
+      const f = regField({ id: `${v.id}__${i+1}`, tipo: "texto_largo", etiqueta: `${v.nombre} · ${o}`, ayuda: v.ayuda, min: v.min ?? 60, _comp: true }, tab, b);
+      b._campos.push(f);
+    }));
+    if (b.cierre){ b._campos.push(regField(b.cierre, tab, b)); }
+    BLOCKS_BY_ITEM[b.item].push(b);
+  }
+}));
+const FIELD_BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
+const TAB_HAS_FIELDS = id => FIELDS.some(f => f.tab === id);
+
+/* ---------- render de bloques ---------- */
+function tablaHTML(t){
+  return `<div class="tbl-wrap">${t.titulo ? `<p class="tbl-title">${inl(t.titulo)}</p>` : ""}<table class="tbl"><thead><tr>${t.columnas.map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="td-key"' : ""}>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const AYUDA_ENLACE = `<details class="howto"><summary>¿Cómo copio el enlace de mi trabajo?</summary><ol>
+<li><strong>Google Drive:</strong> abre Drive, toca los tres puntos (⋮) del archivo, elige «Compartir», cambia «Acceso general» a «Cualquier persona con el enlace», toca «Copiar vínculo» y pégalo aquí.</li>
+<li><strong>Canva:</strong> abre tu diseño, toca «Compartir», cambia el acceso a «Cualquier persona con el enlace», toca «Copiar enlace» y pégalo aquí.</li>
+<li><strong>YouTube:</strong> sube el video como «No listado», toca «Compartir», luego «Copiar enlace» y pégalo aquí.</li>
+<li>Antes de enviar, abre tu enlace en otra pestaña para comprobar que se ve.</li></ol></details>`;
+function fieldHTML(f){
+  let input;
+  if (f.tipo === "opcion"){
+    input = `<select id="${f.id}" data-save class="inp"><option value="">${esc(f.placeholder || "Elige una opción…")}</option>${f.opciones.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`;
+  } else if (f.tipo === "texto_largo"){
+    input = `<textarea id="${f.id}" data-save rows="${f.filas || 4}" class="inp" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+  } else if (f.tipo === "numero"){
+    input = `<input id="${f.id}" data-save type="number" inputmode="decimal" step="any" class="inp inp-num" />`;
+  } else if (f.tipo === "enlace"){
+    input = `<input id="${f.id}" data-save type="url" inputmode="url" class="inp" placeholder="https://…" />`;
+  } else {
+    input = `<input id="${f.id}" data-save type="text" class="inp" placeholder="${esc(f.placeholder || "")}" />`;
+  }
+  const help = f.ayuda ? `<p class="fhelp">✏️ ${inl(f.ayuda)}</p>` : "";
+  const start = f.empieza_asi ? `<p class="fstart">Puedes empezar así: <em>${inl(f.empieza_asi)}</em></p>` : "";
+  const cnt = f.min ? `<p class="fcount"><span id="cnt-${f.id}">0</span> de ${f.min} caracteres como mínimo</p>` : "";
+  const grp = f.grupo ? `<p class="badge">${esc(f.grupo)}</p>` : "";
+  return `${grp}<div class="field" data-field="${f.id}"><label for="${f.id}" class="flabel">${inl(f.etiqueta)}</label>${help}${start}${f.tipo === "enlace" ? AYUDA_ENLACE : ""}${input}${cnt}<p id="err-${f.id}" class="ferr hidden"></p></div>`;
+}
+function guiaHTML(g){
+  return `<div class="guide">
+    <div><h4>🎯 Qué vas a hacer</h4>${md(g.que_vas_a_hacer)}</div>
+    <div><h4>🧰 Qué necesitas</h4>${md(g.que_necesitas)}${g.tabla ? tablaHTML(g.tabla) : ""}</div>
+    <div><h4>👣 Paso a paso</h4><ol>${g.pasos.map(p => `<li>${inl(p)}</li>`).join("")}</ol></div>
+    <div class="g-ex"><h4>💡 Ejemplo</h4>${md(g.ejemplo)}</div>
+    <div><h4>✔️ Antes de seguir, revisa</h4><ul>${g.revisa.map(p => `<li>${inl(p)}</li>`).join("")}</ul></div>
+    <div class="g-help"><h4>🆘 Si te atascas</h4>${md(g.si_te_atascas)}</div>
+    ${C.panel_lateral ? `<button type="button" class="btn btn-info" onclick="openDrawer()">${esc(C.panel_lateral.boton)}</button>` : ""}
+  </div>`;
+}
+function rubricaHTML(){
+  return `<div class="card rub">
+    <h3>📋 Rúbrica de evaluación</h3>
+    <p class="aviso aviso-clave">Esta rúbrica es solo informativa: <strong>aquí no diligencias nada</strong>. Léela y tenla en cuenta mientras trabajas, para que tu entrega quede completa.</p>
+    ${C.rubrica.map((c, ci) => `<details class="rub-c"${ci === 0 ? " open" : ""}><summary>${inl(c.criterio)}</summary><p>${inl(c.descripcion)}</p>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nivel</th><th>Qué se ve en tu trabajo</th></tr></thead><tbody>${c.niveles.map((t, i) => `<tr><td class="td-key td-c">${5 - i}</td><td>${inl(t)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}
+  </div>`;
+}
+function bloqueHTML(b){
+  switch (b.tipo){
+    case "texto": return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${md(b.texto)}</div>`;
+    case "aviso": return `<div class="aviso aviso-${b.estilo || "info"}">${b.titulo ? `<h4>${inl(b.titulo)}</h4>` : ""}${md(b.texto)}</div>`;
+    case "tabla": return `<div class="card">${tablaHTML(b)}</div>`;
+    case "documentos": return `<div class="docs">${b.titulo ? `<h3 class="docs-title">${inl(b.titulo)}</h3>` : ""}${b.documentos.map(d => `<article class="doc"><p class="doc-tag">${esc(d.etiqueta || "")}</p><h3>${inl(d.titulo)}</h3>${md(d.texto)}${d.tabla ? tablaHTML(d.tabla) : ""}</article>`).join("")}</div>`;
+    case "guia": return guiaHTML(b);
+    case "rubrica": return rubricaHTML();
+    case "campos": {
+      const box = b.disposicion === "lienzo" ? "fields lienzo" : "fields";
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="${box}">${b.campos.map(fieldHTML).join("")}</div></div>`;
+    }
+    case "comparativo": {
+      const head = `<tr><th>Lo que comparas</th>${b.opciones.map(o => `<th>${inl(o)}</th>`).join("")}</tr>`;
+      const rows = b.variables.map(v => `<tr><td class="td-key"><strong>${inl(v.nombre)}</strong>${v.ayuda ? `<p class="fhelp">✏️ ${inl(v.ayuda)}</p>` : ""}</td>${b.opciones.map((o, i) => { const id = `${v.id}__${i+1}`; return `<td data-field="${id}"><label class="sr-only" for="${id}">${esc(v.nombre + " · " + o)}</label><textarea id="${id}" data-save rows="3" class="inp"></textarea><p class="fcount"><span id="cnt-${id}">0</span> de ${FIELD_BY_ID[id].min}</p><p id="err-${id}" class="ferr hidden"></p></td>`; }).join("")}</tr>`).join("");
+      return `<div class="card">${b.titulo ? `<h3>${inl(b.titulo)}</h3>` : ""}${b.descripcion ? md(b.descripcion) : ""}<div class="tbl-wrap"><table class="tbl comp">${head}${rows}</table></div>${b.cierre ? `<div class="fields">${fieldHTML(b.cierre)}</div>` : ""}</div>`;
+    }
+    default: return "";
+  }
+}
+function tabHTML(tab, idx){
+  const hero = tab.encabezado ? `<div class="hero"><p class="hero-pre">${inl(tab.encabezado.antetitulo || "")}</p><h2>${inl(tab.encabezado.titulo)}</h2>${tab.encabezado.texto ? md(tab.encabezado.texto) : ""}</div>` : `<h2 class="tab-h2">${inl(tab.titulo)}</h2>`;
+  const next = C.pestanas[idx + 1];
+  const nav = `<div class="next"><button type="button" class="btn btn-primary" onclick="goTab('${next ? next.id : "enviar"}')">Siguiente: ${esc(next ? next.titulo : "Enviar")} ▶</button></div>`;
+  return `<section id="panel-${tab.id}" class="tab-panel hidden">${hero}<div id="lock-${tab.id}" class="aviso aviso-alerta hidden"></div><div class="tab-body">${(tab.bloques || []).map(bloqueHTML).join("")}</div>${nav}</section>`;
+}
+function enviarHTML(){
+  return `<section id="panel-enviar" class="tab-panel hidden">
+    <h2 class="tab-h2">✅ Revisa y envía</h2>
+    <div class="card"><h3>Lista de chequeo</h3><p>Toca cualquier punto pendiente para ir directo a ese campo.</p><div id="checklist" class="checklist"></div></div>
+    <div class="card"><h3>Envía tu trabajo</h3>
+      <ol><li>Revisa que la lista de chequeo esté toda en verde.</li><li>Pulsa «Enviar al docente» y espera el mensaje verde.</li><li>Después pulsa «Descargar PDF» y guárdalo como evidencia.</li></ol>
+      <div class="btns"><button id="btn-enviar" type="button" class="btn btn-ok" onclick="sendWork()">Enviar al docente ▶</button>
+      <button id="btn-pdf" type="button" class="btn btn-off" disabled onclick="openPreview()">🔒 Descargar PDF</button></div>
+      <div id="send-msg" class="msg hidden" role="status" aria-live="polite"></div>
+    </div></section>`;
+}
+
+/* ---------- armado de la página ---------- */
+function build(){
+  document.title = `${C.titulo} · ${M.nombre}`;
+  $("h-entidad").textContent = M.nombre;
+  $("h-sello").textContent = M.sello;
+  $("h-titulo").textContent = C.titulo;
+  $("h-sub").textContent = C.subtitulo || "";
+  $("input-materia").value = C.materia;
+  $("input-actividad-id").value = C.actividad_id;
+  if (C.modo === "individual"){
+    $("lbl-grupo").textContent = "Escribe tu nombre completo";
+    $("hlp-grupo").textContent = "Nombre y apellido, como aparece en la lista de clase.";
+    $("box-participantes").classList.add("hidden");
+  }
+  const tabs = [...C.pestanas, {id: "enviar", titulo: "Enviar", icono: "✅"}];
+  $("nav-tabs").innerHTML = tabs.map(t => `<button type="button" class="tab-btn" data-tab="${t.id}" id="tabbtn-${t.id}">${esc(t.icono || "")} ${esc(t.titulo)}<span class="tab-dot" id="dot-${t.id}"></span></button>`).join("");
+  $("main").innerHTML = C.pestanas.map(tabHTML).join("") + enviarHTML();
+  if (C.panel_lateral){
+    const src = C.pestanas.find(t => t.id === C.panel_lateral.pestana);
+    $("drawer-title").textContent = C.panel_lateral.titulo;
+    $("drawer-content").innerHTML = src ? (src.bloques || []).map(bloqueHTML).join("") : "";
+    $("fab").textContent = C.panel_lateral.boton;
+  }
+  const hid = document.createElement("div"); hid.className = "hidden";
+  hid.innerHTML = [1,2,3,4,5].map(i => `<textarea id="item-${i}" aria-hidden="true" tabindex="-1"></textarea>`).join("");
+  document.body.appendChild(hid);
+}
+
+/* ---------- navegación ---------- */
+let currentTab = C.pestanas[0].id;
+function goTab(name){
+  if (C.gamificado && isLocked(name)){ showLock(name); }
+  currentTab = name;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  const fab = $("fab"); if (fab) fab.classList.toggle("hidden", !(C.panel_lateral && TAB_HAS_FIELDS(name)));
+  if (name === "enviar") renderChecklist();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function openDrawer(){ $("drawer").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ $("drawer").classList.add("hidden"); document.body.style.overflow = ""; }
+function goField(id){
+  const f = FIELD_BY_ID[id]; goTab(f ? f.tab : "inicio");
+  setTimeout(() => { const el = $(id); if (el){ el.scrollIntoView({behavior: "smooth", block: "center"}); el.focus({preventScroll: true}); } }, 250);
+}
+
+/* ---------- niveles (reto gamificado) ---------- */
+const NIVELES = C.pestanas.filter(t => t.nivel).sort((a, b) => a.nivel - b.nivel);
+function tabComplete(id){ return FIELDS.filter(f => f.tab === id).every(f => !fieldError(f)); }
+function isLocked(id){
+  const t = C.pestanas.find(x => x.id === id); if (!t || !t.nivel) return false;
+  return NIVELES.filter(n => n.nivel < t.nivel).some(n => !tabComplete(n.id));
+}
+function showLock(id){
+  const box = $("lock-" + id), body = document.querySelector(`#panel-${id} .tab-body`);
+  const locked = isLocked(id);
+  if (box){ box.classList.toggle("hidden", !locked); box.innerHTML = locked ? "<h4>🔒 Nivel bloqueado</h4><p>Completa todos los campos del nivel anterior (sin avisos rojos) para desbloquear este nivel.</p>" : ""; }
+  if (body) body.classList.toggle("locked", locked);
+}
+function updateLevels(){
+  if (!C.gamificado) return;
+  NIVELES.forEach(n => {
+    showLock(n.id);
+    const b = $("tabbtn-" + n.id); if (!b) return;
+    b.classList.toggle("tab-locked", isLocked(n.id));
+    b.classList.toggle("tab-badge", tabComplete(n.id));
+  });
+}
+
+/* ---------- validación ---------- */
+function checkText(v, min, minWords){
+  if (!v) return "Este campo está vacío.";
+  if (v.length < min) return `Escribe un poco más: llevas ${v.length} de ${min} caracteres como mínimo.`;
+  if (/([a-záéíóúüñ])\1{3,}/i.test(v)) return "Hay una letra repetida muchas veces seguidas. Escribe palabras completas.";
+  const words = v.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [];
+  if (new Set(words).size < minWords) return `Explica con más palabras distintas: necesitas al menos ${minWords} palabras diferentes.`;
+  if (words.length >= 4){
+    const cnt = {}; words.forEach(w => cnt[w] = (cnt[w] || 0) + 1);
+    if (Math.max(...Object.values(cnt)) > words.length / 2) return "Una misma palabra se repite demasiado. Explícalo con tus palabras.";
+  }
+  return "";
+}
+function fieldError(f){
+  const v = val(f.id);
+  if (f.tipo === "opcion") return v ? "" : "Elige una opción de la lista.";
+  if (f.tipo === "numero"){
+    if (v === "") return "Escribe un número.";
+    const n = Number(v.replace(",", "."));
+    if (isNaN(n)) return "Escribe solo el número.";
+    if (f.rango && (n < f.rango[0] || n > f.rango[1])) return `Escribe un número entre ${f.rango[0]} y ${f.rango[1]}.`;
+    return "";
+  }
+  if (f.tipo === "enlace"){
+    if (!v) return "Pega aquí el enlace de tu trabajo.";
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(v)) return "El enlace debe empezar por https:// y no tener espacios. Cópialo de nuevo con el botón «Copiar enlace».";
+    return "";
+  }
+  return checkText(v, f.min, f.tipo === "texto_largo" ? 6 : 3);
+}
+function crossErrors(){
+  const errs = {};
+  (C.reglas_cruzadas || []).forEach(r => {
+    if (r.tipo === "distintos"){
+      const seen = {};
+      r.campos.forEach(id => { const v = val(id).toLowerCase().replace(/\s+/g, " "); if (!v) return; if (seen[v]) errs[id] = r.mensaje || "Este valor ya lo usaste en otro campo. Elige uno distinto."; seen[v] = true; });
+    }
+  });
+  return errs;
+}
+function setErr(id, msg){
+  const p = $("err-" + id), el = $(id);
+  if (!p || !el) return;
+  p.textContent = msg ? "⚠️ " + msg : ""; p.classList.toggle("hidden", !msg);
+  el.classList.toggle("is-invalid", !!msg);
+}
+function identErrors(){
+  const e = [];
+  const g = val("input-grupo");
+  if (C.modo === "individual"){
+    if (!(g.length >= 8 && g.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-grupo", "Tu nombre completo", "Escribe tu nombre y apellido."]);
+  } else {
+    if (g.length < 3) e.push(["input-grupo", "Nombre del grupo", "Escribe el nombre de tu grupo o pareja (mínimo 3 caracteres)."]);
+    const p = val("input-participantes");
+    if (!(p.length >= 8 && p.split(/\s+/).filter(Boolean).length >= 2)) e.push(["input-participantes", "Integrantes", "Escribe nombre y apellido de cada integrante."]);
+  }
+  return e;
+}
+function validateAll(showInline){
+  const cross = crossErrors(); const errors = [];
+  const ie = identErrors();
+  ["input-grupo", "input-participantes"].forEach(id => { const x = ie.find(e => e[0] === id); setErr(id, x && (showInline || val(id)) ? x[2] : ""); });
+  ie.forEach(([id, label, msg]) => errors.push({id, tab: "ident", label, msg}));
+  FIELDS.forEach(f => {
+    const e = fieldError(f) || cross[f.id] || "";
+    setErr(f.id, (showInline || val(f.id) !== "") ? e : "");
+    if (e) errors.push({id: f.id, tab: f.tab, label: f.etiqueta, msg: e});
+  });
+  return errors;
+}
+
+/* ---------- progreso y chequeo ---------- */
+function updateProgress(){
+  let ok = 0;
+  FIELDS.forEach(f => {
+    const v = val(f.id); const c = $("cnt-" + f.id); if (c){ c.textContent = v.length; c.parentElement.classList.toggle("fcount-ok", v.length >= f.min); }
+    if (!fieldError(f)) ok++;
+  });
+  const pct = FIELDS.length ? Math.round(ok * 100 / FIELDS.length) : 0;
+  $("progress-bar").style.width = pct + "%"; $("progress-txt").textContent = `Avance: ${pct}%`;
+  C.pestanas.forEach(t => { const d = $("dot-" + t.id); if (d && TAB_HAS_FIELDS(t.id)) d.classList.toggle("done", tabComplete(t.id)); });
+  updateLevels();
+  validateAll(false);
+}
+function renderChecklist(){
+  const errors = validateAll(true);
+  const box = $("checklist");
+  if (!errors.length){ box.innerHTML = `<p class="chk chk-ok">🎉 Todo está completo. Ya puedes enviar tu trabajo.</p>`; return; }
+  const tabName = id => id === "ident" ? "Datos del grupo" : (C.pestanas.find(t => t.id === id) || {}).titulo;
+  box.innerHTML = errors.map(e => `<button type="button" class="chk" onclick="${e.tab === "ident" ? `document.getElementById('${e.id}').focus();window.scrollTo({top:0,behavior:'smooth'})` : `goField('${e.id}')`}"><strong>${esc(tabName(e.tab))} · ${esc(e.label)}</strong><span>${esc(e.msg)}</span></button>`).join("");
+}
+
+/* ---------- ítems del payload ---------- */
+function blockFields(b){ return b.tipo === "comparativo" ? b._campos : b.campos; }
+function buildItems(){
+  [1,2,3,4,5].forEach(i => {
+    const lines = [];
+    BLOCKS_BY_ITEM[i].forEach(b => {
+      if (lines.length) lines.push("");
+      lines.push(String(b.seccion_pdf || b.titulo || ("Parte del criterio " + i)).toUpperCase());
+      blockFields(b).forEach(f => lines.push(`${f.etiqueta_corta || f.etiqueta}: ${val(f.id)}`));
+    });
+    $("item-" + i).value = lines.join("\n");
+  });
+}
+function getFormData(){
+  buildItems();
+  const individual = C.modo === "individual";
+  return {
+    materia: C.materia,
+    actividad_id: C.actividad_id,
+    grupo: individual ? "Individual" : val("input-grupo"),
+    participantes: individual ? val("input-grupo") : val("input-participantes"),
+    item1: $("item-1").value, item2: $("item-2").value, item3: $("item-3").value, item4: $("item-4").value, item5: $("item-5").value,
+    estado: "Entregado"
+  };
+}
+
+/* ---------- envío ---------- */
+function showMsg(kind, html){ const m = $("send-msg"); m.className = "msg msg-" + kind; m.innerHTML = html; }
+function setPdf(on){ const b = $("btn-pdf"); b.disabled = !on; b.textContent = on ? "Descargar PDF ▶" : "🔒 Descargar PDF"; b.className = "btn " + (on ? "btn-primary" : "btn-off"); }
+let sending = false;
+async function sendWork(){
+  if (sending) return;
+  const errors = validateAll(true); renderChecklist();
+  if (errors.length){ showMsg("err", `Aún faltan ${errors.length} campo(s). Mira la lista de chequeo de arriba: toca cada punto para ir a completarlo.`); return; }
+  sending = true; const btn = $("btn-enviar"); btn.disabled = true; btn.textContent = "Enviando…";
+  showMsg("wait", "Enviando tu trabajo… no cierres esta página.");
+  try {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
+    const res = await fetch(WEBHOOK_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(getFormData()), signal: ctrl.signal});
+    clearTimeout(timer);
+    const txt = await res.text(); let data = {}; try { data = JSON.parse(txt); } catch(e) {}
+    if (data.status === "success"){
+      state.sent = true; state.sentAt = new Date().toLocaleString("es-CO"); saveState(); setPdf(true);
+      showMsg("ok", "¡Listo! Tu trabajo llegó al docente. Ahora pulsa «Descargar PDF» y guárdalo como evidencia.");
+    } else { throw new Error(data.message || "Respuesta inesperada"); }
+  } catch(err){
+    showMsg("err", "No se pudo enviar tu trabajo. Revisa tu conexión a internet y vuelve a pulsar «Enviar al docente». Si sigue fallando, no cierres la página: pulsa «Descargar respaldo» y avísale a tu docente.");
+  } finally { sending = false; btn.disabled = false; btn.textContent = "Enviar al docente ▶"; }
+}
+
+/* ---------- PDF (vista previa imprimible) ---------- */
+function openPreview(){
+  if (!state.sent){ showMsg("err", "Primero envía tu trabajo con «Enviar al docente». El PDF se activa después de un envío exitoso."); return; }
+  const w = window.open("", "_blank");
+  if (!w){ showMsg("err", "Tu navegador bloqueó la ventana del PDF. Permite las ventanas emergentes para esta página y vuelve a pulsar «Descargar PDF»."); return; }
+  const d = getFormData();
+  const secs = [1,2,3,4,5].map(i => BLOCKS_BY_ITEM[i].map(b => `<h2>${esc(b.seccion_pdf || b.titulo || "Criterio " + i)}</h2>` + blockFields(b).map(f => `<div class="q"><p class="lbl">${esc(f.etiqueta)}</p><div class="ans">${esc(val(f.id)) || "—"}</div></div>`).join("")).join("")).join("");
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(C.actividad_id)} · ${esc(d.grupo)}</title><style>
+  @page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;margin:24px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+  @media (max-width:600px){body{margin:12px}}
+  h1{color:${M.pdf_color};font-size:22px;margin:0 0 4px}h2{color:${M.pdf_color};font-size:16px;margin:22px 0 8px;border-bottom:2px solid ${M.pdf_color};padding-bottom:4px}
+  .meta{border:1px solid #94a3b8;border-radius:8px;padding:10px;margin:12px 0;font-size:13px}
+  .q{margin:0 0 10px;page-break-inside:avoid;break-inside:avoid}.lbl{font-weight:bold;font-size:13px;margin:0 0 4px}
+  .ans{border:1px solid #94a3b8;border-radius:6px;padding:8px;font-size:13px;white-space:pre-wrap}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.bar button{background:${M.pdf_color};color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+  @media print{.no-print{display:none!important}body{margin:0}}</style></head><body>
+  <div class="bar no-print"><button onclick="window.print()">Imprimir o Guardar como PDF</button></div>
+  <p class="no-print" style="font-size:13px">Pulsa el botón y, en «Destino», elige «Guardar como PDF».</p>
+  <p style="font-weight:bold;color:${M.pdf_color};margin:0">${esc(M.nombre)}</p><h1>${esc(C.titulo)}</h1>
+  <div class="meta"><b>Materia:</b> ${esc(C.materia)}<br><b>Actividad:</b> ${esc(C.actividad_id)}<br><b>${C.modo === "individual" ? "Estudiante" : "Grupo"}:</b> ${esc(C.modo === "individual" ? d.participantes : d.grupo)}${C.modo === "individual" ? "" : `<br><b>Integrantes:</b> ${esc(d.participantes)}`}<br><b>Fecha y hora del envío:</b> ${esc(state.sentAt)}</div>
+  ${secs}</body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ---------- guardado local y respaldo ---------- */
+let state = {sent: false, sentAt: ""};
+function collect(){ const d = {}; document.querySelectorAll("[data-save]").forEach(el => d[el.id] = el.value); return d; }
+function saveState(){
+  const s = $("save-indicator");
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()}));
+    s.textContent = "Guardado automático ✓ " + new Date().toLocaleTimeString("es-CO", {hour: "2-digit", minute: "2-digit"});
+  } catch(e){ s.textContent = "⚠️ Este navegador no guarda solo: descarga el respaldo"; }
+}
+function applyData(obj){
+  const values = obj.values || {};
+  Object.entries(values).forEach(([id, v]) => { const el = $(id); if (el && el.hasAttribute("data-save")) el.value = v; });
+  state.sent = !!obj.sent; state.sentAt = obj.sentAt || ""; setPdf(state.sent);
+}
+function loadState(){ try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) applyData(JSON.parse(raw)); } catch(e) {} }
+function downloadBackup(){
+  const data = {actividad_id: C.actividad_id, values: collect(), sent: state.sent, sentAt: state.sentAt, savedAt: new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  const g = (val("input-grupo") || "respaldo").replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ_-]+/g, "_");
+  a.href = URL.createObjectURL(blob); a.download = `${C.actividad_id}_${g}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function handleFileUpload(ev){
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj.actividad_id && obj.actividad_id !== C.actividad_id){ alert("Este respaldo es de otra actividad (" + obj.actividad_id + "). No se cargó."); return; }
+      applyData({values: obj.values || {}, sent: false, sentAt: ""}); saveState(); updateProgress();
+      alert("¡Listo! Se cargó tu respaldo. Cuando termines, vuelve a pulsar «Enviar al docente» para activar el PDF.");
+    } catch(e){ alert("No se pudo leer el archivo. Elige el respaldo .json que descargaste de esta actividad."); }
+    ev.target.value = "";
+  };
+  r.readAsText(file);
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  build(); loadState();
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  let t;
+  document.addEventListener("input", e => {
+    if (!e.target.hasAttribute || !e.target.hasAttribute("data-save")) return;
+    if (state.sent){ state.sent = false; setPdf(false); showMsg("err", "Cambiaste respuestas después de enviar. Vuelve a pulsar «Enviar al docente» para que tu docente reciba la versión nueva y se active el PDF."); }
+    clearTimeout(t); t = setTimeout(() => { saveState(); updateProgress(); }, 400);
+  });
+  document.addEventListener("change", e => { if (e.target.hasAttribute && e.target.hasAttribute("data-save")){ saveState(); updateProgress(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  goTab(C.pestanas[0].id); updateProgress();
+});
+
+</script>
+</body>
+</html>
